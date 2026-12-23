@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEN — WhatsApp Bot & Control Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://hardening-sanitizer-yearbook.ngrok-free.dev/socket.io/socket.io.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="/css/style.css?v=20261223i_20261217f" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('zen_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+</head>
+<body>
+  <div id="zenScrollBar" class="zen-scroll-bar" aria-hidden="true"></div>
+  <div class="zen-aurora" aria-hidden="true"></div>
+  <!-- ZEN Z SPLASH LOADER -->
+  <div id="zenSplashLoader" class="zen-splash" aria-hidden="true">
+    <svg class="zen-z-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="zen-z-path" d="M22 24H78L24 76H78" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 24H78L24 76H78" stroke="rgba(255,255,255,0.18)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <!-- AUTH GATE -->
+  <div id="authGate" class="auth-gate hidden">
+    <div class="auth-bg-grid"></div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/zen-logo.png" alt="ZEN" class="auth-avatar" />
+        <div>
+          <div class="auth-title-row">
+            <h1>ZEN</h1>
+            <span class="verified-badge" title="Verified Bot">✓</span>
+          </div>
+          <p>powered by BertDev</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" type="button">Masuk</button>
+        <button id="tabRegister" class="auth-tab" type="button">Daftar Akun</button>
+      </div>
+
+      <form id="authForm" class="auth-form" method="post" action="/api/auth/login">
+        <div class="form-group">
+          <label for="authUsername">Username</label>
+          <input id="authUsername" name="username" type="text" placeholder="Minimal 3 karakter (contoh: zen)" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" name="password" type="password" placeholder="Minimal 6 karakter" required autocomplete="current-password" />
+        </div>
+        <div id="registerExtra" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-group">
+            <label for="authConfirmPassword">Konfirmasi Password</label>
+            <input id="authConfirmPassword" name="confirmPassword" type="password" placeholder="Ulangi password Anda" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="authBio">Bio</label>
+            <input id="authBio" type="text" placeholder="Masukkan bio Anda" />
+          </div>
+        </div>
+        <div id="humanVerifyBox" class="human-verify-box" role="button" tabindex="0" aria-label="Verifikasi saya manusia">
+          <div class="hv-left">
+            <span id="hvCheck" class="hv-check"></span>
+            <span id="hvLabel" class="hv-label">Saya bukan robot</span>
+          </div>
+          <div class="hv-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>ZEN Guard</span>
+          </div>
+        </div>
+        <p id="authError" class="auth-error hidden"></p>
+        <button id="authSubmitBtn" class="btn btn-primary btn-full" type="submit">Masuk ke Dashboard →</button>
+      </form>
+      <div class="auth-divider"><span>atau</span></div>
+      <div id="googleBtnWrap" class="google-btn-wrap">
+        <button id="googleSignInFallback" class="btn btn-google btn-full" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.9 3.4 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.1-1.6H12z"/></svg>
+          Lanjutkan dengan Google
+        </button>
+      </div>
+      <p id="authHint" class="auth-hint"></p>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <img src="/zen-logo.png" alt="ZEN" class="brand-logo" />
+          <div>
+            <div class="brand-name"><span id="sidebarBotName">ZEN</span> <span class="verified-badge">✓</span></div>
+            <div class="brand-sub" id="sidebarOwnerSub">v1.0.0 • by Bert</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Tutup Menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">UTAMA</div>
+        <button class="nav-item active" data-tab="overview"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Dashboard Overview</button>
+        <button class="nav-item" data-tab="connection"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4"/></svg> QR &amp; Pairing Connect</button>
+        <button class="nav-item" data-tab="social"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Komunitas</button>
+          <button class="nav-item" data-tab="broadcast"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.8a5 5 0 0 1 0 6.4M19 6a9 9 0 0 1 0 12"/></svg> JPM / Broadcast</button>
+
+        <div class="nav-label">MANAJEMEN</div>
+        <button class="nav-item" data-tab="apikeys"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3"/></svg> API Key Manager</button>
+        <button class="nav-item" data-tab="plugins"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z"/><path d="M12 22V12M20 6.5l-8 5.5-8-5.5"/></svg> Plugin Manager</button>
+        <button class="nav-item" data-tab="commands"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Command Manager</button>
+        <button class="nav-item" data-tab="users"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> Pengguna &amp; Ranking</button>
+
+        <div class="nav-label">SISTEM</div>
+        <button class="nav-item" data-tab="backup"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Backup &amp; Restore</button>
+        <button class="nav-item" data-tab="logs"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4"/></svg> Konsol &amp; Bot Logs</button>
+        <button class="nav-item" data-tab="errors"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Error Logs</button>
+        <button class="nav-item" data-tab="sessions"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Session Manager</button>
+        <button class="nav-item" data-tab="settings"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings &amp; Akun</button>
+        <button class="nav-item" data-tab="owner"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 18h20M4 18l2-10 6 5 6-5 2 10"/></svg> Owner Information</button>
+
+        </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebarThemeToggle" class="theme-switch-row" type="button">
+          <span class="theme-switch-left">
+            <svg class="nav-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span id="sidebarThemeLabel">Gelap</span>
+          </span>
+          <span class="theme-pill" id="sidebarThemeSwitch"><span class="theme-knob"></span></span>
+        </button>
+        <div class="wa-pill" id="sidebarWaPill">
+          <span class="dot offline"></span>
+          <span id="sidebarWaText">Disconnected</span>
+        </div>
+        <button id="logoutWebBtn" class="btn btn-outline btn-sm btn-full" type="button">⏻ Keluar Web</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn" type="button" aria-label="Buka Menu">☰</button>
+          <div class="topbar-brand">
+            <img src="/zen-logo.png" alt="ZEN" class="topbar-logo" />
+            <span id="topbarBotName">ZEN</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topbarThemeBtn" class="icon-btn" type="button" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+          <div class="clock-pill" id="topbarClock">00:00:00</div>
+          <div class="status-chip" id="topbarStatusChip">
+            <span class="dot offline"></span>
+            <span id="topbarStatusText">Offline</span>
+          </div>
+          <div class="zen-notif-wrap">
+            <button id="zenBellBtn" class="icon-btn zen-bell-btn" type="button" title="Notifikasi Server" aria-label="Notifikasi Server">
+              <svg class="zen-bell-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="zenBellBadge" class="zen-bell-badge">1</span>
+            </button>
+            <div id="zenNotifPanel" class="zen-notif-panel hidden" role="menu">
+              <div class="zen-notif-head">
+                <span>Notifikasi Live</span>
+                <button id="zenNotifReadBtn" type="button">Tandai dibaca</button>
+              </div>
+              <ul id="zenNotifList" class="zen-notif-list"></ul>
+            </div>
+          </div>
+          <button id="topbarLogoutBtn" class="icon-btn" type="button" title="Log Out" aria-label="Log Out" style="color:#f87171;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+          <button id="topbarProfileBtn" class="avatar-btn" type="button" title="Edit Profil & Akun">
+            <img src="/default-avatar.jpg" alt="Profile" data-zen-img="avatar" onerror="this.onerror=null;this.src='/default-avatar.jpg';" />
+            <span class="avatar-online-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- TAB: OVERVIEW -->
+        <section id="tab-overview" class="tab-panel active">
+          <!-- HERO BANNER -->
+          <div class="hero-card">
+            <img src="/assets/zen-banner.png" alt="ZEN Banner" class="hero-backdrop" data-zen-img="banner" onerror="this.onerror=null;this.src='/assets/zen-banner.png';" />
+            <div class="hero-grid-overlay"></div>
+            <div class="hero-content">
+              <div class="hero-clock-pill" id="heroClockPill">00 : 00 : 00</div>
+              <div class="hero-server-pill">
+                <span class="verified-badge">✓</span>
+                <span id="heroServerPillText">#ZEN Server 1 • Bert</span>
+              </div>
+              <h2 class="hero-title">Kendalikan Bot WhatsApp. Tanpa Batas.</h2>
+              <p class="hero-desc">
+                Bangun, kelola, dan kembangkan bot WhatsApp dengan mudah melalui satu dashboard terpadu. Hubungkan perangkat menggunakan QR Code atau Pairing Code, atur API Key, jelajahi ratusan fitur, dan pantau aktivitas bot secara real-time.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" data-goto="connection">Mulai Sekarang →</button>
+                <button class="btn btn-glass" type="button" data-goto="commands">Jelajahi Commands</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROFILE CARD -->
+          <div class="card profile-card">
+            <div class="profile-avatar-wrap">
+              <img src="/default-avatar.jpg" alt="Profile" class="profile-avatar" data-zen-img="avatar" onerror="this.onerror=null;this.src='/default-avatar.jpg';" />
+              <span class="profile-status-dot"></span>
+            </div>
+            <div class="profile-meta-top">
+              <span>Selamat Datang,</span>
+              <span class="pill-tag" id="profileRoleTag">@user</span>
+              <span class="pill-tag pill-dark">ZEN Dashboard</span>
+            </div>
+            <div class="profile-name-row">
+              <h3 id="profileDisplayName">Admin</h3>
+              <span class="verified-badge">✓</span>
+              <span class="handle-pill" id="profileHandlePill">@admin</span>
+            </div>
+            <div class="profile-badges-row">
+              <span class="info-badge" id="profileOwnerBadge"><svg class="ui-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 20h20"/><path d="M4 17l2-11 6 5 6-5 2 11z"/></svg> Owner: BertDev</span>
+              <span class="info-badge" id="profileIdBadge"><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="12" cy="2" r="1"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/></svg> ID: 753681</span>
+            </div>
+            <p class="profile-bio" id="profileBioText">“Belum ada bio. Klik Edit Profile untuk menambahkan.”</p>
+            <div class="profile-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-goto="connection">⌨ Kelola Bot</button>
+              <button class="btn btn-outline btn-sm" type="button" id="openProfileModalBtn">✎ Edit Profile</button>
+            </div>
+          </div>
+
+          <!-- STATISTIK GATEWAY & BOT -->
+          <div class="section-head">
+            <div class="section-title-group">
+              <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Statistik Gateway &amp; Bot</h3>
+              <span class="live-pill"><span class="dot online"></span> Live Metrics</span>
+            </div>
+            <button class="btn btn-outline btn-xs" type="button" data-goto="logs">Lihat Analitik Lengkap ›</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-val" id="statCmdExec">0</div>
+              <div class="metric-lbl">Command Dieksekusi</div>
+              <div class="metric-sub" id="statCmdSub">0 aktif</div>
+              <span class="metric-watermark"><svg class="ui-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="statMsgRecv">0</div>
+              <div class="metric-lbl">Pesan Diterima</div>
+              <div class="metric-sub" id="statUptimeSub">Uptime: 00:00:00</div>
+              <span class="metric-watermark"><svg class="ui-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="statTotalUsers">0</div>
+              <div class="metric-lbl">Total Pengguna</div>
+              <div class="metric-sub" id="statPremUsers">0 Premium →</div>
+              <span class="metric-watermark"><svg class="ui-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="statTotalGroups">0</div>
+              <div class="metric-lbl">Total Grup</div>
+              <div class="metric-sub" id="statTotalChats">0 Total Chat →</div>
+              <span class="metric-watermark"><svg class="ui-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg></span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="statTotalCmds">0</div>
+              <div class="metric-lbl">Fitur Bot</div>
+              <div class="metric-sub" id="statTotalCats">0 Kategori →</div>
+              <span class="metric-watermark"><svg class="ui-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="statActiveApis">0</div>
+              <div class="metric-lbl">API Key Aktif</div>
+              <div class="metric-sub">Integrasi Eksternal →</div>
+              <span class="metric-watermark"><svg class="ui-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+            </div>
+          </div>
+
+          <!-- 4 QUICK ACTION CARDS -->
+          <div class="quick-grid">
+            <button class="quick-card" type="button" data-goto="plugins">
+              <span class="quick-icon"><svg class="ui-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg></span>
+              <span class="quick-title">Plugins</span>
+              <span class="quick-watermark"><svg class="ui-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg></span>
+            </button>
+            <button class="quick-card" type="button" data-goto="commands">
+              <span class="quick-icon"><svg class="ui-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></svg></span>
+              <span class="quick-title">Commands</span>
+              <span class="quick-watermark"><svg class="ui-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></svg></span>
+            </button>
+            <button class="quick-card" type="button" data-goto="settings">
+              <span class="quick-icon"><svg class="ui-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+              <span class="quick-title">Pengaturan</span>
+              <span class="quick-watermark"><svg class="ui-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+            </button>
+            <button class="quick-card" type="button" data-goto="apikeys">
+              <span class="quick-icon"><svg class="ui-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+              <span class="quick-title">API Keys</span>
+              <span class="quick-watermark"><svg class="ui-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+            </button>
+          </div>
+
+          <!-- INSTANS BOT & KONEKSI CEPAT -->
+          <div class="two-col-grid">
+            <div class="card instance-card">
+              <div class="card-head">
+                <div>
+                  <h3><svg class="ui-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="12" cy="2" r="1"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/></svg> Instans Bot</h3>
+                  <p class="muted">Status koneksi WhatsApp &amp; kontrol langsung</p>
+                </div>
+                <span class="status-badge" id="instansStatusBadge">● Terputus</span>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="tele-box">
+                  <div class="tele-lbl">NOMOR BOT</div>
+                  <div class="tele-val" id="instansPhone">-</div>
+                </div>
+                <div class="tele-box">
+                  <div class="tele-lbl">PESAN DITERIMA</div>
+                  <div class="tele-val" id="instansMsgCount">0</div>
+                </div>
+                <div class="tele-box">
+                  <div class="tele-lbl">WAKTU AKTIF</div>
+                  <div class="tele-val" id="instansUptime">00:00:00</div>
+                </div>
+                <div class="tele-box">
+                  <div class="tele-lbl">MODE BOT</div>
+                  <div class="tele-val" id="instansMode">PUBLIC</div>
+                </div>
+              </div>
+
+              <div class="control-btn-row instance-btn-grid">
+                <button id="ovStartQrBtn" class="btn btn-start-white btn-sm" type="button">▷ Mulai / QR</button>
+                <button id="ovRestartBtn" class="btn btn-restart-black btn-sm" type="button">↻ Restart</button>
+                <button id="ovStopBtn" class="btn btn-stop-yellow btn-sm" type="button">❚❚ Hentikan</button>
+                <button id="ovLogoutBtn" class="btn btn-logout-red btn-sm" type="button">⏻ Keluar</button>
+              </div>
+
+              <div id="ovConnectionBanner" class="conn-banner hidden">
+                <span>✓ Connection successful! Bot aktif &amp; siap menerima perintah.</span>
+              </div>
+
+              <!-- QR LANGSUNG DI OVERVIEW -->
+              <div class="ov-qr-only">
+                <div class="mini-label">QR Code Login</div>
+                <div id="ovQrBox" class="qr-preview-mini">
+                  <span class="muted">Klik "Mulai / QR" untuk menampilkan QR Code</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KONSOL LIVE MACOS STYLE + PAIRING DI BAWAHNYA -->
+            <div class="card console-card">
+              <div class="console-head">
+                <div class="macos-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                  <span class="console-title">Konsol</span>
+                </div>
+                <span class="pill-tag" id="consoleLivePill">Terhubung</span>
+              </div>
+              <div id="ovConsoleBody" class="console-body">
+                <div class="console-line console-welcome">Welcome to ZenBot Console!</div>
+              </div>
+              <div class="console-pairing-wrap">
+                <div class="mini-label">Pairing Code Login</div>
+                <div class="pairing-input-row">
+                  <input id="ovPairingPhone" type="text" placeholder="628xxxxxxxxxx" />
+                  <button id="ovPairingBtn" class="btn btn-primary btn-sm" type="button">Buat Kode</button>
+                </div>
+                <div id="ovPairingCodeBox" class="pairing-code-display hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FITUR UTAMA LIST -->
+          <div class="card">
+            <div class="card-head">
+              <h3>⊞ Fitur Utama</h3>
+            </div>
+            <div class="feature-list">
+              <button class="feature-row" type="button" data-goto="logs">
+                <div><strong>Statistik Gateway</strong><span>Pantau lalu lintas pesan masuk/keluar &amp; aktivitas harian</span></div>
+                <span>→</span>
+              </button>
+              <button class="feature-row" type="button" data-goto="broadcast">
+                <div><strong>JPM (Jalur Promosi Massal)</strong><span>Broadcast pesan ke pengguna terdaftar atau grup WhatsApp</span></div>
+                <span>→</span>
+              </button>
+              <button class="feature-row" type="button" data-goto="apikeys">
+                <div><strong>API Key Manager</strong><span>Kelola dan validasi API Key (Gemini, OpenAI, Groq, Weather, dll)</span></div>
+                <span>→</span>
+              </button>
+              <button class="feature-row" type="button" data-goto="backup">
+                <div><strong>Backup &amp; Restore</strong><span>Ekspor database JSON lengkap atau pulihkan cadangan instan</span></div>
+                <span>→</span>
+              </button>
+              <button class="feature-row" type="button" data-goto="sessions">
+                <div><strong>Sessions Number</strong><span>Kelola file sesi WhatsApp Multi-Device secara aman</span></div>
+                <span>→</span>
+              </button>
+              <button class="feature-row" type="button" data-goto="owner">
+                <div><strong>Informasi Developer</strong><span>Profil resmi ZEN Bot &amp; kontak Owner</span></div>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- LEADERBOARD & CHART -->
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Pengguna Teratas</h3>
+              </div>
+              <div id="topUsersList" class="leaderboard-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3><svg class="ui-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Peringkat Teratas (Poin)</h3>
+              </div>
+              <div id="topRanksList" class="leaderboard-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Top Commands &amp; Aktivitas</h3>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="topCommandsChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CONNECTION -->
+        <section id="tab-connection" class="tab-panel">
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>◉ QR Code Login</h3>
+              </div>
+              <p class="muted">Pindai QR Code dari aplikasi WhatsApp (Perangkat Tertaut → Tautkan Perangkat).</p>
+              <div id="connQrBox" class="qr-preview-large">
+                <span class="muted">Belum ada QR aktif. Klik tombol di bawah untuk memulai.</span>
+              </div>
+              <div class="control-btn-row">
+                <button id="connQrBtn" class="btn btn-primary" type="button">Tampilkan QR Code</button>
+                <button id="connReconnectBtn" class="btn btn-outline" type="button">Reconnect</button>
+                <button id="connLogoutBtn" class="btn btn-danger" type="button">Logout Session</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>⌘ Pairing Code Login</h3>
+              </div>
+              <p class="muted">Masukkan nomor WhatsApp dengan kode negara (contoh: 6288740494525 atau 08xxx).</p>
+              <div class="form-group">
+                <label for="connPairingPhone">Nomor WhatsApp</label>
+                <input id="connPairingPhone" type="text" placeholder="6288740494525" />
+              </div>
+              <button id="connPairingBtn" class="btn btn-primary btn-full" type="button">Generate Pairing Code</button>
+              <div id="connPairingResult" class="pairing-code-display hidden"></div>
+              <div class="conn-history-wrap">
+                <h4>Riwayat Koneksi</h4>
+                <div id="connHistoryList" class="history-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: BROADCAST / JPM -->
+        <section id="tab-social" class="tab-panel">
+        <div class="card soc-shell">
+          <div class="soc-header">
+            <div>
+              <h2>Komunitas ZEN</h2>
+              <p class="muted">Chat global real-time, cek profil teman, dan DM pribadi antar user dashboard.</p>
+            </div>
+            <span id="socialStatus" class="soc-status"></span>
+          </div>
+
+          <div class="soc-tabs" role="tablist">
+            <button type="button" class="soc-tab-btn active" data-soc-tab="global">🌍 Global</button>
+            <button type="button" class="soc-tab-btn" data-soc-tab="users">🔍 Cari User/ID</button>
+            <button type="button" class="soc-tab-btn" data-soc-tab="dm">💬 DM</button>
+          </div>
+
+          <!-- PANE GLOBAL CHAT -->
+          <div id="soc-pane-global" class="soc-pane">
+            <div id="socialGlobalList" class="soc-chat-box"></div>
+            <div class="soc-input-row">
+              <input id="socialGlobalInput" type="text" maxlength="500" placeholder="Tulis pesan di Chat Global..." />
+              <button id="socialGlobalSend" class="btn btn-primary btn-sm" type="button">Kirim</button>
+            </div>
+          </div>
+
+          <!-- PANE PROFIL USER -->
+          <div id="soc-pane-users" class="soc-pane hidden">
+            <div class="soc-input-row" style="margin-bottom:10px;">
+              <input id="socialUserSearch" type="text" placeholder="Cari username, ID, atau bio..." />
+            </div>
+            <div id="socialUsersList" class="soc-users-list"></div>
+          </div>
+
+          <!-- PANE DM PRIBADI -->
+          <div id="soc-pane-dm" class="soc-pane hidden">
+            <div class="soc-dm-grid">
+              <div class="soc-dm-sidebar">
+                <div class="soc-mini-title">Daftar Obrolan</div>
+                <div id="socialDmThreads" class="soc-threads"></div>
+              </div>
+              <div class="soc-dm-main">
+                <div id="socialDmHeader" class="soc-dm-head">Pilih pengguna untuk mulai DM</div>
+                <div id="socialDmMessages" class="soc-chat-box soc-dm-box"></div>
+                <div class="soc-input-row">
+                  <input id="socialDmInput" type="text" maxlength="500" placeholder="Tulis pesan pribadi..." />
+                  <button id="socialDmSend" class="btn btn-primary btn-sm" type="button">Kirim</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-broadcast" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> JPM / Broadcast Pesan</h3>
+            </div>
+            <p class="muted">Kirim pesan pengumuman ke hingga 50 pengguna atau grup yang tercatat di database.</p>
+            <div class="form-group">
+              <label for="bcTarget">Target Penerima</label>
+              <select id="bcTarget">
+                <option value="users">Pengguna Terdaftar (Private Chat)</option>
+                <option value="groups">Semua Grup Aktif</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bcMessage">Isi Pesan Broadcast</label>
+              <textarea id="bcMessage" rows="5" placeholder="Tulis pesan pengumuman ZEN Bot di sini..."></textarea>
+            </div>
+            <button id="bcSendBtn" class="btn btn-primary" type="button">Kirim Broadcast Sekarang →</button>
+            <p id="bcStatus" class="muted" style="margin-top:10px;"></p>
+          </div>
+        </section>
+
+        <!-- TAB: API KEYS -->
+        <section id="tab-apikeys" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> API Key Manager</h3>
+            </div>
+            <p class="muted">Konfigurasi API Key tersimpan aman di file <code>.env</code> lokal Anda.</p>
+            <div id="apiKeysList" class="api-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB: PLUGINS -->
+        <section id="tab-plugins" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg> Plugin Manager</h3>
+              <button id="reloadPluginsBtn" class="btn btn-outline btn-sm" type="button">↻ Reload Plugins</button>
+            </div>
+            <div id="pluginsList" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB: COMMANDS -->
+        <section id="tab-commands" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3>⌨ Command Manager</h3>
+              <span id="cmdTotalBadge" class="pill-tag">0 Commands</span>
+            </div>
+            <div class="filter-bar">
+              <input id="cmdSearchInput" type="text" placeholder="Cari nama command atau deskripsi..." />
+              <select id="cmdCategorySelect">
+                <option value="">Semua Kategori</option>
+              </select>
+            </div>
+            <div id="commandsList" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB: USERS -->
+        <section id="tab-users" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Pengguna &amp; Statistik</h3>
+            </div>
+            <div id="usersTableWrap" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB: BACKUP & RESTORE -->
+        <section id="tab-backup" class="tab-panel">
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Buat Backup</h3>
+              </div>
+              <p class="muted">Unduh seluruh data pengguna, statistik, catatan, store, dan pengaturan bot dalam format JSON.</p>
+              <button id="downloadBackupBtn" class="btn btn-primary" type="button">Unduh File Backup (.json)</button>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Pulihkan dari Backup</h3>
+              </div>
+              <p class="muted">Pilih file JSON backup ZEN Bot untuk memulihkan data secara instan.</p>
+              <div class="form-group">
+                <input id="restoreFileInput" type="file" accept=".json,application/json" />
+              </div>
+              <button id="restoreBackupBtn" class="btn btn-outline" type="button">Pulihkan Database</button>
+              <p id="restoreStatus" class="muted" style="margin-top:10px;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: LOGS -->
+        <section id="tab-logs" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3>▤ Konsol &amp; Bot Logs</h3>
+              <button id="clearLogsBtn" class="btn btn-outline btn-sm" type="button">Bersihkan Log</button>
+            </div>
+            <div id="fullLogsBox" class="console-body tall"></div>
+          </div>
+        </section>
+
+        <!-- TAB: ERRORS -->
+        <section id="tab-errors" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Error Logs</h3>
+            </div>
+            <div id="errorLogsBox" class="console-body tall"></div>
+          </div>
+        </section>
+
+        <!-- TAB: SESSIONS -->
+        <section id="tab-sessions" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Session Manager</h3>
+              <button id="clearSessionBtn" class="btn btn-danger btn-sm" type="button">Hapus Semua Sesi</button>
+            </div>
+            <div id="sessionsList" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB: SETTINGS & AKUN -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3><svg class="ui-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Pengaturan Bot &amp; Identitas Owner</h3>
+              </div>
+              <form id="botSettingsForm" class="auth-form">
+                <div class="form-group">
+                  <label for="setBotName">Nama Bot</label>
+                  <input id="setBotName" type="text" placeholder="ZEN" />
+                </div>
+                <div class="form-group">
+                  <label for="setOwnerName">Nama Owner / Developer</label>
+                  <input id="setOwnerName" type="text" placeholder="Bert" />
+                </div>
+                <div class="form-group">
+                  <label for="setBotNumber">Nomor Bot (WhatsApp)</label>
+                  <input id="setBotNumber" type="text" placeholder="628xxxxxxxxxx" />
+                </div>
+                <div class="form-group">
+                  <label for="setOwnerNumber">Nomor Owner (WhatsApp)</label>
+                  <input id="setOwnerNumber" type="text" placeholder="6288740494525" />
+                </div>
+                <div class="form-group">
+                  <label for="setPrefix">Prefix Command</label>
+                  <input id="setPrefix" type="text" maxlength="3" />
+                </div>
+                <div class="form-group">
+                  <label for="setMode">Mode Bot</label>
+                  <select id="setMode">
+                    <option value="public">Public (Semua Pengguna)</option>
+                    <option value="self">Self (Hanya Owner)</option>
+                  </select>
+                </div>
+                <div class="checkbox-row">
+                  <label><input id="setAutoRead" type="checkbox" /> Auto Read Pesan</label>
+                  <label><input id="setAutoReconnect" type="checkbox" /> Auto Reconnect</label>
+                </div>
+                <button class="btn btn-primary" type="submit">Simpan Pengaturan Bot</button>
+                <p id="settingsStatus" class="muted"></p>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Custom Username &amp; Password Web</h3>
+              </div>
+              <form id="accountUpdateForm" class="auth-form">
+                <div class="form-group">
+                  <label for="accNewUsername">Username Baru</label>
+                  <input id="accNewUsername" type="text" placeholder="Biarkan sama jika tidak diubah" />
+                </div>
+                <div class="form-group">
+                  <label for="accBio">Bio Profil</label>
+                  <input id="accBio" type="text" placeholder="Tulis bio singkat Anda" />
+                </div>
+                <div class="form-group">
+                  <label for="accNewPassword">Password Baru (Opsional)</label>
+                  <input id="accNewPassword" type="password" placeholder="Kosongkan jika tidak ganti password" />
+                </div>
+                <div class="form-group">
+                  <label for="accCurrentPassword">Password Saat Ini (Wajib jika ganti username/password)</label>
+                  <input id="accCurrentPassword" type="password" />
+                </div>
+                <button class="btn btn-primary" type="submit">Perbarui Akun &amp; Profil</button>
+                <p id="accountStatus" class="muted"></p>
+              </form>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <div class="card-head">
+              <h3><svg class="ui-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Ganti Foto Bot &amp; Banner (Bebas)</h3>
+            </div>
+            <p class="muted" style="margin-bottom:14px;">Unggah foto baru untuk mengganti foto profil Dashboard (tidak mengubah foto <code>.menu</code> WhatsApp) atau gambar latar Hero Banner secara langsung.</p>
+            <div class="two-col-grid">
+              <div class="form-group">
+                <label for="uploadAvatarInput">Foto Profil Bot (Avatar)</label>
+                <input id="uploadAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" />
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;"><button id="uploadAvatarBtn" class="btn btn-primary btn-sm" type="button">Ganti Foto Avatar</button><button id="resetAvatarBtn" class="btn btn-outline btn-sm" type="button">Reset PP Default</button></div>
+              </div>
+              <div class="form-group">
+                <label for="uploadBannerInput">Foto Latar Hero Banner</label>
+                <input id="uploadBannerInput" type="file" accept="image/png,image/jpeg,image/webp" />
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;"><button id="uploadBannerBtn" class="btn btn-outline btn-sm" type="button">Ganti Foto Banner</button><button id="resetBannerBtn" class="btn btn-outline btn-sm" type="button">Reset Banner Default</button></div>
+              </div>
+            </div>
+            <p id="photoUploadStatus" class="muted" style="margin-top:10px;"></p>
+          </div>
+        </section>
+
+        <!-- TAB: OWNER -->
+        <section id="tab-owner" class="tab-panel">
+          <div class="card owner-card">
+            <img src="/default-avatar.jpg" alt="Owner ZEN" class="owner-avatar" data-zen-img="avatar" onerror="this.onerror=null;this.src='/default-avatar.jpg';" />
+            <h3><span id="ownerBotNameTitle">ZEN</span> WhatsApp Bot <span class="verified-badge">✓</span></h3>
+            <p class="muted">Dikembangkan oleh <strong id="ownerDevSubtitle">Bert</strong> • Bot WhatsApp untuk Semua</p>
+            <div class="owner-info-grid">
+              <div class="tele-box">
+                <div class="tele-lbl">DEVELOPER / OWNER</div>
+                <div class="tele-val" id="ownerDevVal">Bert</div>
+              </div>
+              <div class="tele-box">
+                <div class="tele-lbl">PLATFORM</div>
+                <div class="tele-val">WhatsApp Baileys</div>
+              </div>
+            </div>
+
+            <div class="owner-social-row" aria-label="Sosial Media Developer">
+              <a id="ownerNumBtn" href="https://wa.me/6288740494525" target="_blank" rel="noopener noreferrer" class="owner-icon-btn" title="WhatsApp: 6288740494525" aria-label="WhatsApp Developer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span id="ownerNumVal" class="sr-only">6288740494525</span>
+              </a>
+              <a href="https://www.tiktok.com/@nbert67" target="_blank" rel="noopener noreferrer" class="owner-icon-btn" title="TikTok: @nbert67" aria-label="TikTok Developer">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/albertttttt67?bqrl=MWc3endkOThwM3N5Zw==" target="_blank" rel="noopener noreferrer" class="owner-icon-btn" title="Instagram: @albertttttt67" aria-label="Instagram Developer">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            </div>
+
+            <div class="owner-support-box">
+              <div class="tele-lbl">SUPPORT / REPORT DEVELOPER</div>
+              <a href="mailto:Bertdevzen@gmail.com?subject=Support%20%2F%20Report%20ZEN%20Bot" class="owner-support-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Support BertDevZEN</span>
+                <span class="owner-support-mail">Bertdevzen@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <button id="zenBackToTop" class="zen-back-to-top" type="button" title="Kembali ke atas" aria-label="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="/js/app.js?v=20261223i"></script>
+  <script src="/js/effects.js?v=20261223i" defer></script>
+  <!-- MODAL PROFIL USER KOMUNITAS -->
+  <div id="socialProfileModal" class="soc-modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="soc-modal-card">
+      <button id="socialProfileClose" class="soc-modal-close" type="button" aria-label="Tutup">×</button>
+      <div id="spAvatar" class="soc-modal-avatar">Z</div>
+      <div class="soc-modal-name-row">
+        <strong id="spName">-</strong>
+        <span id="spBadge"></span>
+      </div>
+      <div id="spHandle" class="muted" style="font-size:0.78rem;margin-top:2px;">@-</div>
+      <div id="spId" class="soc-modal-id">ID: -</div>
+      <p id="spBio" class="soc-modal-bio">-</p>
+      <div class="soc-modal-actions">
+        <button id="spCopyIdBtn" class="btn btn-outline btn-sm" type="button">Salin ID</button>
+        <button id="spDmBtn" class="btn btn-primary btn-sm" type="button">💬 Kirim DM</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/social.js?v=20261223i" defer></script>
+</body>
+</html>
