@@ -5423,3 +5423,81 @@ html[data-theme="light"] #authGate .auth-card > .zen-auth-content {
     padding: 22px 18px !important;
   }
 }
+
+
+/* ===== v48: Silky Smooth 3D Rotating Login <-> Register Flip ===== */
+#authGate:not(.hidden) {
+  perspective: 1400px !important;
+}
+#authGate .auth-card {
+  padding: 28px !important;
+  transform-origin: center center !important;
+  transform-style: preserve-3d !important;
+  backface-visibility: hidden !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+html[data-theme="light"] #authGate .auth-card {
+  background: #ffffff !important;
+}
+/* Ensure legacy iris elements stay hidden if ever present */
+.zen-iris-base,
+.zen-iris-ring {
+  display: none !important;
+}
+#authGate .auth-card > .zen-auth-content {
+  padding: 0 !important;
+  background: transparent !important;
+  clip-path: none !important;
+}
+
+#authGate .auth-card.zen-spin-enter {
+  animation: zenSpinEnter 0.56s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+#authGate .auth-card.zen-spin-out-r {
+  animation: zenSpinOutR 0.26s cubic-bezier(0.55, 0.05, 0.85, 0.35) both !important;
+  border-color: rgba(56, 189, 248, 0.48) !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.18), 0 0 44px rgba(168, 85, 247, 0.14) !important;
+}
+#authGate .auth-card.zen-spin-in-r {
+  animation: zenSpinInR 0.34s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  border-color: rgba(56, 189, 248, 0.36) !important;
+}
+#authGate .auth-card.zen-spin-out-l {
+  animation: zenSpinOutL 0.26s cubic-bezier(0.55, 0.05, 0.85, 0.35) both !important;
+  border-color: rgba(168, 85, 247, 0.48) !important;
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.18), 0 0 44px rgba(56, 189, 248, 0.14) !important;
+}
+#authGate .auth-card.zen-spin-in-l {
+  animation: zenSpinInL 0.34s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  border-color: rgba(168, 85, 247, 0.36) !important;
+}
+
+@keyframes zenSpinEnter {
+  0%   { opacity: 0; transform: perspective(1400px) rotateY(-14deg) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1, 1, 1); }
+}
+@keyframes zenSpinOutR {
+  0%   { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1, 1, 1); }
+  100% { opacity: 0.2; transform: perspective(1400px) rotateY(86deg) scale3d(0.92, 0.96, 1); }
+}
+@keyframes zenSpinInR {
+  0%   { opacity: 0.2; transform: perspective(1400px) rotateY(-86deg) scale3d(0.92, 0.96, 1); }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1, 1, 1); }
+}
+@keyframes zenSpinOutL {
+  0%   { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1, 1, 1); }
+  100% { opacity: 0.2; transform: perspective(1400px) rotateY(-86deg) scale3d(0.92, 0.96, 1); }
+}
+@keyframes zenSpinInL {
+  0%   { opacity: 0.2; transform: perspective(1400px) rotateY(86deg) scale3d(0.92, 0.96, 1); }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale3d(1, 1, 1); }
+}
+
+@media (max-width: 768px) {
+  #authGate .auth-card {
+    padding: 22px 18px !important;
+  }
+}

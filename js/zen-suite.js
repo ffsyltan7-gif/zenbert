@@ -222,91 +222,63 @@
       gate.insertBefore(stars, gate.firstChild);
     }
 
-    // Glassy Circular Iris Buka-Tutup (197837.mp4 style)
+    // Smooth 3D Card Rotation on Masuk <-> Daftar Akun
     const authCard = document.querySelector('#authGate .auth-card');
-    if (authCard && !authCard.dataset.zenIrisWired) {
-      authCard.dataset.zenIrisWired = '1';
+    if (authCard && !authCard.dataset.zenSpinWired) {
+      authCard.dataset.zenSpinWired = '1';
 
-      // Move existing card children into .zen-auth-content so iris clip-path reveals .zen-iris-base underneath
-      const contentWrap = document.createElement('div');
-      contentWrap.className = 'zen-auth-content';
-      while (authCard.firstChild) {
-        contentWrap.appendChild(authCard.firstChild);
-      }
-
-      const irisBase = document.createElement('div');
-      irisBase.className = 'zen-iris-base';
-      irisBase.setAttribute('aria-hidden', 'true');
-      irisBase.innerHTML =
-        '<div class="zen-iris-logo-wrap">' +
-          '<img src="/zen-logo.png" alt="ZEN" class="zen-iris-logo" />' +
-        '</div>';
-
-      const irisRing = document.createElement('div');
-      irisRing.className = 'zen-iris-ring';
-      irisRing.setAttribute('aria-hidden', 'true');
-
-      authCard.appendChild(irisBase);
-      authCard.appendChild(irisRing);
-      authCard.appendChild(contentWrap);
-
-      let irisBusy = false;
-
-      const playIrisOpenInit = () => {
-        authCard.classList.remove('zen-iris-closing', 'zen-iris-closed', 'zen-iris-opening');
+      // Clean smooth entrance when authGate opens
+      const playSpinEnter = () => {
+        authCard.classList.remove('zen-spin-out-r', 'zen-spin-in-r', 'zen-spin-out-l', 'zen-spin-in-l', 'zen-spin-enter');
         void authCard.offsetWidth;
-        authCard.classList.add('zen-iris-opening');
-        setTimeout(() => {
-          authCard.classList.remove('zen-iris-opening');
-        }, 560);
+        authCard.classList.add('zen-spin-enter');
+        setTimeout(() => authCard.classList.remove('zen-spin-enter'), 620);
       };
 
-      // Smooth iris open when authGate first becomes visible
       const gateEl = document.getElementById('authGate');
       if (gateEl && !gateEl.classList.contains('hidden')) {
-        playIrisOpenInit();
+        playSpinEnter();
       }
       if (gateEl) {
         let wasHidden = gateEl.classList.contains('hidden');
         const gateObs = new MutationObserver(() => {
           const isHidden = gateEl.classList.contains('hidden');
-          if (wasHidden && !isHidden) {
-            playIrisOpenInit();
-          }
+          if (wasHidden && !isHidden) playSpinEnter();
           wasHidden = isHidden;
         });
         gateObs.observe(gateEl, { attributes: true, attributeFilter: ['class'] });
       }
 
+      let spinBusy = false;
       window.zenSwitchAuthMode = (targetMode, applyFn) => {
-        if (irisBusy) {
+        if (spinBusy) {
           if (typeof applyFn === 'function') applyFn(targetMode);
           return;
         }
-        irisBusy = true;
+        spinBusy = true;
+        const isReg = targetMode === 'register';
+        const outCls = isReg ? 'zen-spin-out-r' : 'zen-spin-out-l';
+        const inCls = isReg ? 'zen-spin-in-r' : 'zen-spin-in-l';
 
-        // Phase 1: TUTUP — circular shutter closes inward revealing glowing ZEN Z glass cover
-        authCard.classList.remove('zen-iris-opening', 'zen-iris-closed');
+        // Phase 1: Smooth rotate edge-on (0 -> +-90deg)
+        authCard.classList.remove('zen-spin-enter', 'zen-spin-out-r', 'zen-spin-in-r', 'zen-spin-out-l', 'zen-spin-in-l');
         void authCard.offsetWidth;
-        authCard.classList.add('zen-iris-closing');
+        authCard.classList.add(outCls);
 
         setTimeout(() => {
-          // Completely closed: swap form content invisibly behind the logo cover
-          authCard.classList.remove('zen-iris-closing');
-          authCard.classList.add('zen-iris-closed');
+          // Swap form silently while card is edge-on at 90deg
           if (typeof applyFn === 'function') applyFn(targetMode);
 
-          // Hold crisp beat on the dark glass ZEN logo cover, then Phase 2: BUKA
+          // Phase 2: Smooth rotate back open (-+90 -> 0deg)
+          authCard.classList.remove(outCls);
+          void authCard.offsetWidth;
+          authCard.classList.add(inCls);
+
           setTimeout(() => {
-            authCard.classList.remove('zen-iris-closed');
-            void authCard.offsetWidth;
-            authCard.classList.add('zen-iris-opening');
-            setTimeout(() => {
-              authCard.classList.remove('zen-iris-opening');
-              irisBusy = false;
-            }, 520);
-          }, 130);
-        }, 290);
+            authCard.classList.remove(inCls);
+            spinBusy = false;
+          }, 340);
+        }, 260);
       };
     }
 
