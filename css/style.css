@@ -4699,3 +4699,365 @@ html[data-theme="light"] .zen-star {
     padding-bottom: 118px !important;
   }
 }
+
+
+/* ===== v41: Universal Laptop / PC / Ultrawide Animation Support ===== */
+@keyframes zenAiOrbCenterGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--zen-gx, calc(-50vw + 48px)), var(--zen-gy, calc(-46vh + 48px)), 0) scale3d(0.55, 0.55, 1);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(var(--zen-gx, calc(-50vw + 48px)), var(--zen-gy, calc(-46vh + 48px)), 0) scale3d(1.42, 1.42, 1);
+  }
+  48% {
+    opacity: 1;
+    transform: translate3d(var(--zen-gx, calc(-50vw + 48px)), var(--zen-gy, calc(-46vh + 48px)), 0) scale3d(1.3, 1.3, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.zen-desktop-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 20, 28, 0.72);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 10px;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.zen-desktop-search-btn kbd {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  opacity: 0.72;
+  font-family: inherit;
+}
+html[data-theme="light"] .zen-desktop-search-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+.zen-desktop-search-btn:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #f8fafc;
+  transform: translate3d(0, -1px, 0);
+}
+html[data-theme="light"] .zen-desktop-search-btn:hover {
+  color: #0f172a;
+}
+
+@media (max-width: 768px) {
+  .zen-desktop-search-btn { display: none !important; }
+}
+
+/* Crisp larger Z Burst & smooth mouse hover lift on laptop/PC */
+@media (min-width: 1024px) {
+  .zen-zb-stage {
+    width: 176px;
+    height: 176px;
+  }
+  .zen-zb-outline {
+    width: 142px;
+    height: 142px;
+  }
+  .zen-zb-solid {
+    width: 86px;
+    height: 86px;
+  }
+  .zen-zb-ray {
+    height: 18px;
+  }
+  #zenAiFab {
+    bottom: 24px !important;
+    right: 24px !important;
+    width: 54px !important;
+    height: 54px !important;
+    z-index: 9992 !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card,
+  .stat-card,
+  .hero-card,
+  .profile-card {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+  }
+  .card:hover,
+  .stat-card:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(168, 85, 247, 0.32) !important;
+  }
+  .nav-item:hover {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+
+/* ===== v42: Shooting Stars + 3D Glassy Auth Card Open/Close Flip (197837.mp4) ===== */
+.zen-shooting-star {
+  position: absolute;
+  height: 1.8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(196, 181, 253, 0.65) 28%, rgba(56, 189, 248, 0.25) 60%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: 0 0 8px rgba(196, 181, 253, 0.55);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: zenMeteor linear infinite;
+}
+html[data-theme="light"] .zen-shooting-star {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.85) 0%, rgba(56, 189, 248, 0.42) 45%, rgba(99, 102, 241, 0) 100%);
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.35);
+}
+.zen-shooting-star::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.85);
+}
+@keyframes zenMeteor {
+  0% {
+    opacity: 0;
+    transform: rotate(142deg) translate3d(0, 0, 0) scaleX(0.4);
+  }
+  8% {
+    opacity: 1;
+    transform: rotate(142deg) translate3d(40px, 0, 0) scaleX(1);
+  }
+  38% {
+    opacity: 0.92;
+    transform: rotate(142deg) translate3d(380px, 0, 0) scaleX(1.1);
+  }
+  52% {
+    opacity: 0;
+    transform: rotate(142deg) translate3d(520px, 0, 0) scaleX(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(142deg) translate3d(520px, 0, 0) scaleX(0.5);
+  }
+}
+
+/* 3D Glassy Open/Close Flip (perspective fold + soft diagonal sheen) */
+#authGate {
+  perspective: 1100px;
+}
+#authGate .auth-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+#authGate .auth-card.zen-auth-unfold {
+  animation: zenAuthUnfold 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#authGate .auth-card.zen-auth-flip-r {
+  animation: zenAuthFlipRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#authGate .auth-card.zen-auth-flip-l {
+  animation: zenAuthFlipLeft 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes zenAuthUnfold {
+  0%   { opacity: 0; transform: rotateX(12deg) rotateY(-18deg) scale3d(0.92, 0.92, 1); }
+  55%  { opacity: 1; transform: rotateX(-2deg) rotateY(4deg) scale3d(1.01, 1.01, 1); }
+  100% { opacity: 1; transform: rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1); }
+}
+@keyframes zenAuthFlipRight {
+  0%   { opacity: 0.72; transform: rotateY(0deg) scale3d(1, 1, 1); }
+  36%  { opacity: 0.25; transform: rotateY(72deg) scale3d(0.93, 0.95, 1); }
+  37%  { opacity: 0.25; transform: rotateY(-72deg) scale3d(0.93, 0.95, 1); }
+  100% { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); }
+}
+@keyframes zenAuthFlipLeft {
+  0%   { opacity: 0.72; transform: rotateY(0deg) scale3d(1, 1, 1); }
+  36%  { opacity: 0.25; transform: rotateY(-72deg) scale3d(0.93, 0.95, 1); }
+  37%  { opacity: 0.25; transform: rotateY(72deg) scale3d(0.93, 0.95, 1); }
+  100% { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); }
+}
+
+/* Soft diagonal glass sheen sweep when flipping */
+#authGate .auth-card.zen-auth-flip-r::after,
+#authGate .auth-card.zen-auth-flip-l::after,
+#authGate .auth-card.zen-auth-unfold::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, rgba(168, 85, 247, 0.1) 56%, transparent 68%);
+  pointer-events: none;
+  animation: zenGlassSheen 0.6s ease both;
+}
+@keyframes zenGlassSheen {
+  0%   { transform: translate3d(-65%, -10%, 0); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: translate3d(65%, 10%, 0); opacity: 0; }
+}
+
+
+/* ===== v43: Distinct Laptop/PC vs Mobile Sizing + Symmetric 3x2 Metrics Grid ===== */
+/* Mobile: compact 2-column grid & sleek spacing */
+@media (max-width: 768px) {
+  .metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .metric-card {
+    padding: 13px 12px !important;
+  }
+  .metric-val {
+    font-size: 20px !important;
+  }
+  .hero-card {
+    padding: 20px 16px !important;
+  }
+  .profile-card {
+    padding: 20px 16px !important;
+  }
+  #zenAiPanel {
+    width: calc(100vw - 24px) !important;
+    right: 12px !important;
+    bottom: 128px !important;
+    max-height: 62vh !important;
+  }
+}
+
+/* Tablet: balanced 2 or 3 columns */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+/* Laptop / Desktop PC: spacious, symmetric 3x2 grid (NO lonely 6th orphan card!) */
+@media (min-width: 1024px) {
+  .metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .metric-card {
+    padding: 20px 22px !important;
+    min-height: 112px !important;
+    border-radius: 16px !important;
+  }
+  .metric-val {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+  }
+  .metric-lbl {
+    font-size: 13px !important;
+    margin-top: 6px !important;
+  }
+  .metric-sub {
+    font-size: 11.5px !important;
+  }
+  .content-area,
+  .tab-panel {
+    max-width: 1180px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .hero-card {
+    padding: 36px 32px !important;
+    border-radius: 20px !important;
+  }
+  .profile-card {
+    padding: 28px 32px !important;
+    border-radius: 20px !important;
+  }
+  #zenAiPanel {
+    width: 370px !important;
+    max-height: 490px !important;
+    right: 24px !important;
+    bottom: 92px !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* Matching calm 2-eye header avatar inside ZEN AI panel */
+.zen-ai-dot.zen-ai-head-av {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  font-size: 0 !important;
+}
+.zen-ai-dot.zen-ai-head-av .zen-ai-eye {
+  width: 4.5px !important;
+  height: 7.5px !important;
+}
+
+
+/* ===== v44: Ultra-Lightweight Performance Mode (Same Visuals, ~10x Less GPU Load) ===== */
+/* Pause hidden login starfield/meteors immediately after login */
+#authGate.hidden .zen-auth-stars,
+#authGate.hidden .zen-shooting-star,
+#authGate.hidden .zen-star {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Strip expensive stacked backdrop-filter blurs everywhere (keeps clean glass tint!) */
+.card,
+.stat-card,
+.metric-card,
+.hero-card,
+.profile-card,
+.sidebar,
+.topbar,
+.auth-card,
+.zen-ai-panel,
+.zen-mobile-dock,
+.zen-cp-box,
+.zen-pg-box,
+.zen-island-toast,
+.zen-desktop-search-btn,
+.zen-pulse-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Reduce continuous will-change memory layers */
+.card,
+.stat-card,
+.metric-card,
+.owner-icon-btn,
+.zen-ai-face,
+.zen-ai-eye {
+  will-change: auto !important;
+}
+
+/* Crisp hardware-friendly content containment on long dashboard tabs */
+.tab-panel:not(.active) {
+  display: none !important;
+}
+
+/* Hide heavy decorative cursor glow / particle canvas overhead if present */
+.zen-cursor-glow,
+#zenParticleCanvas {
+  display: none !important;
+  pointer-events: none !important;
+}

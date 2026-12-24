@@ -26,6 +26,84 @@
     return row;
   }
 
+
+  // ---- Built-in ZEN Knowledge Base (instant, zero-latency answers) ----
+  function getLocalZenReply(raw) {
+    const q = String(raw || '').toLowerCase().trim();
+    if (!q) return null;
+
+    // Developer / Owner / Identity
+    if (/(siapa|who).*(dev|developer|pembuat|creator|bikin|buat|owner|pemilik)|^(dev|owner|developer)$|bertdev|bertzen/i.test(q)) {
+      return 'ZEN WhatsApp Bot & Dashboard ini dikembangkan oleh BertDev (akun developer: BertZen • ID 000001).\n• WhatsApp: 6288740494525\n• TikTok: @nbert67\n• Instagram: @albertttttt67\n• Email: Bertdevzen@gmail.com';
+    }
+    if (/(siapa kamu|kamu siapa|tentang zen|apa itu zen)/i.test(q)) {
+      return 'Aku ZEN AI, asisten bawaan Dashboard ZEN WhatsApp Bot (berbasis Node.js & @whiskeysockets/baileys) yang dibuat oleh BertDev untuk mengelola bot, memantau statistik, dan membantu menjelaskan semua fitur.';
+    }
+
+    // Greeting
+    if (/^(halo|hai|hello|hi|p|assalamualaikum|selamat (pagi|siang|sore|malam))[\s!?.]*$/i.test(q)) {
+      return 'Halo! Aku ZEN AI. Mau tanya cara pakai fitur bot, info developer, atau navigasi dashboard? Silakan ketik aja ya.';
+    }
+
+    // Specific Bot Features
+    if (/mlsolo/i.test(q)) {
+      return 'Fitur .mlsolo1–.mlsolo10 membuat gambar aksi solo hero MLBB lengkap dengan nickname custom tepat di atas HP bar.\nContoh: .mlsolo1 BertDev atau .mlsolo 3 BertDev\nKetik .mlsolo list untuk melihat daftar 10 hero.';
+    }
+    if (/fakemlcp/i.test(q)) {
+      return 'Fitur .fakemlcp membuat banner couple MLBB custom foto, 2 nama, bintang, bendera, dan logo lane.\nFormat: kirim/reply foto lalu ketik .fakemlcp Bert | Zen | 120 | 115 | ID | JUNGLE';
+    }
+    if (/fakeml/i.test(q)) {
+      return 'Fitur .fakeml membuat banner Mythical Immortal MLBB custom foto, nickname, bintang, bendera rounded, dan logo lane asli.\nFormat: kirim/reply foto lalu ketik .fakeml Bert | 1000 | ID | JUNGLE\nPilihan lane: GOLD, EXP, MID, JUNGLE, ROAM.';
+    }
+    if (/mlcp/i.test(q)) {
+      return 'Fitur .mlcp1–.mlcp10 memakai 10 template couple loading screen MLBB asli dengan 2 nickname custom.\nContoh: .mlcp1 Bert | Zen atau .mlcp 1 Bert | Zen\nKetik .mlcp list untuk melihat semua template.';
+    }
+    if (/fakeffcp|ffcp/i.test(q)) {
+      return 'Fitur .fakeffcp membuat lobby couple Free Fire dengan 2 nickname emas di masing-masing bar.\nContoh: .fakeffcp Bert | Zen';
+    }
+    if (/fakeff/i.test(q)) {
+      return 'Fitur .fakeff membuat tampilan lobby Free Fire dengan nickname custom.\nContoh: .fakeff BertDev';
+    }
+    if (/iqc/i.test(q)) {
+      return 'Fitur .iqc membuat stiker quote gaya iPhone dengan jam, persentase baterai, dan pesan custom.\nFormat: .iqc jam|batre|pesan\nContoh: .iqc 21:45|85|Tetap tenang.';
+    }
+    if (/bratvid|brat/i.test(q)) {
+      return 'Fitur .brat membuat stiker teks statis, sedangkan .bratvid1–.bratvid6 membuat stiker video animasi kata demi kata.\nContoh: .bratvid6 halo semuanya selamat datang\n(Teks otomatis menyesuaikan ukuran agar tidak terpotong).';
+    }
+    if (/caristicker|caristiker/i.test(q)) {
+      return 'Fitur .caristicker mencari stiker/meme aman (SafeSearch aktif) lalu mengirimkannya ke WhatsApp.\nContoh: .caristicker kucing lucu';
+    }
+    if (/spack/i.test(q)) {
+      return 'Fitur .spack menggabungkan beberapa gambar atau album menjadi paket stiker WhatsApp otomatis.\nKirim album foto atau reply media lalu ketik .spack.';
+    }
+    if (/attp/i.test(q)) {
+      return 'Fitur .attp membuat stiker teks animasi 6 warna berkedip transparan.\nContoh: .attp ZEN BOT';
+    }
+    if (/setpp/i.test(q)) {
+      return 'Fitur .setpp mengganti foto profil bot langsung lewat FFmpeg 640×640 JPEG (ringan tanpa sharp/jimp).\nReply foto lalu ketik .setpp.';
+    }
+    if (/hpjadul|nokia/i.test(q)) {
+      return 'Fitur .hpjadul membuat gambar SMS Nokia jadul layar biru.\nContoh: .hpjadul Bert | halo apa kabar?';
+    }
+    if (/(pairing|qr|koneksi|hubungkan|connect)/i.test(q)) {
+      return 'Untuk menghubungkan bot WhatsApp, buka menu "QR & Pairing Connect", masukkan nomor bot diawali kode negara (contoh: 628xxx), lalu klik Generate Pairing Code dan masukkan kodenya di WhatsApp > Perangkat Tautan.';
+    }
+    if (/(dashboard|cara kerja|fitur.*apa|daftar fitur|semua fitur|playground|ctrl\+?k)/i.test(q)) {
+      return 'Dashboard ZEN mengatur bot secara real-time:\n• Tekan Ctrl+K (atau tombol Cari di desktop / icon Cari di dock HP) untuk Command Palette & Command Playground.\n• Menu utama: Overview, QR & Pairing, Komunitas, Broadcast, API Key, Plugin, Command Manager, Users, Backup, Logs, Session, Settings & Owner Info.';
+    }
+    if (/(jam berapa|pukul berapa|waktu sekarang|tanggal berapa)/i.test(q)) {
+      const now = new Date();
+      const wib = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 7 * 3600000);
+      const hh = String(wib.getHours()).padStart(2, '0');
+      const mm = String(wib.getMinutes()).padStart(2, '0');
+      return `Sekarang pukul ${hh}:${mm} WIB.`;
+    }
+    if (/(website|web|link|vercel|arcade|market|trader)/i.test(q)) {
+      return 'Ekosistem ZEN:\n• Dashboard: https://zenbert.vercel.app\n• Game Arcade: https://zenarcadee.vercel.app\n• Market Trader: https://zenmarkettt.vercel.app';
+    }
+    return null;
+  }
+
   function buildWidget() {
     if (document.getElementById('zenAiFab')) return;
 
@@ -41,7 +119,7 @@
     panel.innerHTML = `
       <div class="zen-ai-head">
         <div class="zen-ai-title-wrap">
-          <span class="zen-ai-dot">✦</span>
+          <span class="zen-ai-dot zen-ai-head-av"><span class="zen-ai-face zen-ai-face-sm" aria-hidden="true"><span class="zen-ai-eye"></span><span class="zen-ai-eye"></span></span></span>
           <div>
             <strong>ZEN AI</strong>
             <span class="zen-ai-sub">Asisten Gratis • Online</span>
@@ -92,6 +170,11 @@
       if (!prompt) return;
       inp.value = '';
       appendMsg('user', prompt);
+      const localAns = getLocalZenReply(prompt);
+      if (localAns) {
+        appendMsg('bot', localAns);
+        return;
+      }
       const typing = appendMsg('bot', '...');
       sending = true;
       try {

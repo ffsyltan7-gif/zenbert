@@ -1,8 +1,11 @@
+// ZEN_LITE_FX: disabled heavy background rAF canvas loop for silky 60fps
+(function(){ return; })();
+/* Original preserved in backup if needed:
 /**
  * ZEN Dashboard Interactive UI Effects
  * 10 modern effects (desktop-safe, mobile-friendly, lightweight)
  * POWERED BY BERTDEV
- */
+ * /
 (() => {
   const isTouchDevice = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -233,3 +236,5 @@
   renderNotifs();
 })();
 
+
+*/

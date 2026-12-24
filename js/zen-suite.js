@@ -207,8 +207,54 @@
         const dur = (2.8 + (i % 4) * 0.7).toFixed(2);
         dots.push(`<span class="zen-star" style="left:${left}%;top:${top}%;width:${sz}px;height:${sz}px;animation-delay:${del}s;animation-duration:${dur}s"></span>`);
       }
+      // Add 5 sleek diagonal shooting stars (bintang jatuh)
+      const meteors = [
+        { top: '6%',  left: '72%', delay: '0.4s', dur: '3.8s', len: '110px' },
+        { top: '18%', left: '92%', delay: '2.1s', dur: '4.4s', len: '130px' },
+        { top: '3%',  left: '44%', delay: '3.7s', dur: '4.0s', len: '96px'  },
+        { top: '32%', left: '98%', delay: '5.2s', dur: '4.8s', len: '118px' },
+        { top: '12%', left: '58%', delay: '6.8s', dur: '4.2s', len: '104px' },
+      ];
+      for (const m of meteors) {
+        dots.push(`<span class="zen-shooting-star" style="top:${m.top};left:${m.left};width:${m.len};animation-delay:${m.delay};animation-duration:${m.dur}"></span>`);
+      }
       stars.innerHTML = dots.join('');
       gate.insertBefore(stars, gate.firstChild);
+    }
+
+    // 3D Glassy Open/Close Flip (197837.mp4 style) on Login <-> Register switch
+    const authCard = document.querySelector('#authGate .auth-card');
+    if (authCard && !authCard.dataset.zenFlipWired) {
+      authCard.dataset.zenFlipWired = '1';
+      // Initial smooth unfold on load
+      authCard.classList.add('zen-auth-unfold');
+      setTimeout(() => authCard.classList.remove('zen-auth-unfold'), 750);
+
+      const triggerAuthFlip = (dir) => {
+        authCard.classList.remove('zen-auth-flip-l', 'zen-auth-flip-r', 'zen-auth-unfold');
+        void authCard.offsetWidth;
+        authCard.classList.add(dir === 'reg' ? 'zen-auth-flip-r' : 'zen-auth-flip-l');
+        setTimeout(() => authCard.classList.remove('zen-auth-flip-l', 'zen-auth-flip-r'), 560);
+      };
+      const btnLog = document.getElementById('tabLogin');
+      const btnReg = document.getElementById('tabRegister');
+      if (btnLog) btnLog.addEventListener('click', () => triggerAuthFlip('log'));
+      if (btnReg) btnReg.addEventListener('click', () => triggerAuthFlip('reg'));
+    }
+
+    const topbar = document.querySelector('.topbar');
+    if (topbar && !document.getElementById('zenDesktopSearchBtn')) {
+      const sBtn = document.createElement('button');
+      sBtn.id = 'zenDesktopSearchBtn';
+      sBtn.type = 'button';
+      sBtn.className = 'zen-desktop-search-btn';
+      sBtn.title = 'Cari menu / command (Ctrl+K)';
+      sBtn.setAttribute('aria-label', 'Buka Command Palette');
+      sBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg><span>Cari</span><kbd>Ctrl+K</kbd>';
+      sBtn.addEventListener('click', openPalette);
+      const right = topbar.querySelector('.topbar-right') || topbar.lastElementChild;
+      if (right && right.parentNode === topbar) topbar.insertBefore(sBtn, right);
+      else topbar.appendChild(sBtn);
     }
 
     updateGreetingAndPulse();
@@ -222,6 +268,12 @@
     orbGlidePlayed = true;
     const fab = document.getElementById('zenAiFab');
     if (fab) {
+      // Compute exact center offset for ANY viewport (mobile, laptop 1366px, PC 1920px, ultrawide)
+      const rect = fab.getBoundingClientRect();
+      const dx = Math.round(window.innerWidth / 2 - (rect.left + rect.width / 2));
+      const dy = Math.round(window.innerHeight / 2 - (rect.top + rect.height / 2));
+      fab.style.setProperty('--zen-gx', `${dx}px`);
+      fab.style.setProperty('--zen-gy', `${dy}px`);
       fab.classList.remove('zen-ai-glide-in');
       void fab.offsetWidth;
       fab.classList.add('zen-ai-glide-in');
@@ -522,6 +574,8 @@
     const pill = document.getElementById('zenPulsePill');
     if (dock) dock.classList.toggle('hidden', !ok);
     if (pill) pill.classList.toggle('hidden', !ok);
+    const dBtn = document.getElementById('zenDesktopSearchBtn');
+    if (dBtn) dBtn.classList.toggle('hidden', !ok);
     if (ok) {
       updateGreetingAndPulse();
       setTimeout(playAiOrbIntroGlide, 120);
