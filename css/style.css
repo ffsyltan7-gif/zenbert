@@ -5146,8 +5146,7 @@ body:has(#authGate:not(.hidden)) #appShell {
 #authGate .auth-card {
   position: relative !important;
   overflow: hidden !important;
-  transform: none !important;
-  transform-style: flat !important;
+  /* allow WAAPI 3D rotateY */
   backface-visibility: visible !important;
   background: rgba(11, 12, 20, 0.94) !important;
   border: 1px solid rgba(148, 163, 184, 0.22) !important;
@@ -5500,4 +5499,72 @@ html[data-theme="light"] #authGate .auth-card {
   #authGate .auth-card {
     padding: 22px 18px !important;
   }
+}
+
+
+/* ===== v49: Unblocked 3D Spin (Web Animations API) + Clean Dark Google Button ===== */
+#authGate:not(.hidden) {
+  perspective: 1200px !important;
+}
+#authGate .auth-card {
+  overflow: visible !important;
+  transform-origin: center center !important;
+  backface-visibility: visible !important;
+  transform: none; /* NO !important so WAAPI rotateY runs at 60fps everywhere! */
+}
+#authGate .auth-divider {
+  margin: 14px 0 12px !important;
+  opacity: 0.72;
+}
+#googleBtnWrap.google-btn-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+#googleBtnWrap.google-btn-wrap > div {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+#googleBtnWrap.google-btn-wrap iframe {
+  border-radius: 999px !important;
+  margin: 0 auto !important;
+  display: block !important;
+  color-scheme: dark !important;
+}
+html[data-theme="light"] #googleBtnWrap.google-btn-wrap iframe {
+  color-scheme: light !important;
+}
+.btn.btn-google {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: #13131a !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  transition: background 0.18s ease, border-color 0.18s ease !important;
+}
+.btn.btn-google:hover {
+  background: #1c1c27 !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+html[data-theme="light"] .btn.btn-google {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
 }

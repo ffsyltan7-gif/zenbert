@@ -115,16 +115,48 @@
     $('authError').classList.add('hidden');
   }
 
-  $('tabLogin').addEventListener('click', () => {
-    if (authMode === 'login') return;
-    if (typeof window.zenSwitchAuthMode === 'function') window.zenSwitchAuthMode('login', setAuthMode);
-    else setAuthMode('login');
-  });
-  $('tabRegister').addEventListener('click', () => {
-    if (authMode === 'register') return;
-    if (typeof window.zenSwitchAuthMode === 'function') window.zenSwitchAuthMode('register', setAuthMode);
-    else setAuthMode('register');
-  });
+  let _authSpinBusy = false;
+  function spinSwitchAuthMode(targetMode) {
+    if (authMode === targetMode) return;
+    const card = document.querySelector('#authGate .auth-card');
+    if (!card || typeof card.animate !== 'function' || _authSpinBusy) {
+      setAuthMode(targetMode);
+      return;
+    }
+    _authSpinBusy = true;
+    const dir = targetMode === 'register' ? 1 : -1;
+    const glow = dir === 1 ? 'rgba(56,189,248,0.45)' : 'rgba(168,85,247,0.45)';
+    const prevBorder = card.style.borderColor;
+    card.style.borderColor = glow;
+
+    const animOut = card.animate(
+      [
+        { transform: 'perspective(1200px) rotateY(0deg) scale(1)', opacity: 1 },
+        { transform: `perspective(1200px) rotateY(${dir * 90}deg) scale(0.91)`, opacity: 0.2 }
+      ],
+      { duration: 240, easing: 'cubic-bezier(0.55, 0.05, 0.85, 0.35)', fill: 'forwards' }
+    );
+
+    animOut.onfinish = () => {
+      setAuthMode(targetMode);
+      const animIn = card.animate(
+        [
+          { transform: `perspective(1200px) rotateY(${-dir * 90}deg) scale(0.91)`, opacity: 0.2 },
+          { transform: 'perspective(1200px) rotateY(0deg) scale(1)', opacity: 1 }
+        ],
+        { duration: 360, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+      );
+      animIn.onfinish = () => {
+        animOut.cancel();
+        animIn.cancel();
+        card.style.borderColor = prevBorder;
+        _authSpinBusy = false;
+      };
+    };
+  }
+
+  $('tabLogin').addEventListener('click', () => spinSwitchAuthMode('login'));
+  $('tabRegister').addEventListener('click', () => spinSwitchAuthMode('register'));
 
   let humanVerifiedToken = null;
   let hvBusy = false;
@@ -217,13 +249,14 @@
       wrap.innerHTML = '';
       const authForm = $('authForm');
       const targetW = Math.min(400, Math.max(220, Math.round((authForm?.clientWidth || wrap.clientWidth || 320))));
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       window.google.accounts.id.renderButton(wrap, {
-        theme: 'outline',
+        theme: isLight ? 'outline' : 'filled_black',
         size: 'large',
         width: targetW,
         text: 'continue_with',
         shape: 'pill',
-        logo_alignment: 'center',
+        logo_alignment: 'left',
       });
       return true;
     };
