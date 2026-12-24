@@ -4,6 +4,7 @@
  * POWERED BY BERTDEV
  */
 (() => {
+  const isTouchDevice = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
   // 1. Sticky Header Shrinking on Scroll

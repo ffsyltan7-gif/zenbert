@@ -153,8 +153,8 @@
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<div class="zen-orb-core"></div><span class="zen-orb-label">ZEN</span>';
     document.body.appendChild(el);
-    setTimeout(() => el.classList.add('zen-orb-out'), 520);
-    setTimeout(() => el.remove(), 950);
+    setTimeout(() => el.classList.add('zen-orb-out'), 300);
+    setTimeout(() => el.remove(), 580);
   }
 
   // ---- Staggered Card Reveal on Tab Switch ----
@@ -165,7 +165,7 @@
       c.style.animation = 'none';
       // force reflow
       void c.offsetWidth;
-      c.style.animation = `zenCardStagger 0.42s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 55, 240)}ms both`;
+      c.style.animation = `zenCardStagger 0.24s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 30, 120)}ms both`;
     });
   }
 
