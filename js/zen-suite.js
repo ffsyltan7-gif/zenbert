@@ -177,40 +177,66 @@
   }
 
   function mountTopbarPulseAndSearch() {
-    const topbar = document.querySelector('.topbar');
-    if (!topbar || document.getElementById('zenPulsePill')) return;
-
-    const pill = document.createElement('button');
-    pill.id = 'zenPulsePill';
-    pill.type = 'button';
-    pill.className = 'zen-pulse-pill';
-    pill.setAttribute('aria-label', 'Buka Command Palette (Ctrl+K)');
-    pill.innerHTML = `
-      <span class="zen-pulse-dot" aria-hidden="true"></span>
-      <span id="zenPulseTime" class="zen-pulse-time">--:-- WIB</span>
-      <span class="zen-pulse-sep" aria-hidden="true">·</span>
-      <span class="zen-pulse-kbd">⌘K</span>
-    `;
-    pill.addEventListener('click', openPalette);
-
-    const right = topbar.querySelector('.topbar-right') || topbar.lastElementChild;
-    if (right && right.parentNode === topbar) {
-      topbar.insertBefore(pill, right);
-    } else {
-      topbar.appendChild(pill);
-    }
-
-    // Inject subtle smart greeting right above hero headline if present
+    // Inject clean centered smart greeting right inside the hero content flow (above server badge)
     const heroCard = document.querySelector('#tab-overview .hero-card, .hero-card');
     if (heroCard && !document.getElementById('zenSmartGreeting')) {
       const g = document.createElement('div');
       g.id = 'zenSmartGreeting';
       g.className = 'zen-smart-greeting';
-      heroCard.insertBefore(g, heroCard.firstChild);
+      const anchor = heroCard.querySelector('.hero-badge, .server-pill, h1, h2');
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(g, anchor);
+      } else {
+        heroCard.prepend(g);
+      }
+    }
+
+    // Mount subtle twinkling starfield on login/register gate
+    const gate = document.getElementById('authGate');
+    if (gate && !document.getElementById('zenAuthStars')) {
+      const stars = document.createElement('div');
+      stars.id = 'zenAuthStars';
+      stars.className = 'zen-auth-stars';
+      stars.setAttribute('aria-hidden', 'true');
+      const dots = [];
+      for (let i = 0; i < 28; i++) {
+        const left = (i * 37 + 11) % 100;
+        const top = (i * 53 + 7) % 100;
+        const sz = (i % 3 === 0) ? 2.5 : (i % 2 === 0 ? 1.8 : 1.3);
+        const del = ((i * 0.37) % 4).toFixed(2);
+        const dur = (2.8 + (i % 4) * 0.7).toFixed(2);
+        dots.push(`<span class="zen-star" style="left:${left}%;top:${top}%;width:${sz}px;height:${sz}px;animation-delay:${del}s;animation-duration:${dur}s"></span>`);
+      }
+      stars.innerHTML = dots.join('');
+      gate.insertBefore(stars, gate.firstChild);
     }
 
     updateGreetingAndPulse();
-    setInterval(updateGreetingAndPulse, 30000);
+    setInterval(updateGreetingAndPulse, 60000);
+  }
+
+  // Smooth AI orb center -> resting corner glide + card cascade on login open (198261.mp4 inspired)
+  let orbGlidePlayed = false;
+  function playAiOrbIntroGlide() {
+    if (orbGlidePlayed || !isLoggedIn()) return;
+    orbGlidePlayed = true;
+    const fab = document.getElementById('zenAiFab');
+    if (fab) {
+      fab.classList.remove('zen-ai-glide-in');
+      void fab.offsetWidth;
+      fab.classList.add('zen-ai-glide-in');
+      setTimeout(() => fab.classList.remove('zen-ai-glide-in'), 1450);
+    }
+    const panel = document.querySelector('#tab-overview.active, .tab-panel.active');
+    if (panel) {
+      const cards = panel.querySelectorAll('.hero-card, .profile-card, .card, .stat-card, .bento-card');
+      cards.forEach((c, i) => {
+        c.classList.remove('zen-cascade-in');
+        void c.offsetWidth;
+        c.style.animationDelay = `${Math.min(180 + i * 70, 720)}ms`;
+        c.classList.add('zen-cascade-in');
+      });
+    }
   }
 
   // ---------- 3. Command Palette (Ctrl + K) ----------
@@ -496,7 +522,12 @@
     const pill = document.getElementById('zenPulsePill');
     if (dock) dock.classList.toggle('hidden', !ok);
     if (pill) pill.classList.toggle('hidden', !ok);
-    if (ok) updateGreetingAndPulse();
+    if (ok) {
+      updateGreetingAndPulse();
+      setTimeout(playAiOrbIntroGlide, 120);
+    } else {
+      orbGlidePlayed = false;
+    }
   }
 
   function init() {
