@@ -33,7 +33,7 @@
     fab.id = 'zenAiFab';
     fab.type = 'button';
     fab.setAttribute('aria-label', 'Buka Chat AI ZEN');
-    fab.innerHTML = '<span class="zen-ai-fab-sym">✦</span>';
+    fab.innerHTML = '<span class="zen-ai-face" aria-hidden="true"><span class="zen-ai-eye"></span><span class="zen-ai-eye"></span></span>';
 
     const panel = document.createElement('div');
     panel.id = 'zenAiPanel';
@@ -54,7 +54,7 @@
       </div>
       <div id="zenAiMsgs" class="zen-ai-msgs">
         <div class="zen-ai-msg bot">
-          <div class="zen-ai-bubble">Halo! Aku ZEN AI. Tanyakan apa saja, hitung matematika, cek jam WIB, pantun, atau info Wikipedia.</div>
+          <div class="zen-ai-bubble">Halo! Aku ZEN AI. Jika ingin bertanya atau butuh bantuan apa saja, silakan ya.</div>
         </div>
       </div>
       <form id="zenAiForm" class="zen-ai-form">

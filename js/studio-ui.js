@@ -144,46 +144,55 @@
     init();
   }
 
-  // ---- Lightweight 3D "Z" Splash (replaces purple ball orb) ----
-  let zSplashRunning = false;
-  function playEntryOrb() {
-    if (zSplashRunning || document.getElementById('zenEntryOrb')) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    zSplashRunning = true;
-
-    const el = document.createElement('div');
-    el.id = 'zenEntryOrb';
-    el.className = 'zen-z3d-overlay';
-    el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `
-      <div class="zen-z3d-stage">
-        <div class="zen-z3d-card">
-          <div class="zen-z3d-face zen-z3d-front">
-            <img src="/zen-logo.png" alt="Z" class="zen-z3d-img" />
-          </div>
-          <div class="zen-z3d-face zen-z3d-back">
-            <svg viewBox="0 0 64 64" class="zen-z3d-svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="zenZ3dGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#c084fc"/>
-                  <stop offset="50%" stop-color="#ffffff"/>
-                  <stop offset="100%" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-              <path d="M14 14h36v8L25 46h25v8H14v-8l25-24H14z" fill="url(#zenZ3dGrad)"/>
-            </svg>
-          </div>
-        </div>
-        <span class="zen-z3d-label">ZEN</span>
+  // ---- Smooth "Z" Morph Burst Transition (entry & every menu switch) ----
+  let zBurstTimerA = null;
+  let zBurstTimerB = null;
+  function buildZBurstMarkup() {
+    const rays = [];
+    for (let i = 0; i < 12; i++) {
+      const deg = i * 30;
+      rays.push(`<span class="zen-zb-ray" style="--deg:${deg}deg"></span>`);
+    }
+    return `
+      <div class="zen-zb-stage">
+        <div class="zen-zb-rays">${rays.join('')}</div>
+        <div class="zen-zb-square"></div>
+        <svg class="zen-zb-outline" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M22 20H98V39L50 81H98V100H22V81L70 39H22Z"
+                fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+        </svg>
+        <svg class="zen-zb-solid" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M28 24H92V40L52 80H92V96H28V80L68 40H28Z" fill="currentColor"/>
+        </svg>
+        <div class="zen-zb-dash"><span></span></div>
       </div>
     `;
-    document.body.appendChild(el);
-    setTimeout(() => el.classList.add('zen-orb-out'), 520);
-    setTimeout(() => {
-      el.remove();
-      zSplashRunning = false;
-    }, 820);
   }
+
+  function playZBurst(mode = 'entry') {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const prev = document.getElementById('zenEntryOrb');
+    if (prev) prev.remove();
+    if (zBurstTimerA) clearTimeout(zBurstTimerA);
+    if (zBurstTimerB) clearTimeout(zBurstTimerB);
+
+    const isFast = mode === 'fast';
+    const el = document.createElement('div');
+    el.id = 'zenEntryOrb';
+    el.className = isFast ? 'zen-zb-overlay zen-zb-fast' : 'zen-zb-overlay';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = buildZBurstMarkup();
+    document.body.appendChild(el);
+
+    const outDelay = isFast ? 380 : 660;
+    const rmDelay = isFast ? 620 : 940;
+    zBurstTimerA = setTimeout(() => el.classList.add('zen-zb-out'), outDelay);
+    zBurstTimerB = setTimeout(() => {
+      if (el.parentNode) el.remove();
+    }, rmDelay);
+  }
+  function playEntryOrb() { playZBurst('entry'); }
+  window.__zenPlayZBurst = playZBurst;
 
   // ---- Staggered Card Reveal on Tab Switch ----
   function staggerActiveTab(panel) {
@@ -245,10 +254,12 @@
   }
 
   document.addEventListener('click', (e) => {
-    const nav = e.target.closest('.nav-item[data-tab]');
+    const nav = e.target.closest('.nav-item[data-tab], [data-goto]');
     if (nav) {
-      const tabId = `tab-${nav.dataset.tab}`;
-      setTimeout(() => staggerActiveTab(document.getElementById(tabId)), 16);
+      const targetTab = nav.dataset.tab || nav.dataset.goto;
+      const tabId = `tab-${targetTab}`;
+      playZBurst('fast');
+      setTimeout(() => staggerActiveTab(document.getElementById(tabId)), 180);
       return;
     }
     const socBtn = e.target.closest('[data-soc-tab]');

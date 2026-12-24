@@ -3897,3 +3897,684 @@ html.zen-theme-anim .icon-btn,
 html.zen-theme-anim .nav-item {
   transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease !important;
 }
+
+
+/* ===== v36: Smooth Monochrome "Z" Morph Burst Transition (Dark & Light) ===== */
+#zenEntryOrb.zen-zb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 7, 11, 0.96);
+  color: #f8fafc;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+html[data-theme="light"] #zenEntryOrb.zen-zb-overlay {
+  background: rgba(248, 249, 252, 0.96);
+  color: #0b0d14;
+}
+#zenEntryOrb.zen-zb-overlay.zen-zb-fast {
+  background: rgba(7, 7, 11, 0.88);
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="light"] #zenEntryOrb.zen-zb-overlay.zen-zb-fast {
+  background: rgba(248, 249, 252, 0.88);
+}
+#zenEntryOrb.zen-zb-overlay.zen-zb-out {
+  opacity: 0;
+  transform: scale3d(1.12, 1.12, 1);
+}
+
+.zen-zb-stage {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tilted rounded square pre-loader morphing into Z */
+.zen-zb-square {
+  position: absolute;
+  width: 28px;
+  height: 22px;
+  border-radius: 6px;
+  background: currentColor;
+  will-change: transform, opacity;
+  animation: zenZbSquare 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.zen-zb-fast .zen-zb-square {
+  animation-duration: 0.36s;
+}
+@keyframes zenZbSquare {
+  0%   { opacity: 0; transform: translate3d(0, 6px, 0) scale3d(0.6, 0.6, 1) rotate(-26deg); }
+  22%  { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(-18deg); }
+  58%  { opacity: 1; transform: translate3d(0, -2px, 0) scale3d(1.06, 1.06, 1) rotate(14deg); }
+  85%  { opacity: 0; transform: translate3d(0, 0, 0) scale3d(2.0, 2.0, 1) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0) scale3d(2.2, 2.2, 1) rotate(0deg); }
+}
+
+/* Crisp thin loading dash under square */
+.zen-zb-dash {
+  position: absolute;
+  bottom: 24px;
+  width: 34px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: rgba(128, 128, 145, 0.28);
+  overflow: hidden;
+  animation: zenZbDashOut 0.62s ease forwards;
+}
+.zen-zb-fast .zen-zb-dash {
+  animation-duration: 0.34s;
+}
+.zen-zb-dash span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left center;
+  animation: zenZbDashFill 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes zenZbDashFill {
+  0%   { transform: scaleX(0.1); }
+  100% { transform: scaleX(1); }
+}
+@keyframes zenZbDashOut {
+  0%, 60% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+/* Outer outlined Z bursting open */
+.zen-zb-outline {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  color: currentColor;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: zenZbOutline 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+}
+.zen-zb-fast .zen-zb-outline {
+  width: 96px;
+  height: 96px;
+  animation: zenZbOutline 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+}
+@keyframes zenZbOutline {
+  0%   { opacity: 0; transform: scale3d(0.45, 0.45, 1) rotate(-8deg); }
+  45%  { opacity: 0.92; transform: scale3d(1.0, 1.0, 1) rotate(0deg); }
+  85%  { opacity: 0.95; transform: scale3d(1.06, 1.06, 1) rotate(0deg); }
+  100% { opacity: 0; transform: scale3d(1.22, 1.22, 1) rotate(0deg); }
+}
+
+/* Inner solid bold Z */
+.zen-zb-solid {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  color: currentColor;
+  opacity: 0;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.32));
+  will-change: transform, opacity;
+  animation: zenZbSolid 0.66s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+}
+.zen-zb-fast .zen-zb-solid {
+  width: 56px;
+  height: 56px;
+  animation: zenZbSolid 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+@keyframes zenZbSolid {
+  0%   { opacity: 0; transform: scale3d(0.3, 0.3, 1) rotate(-14deg); }
+  40%  { opacity: 1; transform: scale3d(1.04, 1.04, 1) rotate(-2deg); }
+  75%  { opacity: 1; transform: scale3d(0.98, 0.98, 1) rotate(0deg); }
+  100% { opacity: 0; transform: scale3d(1.3, 1.3, 1) rotate(0deg); }
+}
+
+/* 12 radial sunburst tick rays */
+.zen-zb-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.zen-zb-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0;
+  transform-origin: center center;
+  transform: translate3d(-50%, -50%, 0) rotate(var(--deg)) translate3d(0, -40px, 0) scaleY(0.2);
+  will-change: transform, opacity;
+  animation: zenZbRay 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+.zen-zb-fast .zen-zb-ray {
+  height: 11px;
+  animation: zenZbRay 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+@keyframes zenZbRay {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(var(--deg)) translate3d(0, -34px, 0) scaleY(0.2); }
+  42%  { opacity: 0.9; transform: translate3d(-50%, -50%, 0) rotate(var(--deg)) translate3d(0, -58px, 0) scaleY(1); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) rotate(var(--deg)) translate3d(0, -76px, 0) scaleY(0.3); }
+}
+
+
+/* ===== v37: Calm Cute 2-Eye AI Button + Subtle Micro-Animations ===== */
+#zenAiFab {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #161822 0%, #0d0f16 100%) !important;
+  border: 1.5px solid rgba(168, 85, 247, 0.36) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(56, 189, 248, 0.14) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease,
+              box-shadow 0.2s ease !important;
+  animation: zenAiFloat 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+html[data-theme="light"] #zenAiFab {
+  background: linear-gradient(145deg, #171923 0%, #0d0e14 100%) !important;
+  border-color: rgba(124, 58, 237, 0.32) !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22) !important;
+}
+#zenAiFab:hover {
+  transform: translate3d(0, -2px, 0) scale3d(1.06, 1.06, 1) !important;
+  border-color: rgba(168, 85, 247, 0.65) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 16px rgba(168, 85, 247, 0.22) !important;
+}
+#zenAiFab:active {
+  transform: scale3d(0.94, 0.94, 1) !important;
+}
+@keyframes zenAiFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -3px, 0); }
+}
+
+.zen-ai-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  animation: zenAiLook 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+.zen-ai-eye {
+  display: block;
+  width: 6.5px;
+  height: 11px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #f8fafc 0%, #c4b5fd 100%);
+  box-shadow: 0 0 6px rgba(196, 181, 253, 0.38);
+  transform-origin: center center;
+  animation: zenAiBlink 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes zenAiLook {
+  0%, 18%  { transform: translate3d(0, 0, 0); }
+  26%, 40% { transform: translate3d(-4px, -1px, 0); }
+  50%, 62% { transform: translate3d(4px, 0, 0); }
+  72%, 82% { transform: translate3d(0, 2px, 0); }
+  90%, 100%{ transform: translate3d(0, 0, 0); }
+}
+@keyframes zenAiBlink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94%                     { transform: scaleY(0.12); }
+}
+
+/* Lightweight hover/press animations on developer social icons & cards */
+.owner-icon-btn {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.18s ease,
+              background-color 0.18s ease,
+              color 0.18s ease !important;
+  will-change: transform;
+}
+.owner-icon-btn:hover {
+  transform: translate3d(0, -2px, 0) scale3d(1.06, 1.06, 1);
+  border-color: rgba(168, 85, 247, 0.45) !important;
+}
+.owner-icon-btn:active {
+  transform: scale3d(0.93, 0.93, 1);
+}
+.owner-support-btn {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.18s ease !important;
+}
+.owner-support-btn:hover {
+  transform: translate3d(0, -1px, 0);
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+/* ===== v38: Calm ZEN AI Header Avatar & Send Button ===== */
+.zen-ai-head-av {
+  background: linear-gradient(145deg, #161822 0%, #0d0f16 100%) !important;
+  border: 1.5px solid rgba(168, 85, 247, 0.36) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.zen-ai-face-sm {
+  gap: 5px !important;
+}
+.zen-ai-face-sm .zen-ai-eye {
+  width: 4.5px !important;
+  height: 7.5px !important;
+}
+#zenAiSendBtn,
+.zen-ai-send {
+  background: linear-gradient(135deg, #1e2230 0%, #2b2442 100%) !important;
+  border: 1px solid rgba(168, 85, 247, 0.42) !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+  transition: transform 0.16s ease, border-color 0.16s ease !important;
+}
+#zenAiSendBtn:hover,
+.zen-ai-send:hover {
+  border-color: rgba(168, 85, 247, 0.72) !important;
+  transform: scale3d(1.05, 1.05, 1);
+}
+
+
+/* ===== v39: ZEN Minimal Modern Suite (Dark & Light, 60fps GPU) ===== */
+.zen-pulse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(18, 20, 28, 0.78);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 10px;
+  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+html[data-theme="light"] .zen-pulse-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+.zen-pulse-pill:hover {
+  border-color: rgba(168, 85, 247, 0.45);
+  transform: translate3d(0, -1px, 0);
+}
+.zen-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+  animation: zenPulseBeat 2.4s ease-in-out infinite;
+}
+@keyframes zenPulseBeat {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.82); }
+}
+.zen-pulse-sep { opacity: 0.35; }
+.zen-pulse-kbd {
+  font-size: 10.5px;
+  opacity: 0.72;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.zen-smart-greeting {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(196, 181, 253, 0.88);
+  margin-bottom: 6px;
+}
+html[data-theme="light"] .zen-smart-greeting {
+  color: #6d28d9;
+}
+
+/* Dynamic Island Toast */
+.zen-island-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 100000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(10, 11, 16, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, -18px, 0) scale3d(0.94, 0.94, 1);
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: min(90vw, 420px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme="light"] .zen-island-toast {
+  background: rgba(17, 19, 26, 0.96);
+  color: #ffffff;
+}
+.zen-island-toast.show {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
+}
+.zen-it-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.zen-it-dot.ok   { background: #34d399; }
+.zen-it-dot.warn { background: #fbbf24; }
+.zen-it-dot.info { background: #a855f7; }
+
+/* Command Palette & Playground Overlay */
+.zen-cp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(12vh, 92px) 14px 20px;
+  background: rgba(5, 6, 10, 0.62);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.zen-cp-overlay.open { opacity: 1; }
+.zen-cp-overlay.hidden { display: none !important; }
+
+.zen-cp-box,
+.zen-pg-box {
+  width: 100%;
+  max-width: 540px;
+  border-radius: 16px;
+  background: #10121a;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: translate3d(0, 8px, 0) scale3d(0.98, 0.98, 1);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #f1f5f9;
+}
+html[data-theme="light"] .zen-cp-box,
+html[data-theme="light"] .zen-pg-box {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+.zen-cp-overlay.open .zen-cp-box,
+.zen-cp-overlay.open .zen-pg-box {
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+.zen-cp-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.zen-cp-search-row input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font-size: 14px;
+}
+.zen-cp-esc {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: inherit;
+  cursor: pointer;
+}
+.zen-cp-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px;
+}
+.zen-cp-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+.zen-cp-item:hover,
+.zen-cp-item.is-active {
+  background: rgba(168, 85, 247, 0.14);
+}
+.zen-cp-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.zen-cp-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zen-cp-hint {
+  font-size: 11.5px;
+  opacity: 0.62;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zen-cp-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+.zen-cp-empty {
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* Playground Modal */
+.zen-pg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.zen-pg-title { font-size: 15px; font-weight: 700; }
+.zen-pg-sub { font-size: 12px; opacity: 0.65; margin-top: 2px; }
+.zen-pg-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 18px 6px;
+}
+.zen-pg-tab {
+  padding: 6px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.zen-pg-tab.active {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.52);
+}
+.zen-pg-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 10px 18px 14px;
+}
+.zen-pg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.zen-pg-field input {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-size: 13px;
+  outline: none;
+}
+html[data-theme="light"] .zen-pg-field input {
+  background: #f8fafc;
+}
+.zen-pg-field input:focus {
+  border-color: rgba(168, 85, 247, 0.58);
+}
+.zen-pg-out-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.zen-pg-out {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 12.5px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+html[data-theme="light"] .zen-pg-out {
+  background: #f1f5f9;
+}
+.zen-pg-copy {
+  padding: 9px 15px;
+  border-radius: 9px;
+  border: 1px solid rgba(168, 85, 247, 0.48);
+  background: rgba(168, 85, 247, 0.18);
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mobile Floating Quick-Action Dock */
+.zen-mobile-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 9990;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(12, 13, 19, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="light"] .zen-mobile-dock {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+.zen-md-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 62px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+html[data-theme="light"] .zen-md-btn {
+  color: #475569;
+}
+.zen-md-btn svg {
+  width: 17px;
+  height: 17px;
+}
+.zen-md-btn.active {
+  background: rgba(168, 85, 247, 0.18);
+  color: #f8fafc;
+}
+html[data-theme="light"] .zen-md-btn.active {
+  background: rgba(124, 58, 237, 0.14);
+  color: #4c1d95;
+}
+.zen-md-btn:active {
+  transform: scale3d(0.92, 0.92, 1);
+}
+
+@media (max-width: 768px) {
+  .zen-mobile-dock:not(.hidden) { display: inline-flex; }
+  .zen-pulse-sep, .zen-pulse-kbd { display: none; }
+  .zen-pulse-pill { padding: 0 9px; height: 29px; font-size: 11px; margin-right: 6px; }
+  body { padding-bottom: 76px; }
+}
