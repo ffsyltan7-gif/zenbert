@@ -115,8 +115,16 @@
     $('authError').classList.add('hidden');
   }
 
-  $('tabLogin').addEventListener('click', () => setAuthMode('login'));
-  $('tabRegister').addEventListener('click', () => setAuthMode('register'));
+  $('tabLogin').addEventListener('click', () => {
+    if (authMode === 'login') return;
+    if (typeof window.zenSwitchAuthMode === 'function') window.zenSwitchAuthMode('login', setAuthMode);
+    else setAuthMode('login');
+  });
+  $('tabRegister').addEventListener('click', () => {
+    if (authMode === 'register') return;
+    if (typeof window.zenSwitchAuthMode === 'function') window.zenSwitchAuthMode('register', setAuthMode);
+    else setAuthMode('register');
+  });
 
   let humanVerifiedToken = null;
   let hvBusy = false;
@@ -300,6 +308,7 @@
       }
     } catch (_) {
       $('authGate').classList.remove('hidden');
+      if ($('appShell')) $('appShell').classList.add('hidden');
     }
   }
 
@@ -352,6 +361,8 @@
     try {
       const gate = $('authGate');
       if (gate) gate.classList.remove('hidden');
+      const shell = $('appShell');
+      if (shell) shell.classList.add('hidden');
       const sidebar = $('sidebar');
       if (sidebar) sidebar.classList.remove('open');
       const backdrop = $('sidebarBackdrop');
