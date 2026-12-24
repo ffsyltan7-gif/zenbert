@@ -161,7 +161,7 @@
 
   const items = [
     {
-      text: '✨ Dashboard ZEN aktif — semua efek interaktif & fitur PP/Banner siap dipakai.',
+      text: '✦ Dashboard ZEN aktif — semua efek interaktif & fitur PP/Banner siap dipakai.',
       time: 'Baru saja',
     },
   ];
@@ -223,7 +223,7 @@
       const cur = (statusEl.textContent || '').trim();
       if (cur && cur !== lastStatus) {
         lastStatus = cur;
-        window.zenPushNotif(`📡 Status Gateway berubah: <b>${cur}</b>`);
+        window.zenPushNotif(`◉ Status Gateway berubah: <b>${cur}</b>`);
       }
     });
     mo.observe(statusEl, { childList: true, characterData: true, subtree: true });

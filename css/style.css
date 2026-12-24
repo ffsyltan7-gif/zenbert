@@ -2855,3 +2855,148 @@ body,
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+
+
+/* ==== ZEN MONOCHROME + SUBTLE NEON PURPLE/BLUE THEME (v26) ==== */
+:root {
+  --bg: #07070c;
+  --bg-elev: #0c0c14;
+  --card: #0e0e18;
+  --card-2: #12121f;
+  --border: rgba(168, 85, 247, 0.22);
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --text: #f4f4f9;
+  --muted: #989eb2;
+  --zen-purple: #a855f7;
+  --zen-blue: #38bdf8;
+  --zen-indigo: #6366f1;
+}
+
+body {
+  background:
+    radial-gradient(620px circle at 12% 0%, rgba(168, 85, 247, 0.11), transparent 60%),
+    radial-gradient(560px circle at 92% 18%, rgba(56, 189, 248, 0.08), transparent 62%),
+    #07070c !important;
+  color: #f4f4f9 !important;
+}
+
+.topbar,
+.sidebar {
+  background: rgba(9, 9, 15, 0.92) !important;
+  border-color: rgba(168, 85, 247, 0.18) !important;
+  backdrop-filter: blur(14px);
+}
+
+.card,
+.zen-notif-panel,
+.soc-wrap,
+.soc-modal-card {
+  background: linear-gradient(180deg, rgba(16, 16, 26, 0.96), rgba(10, 10, 16, 0.98)) !important;
+  border: 1px solid rgba(168, 85, 247, 0.22) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.card:hover,
+.soc-user-card:hover {
+  border-color: rgba(139, 92, 246, 0.42) !important;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.14), 0 0 28px rgba(56, 189, 248, 0.07) !important;
+}
+
+.soc-tabs {
+  display: grid !important;
+  grid-template-columns: 0.85fr 1.35fr 0.8fr !important;
+  gap: 6px !important;
+}
+
+.soc-tab-btn {
+  background: #0d0d16 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #e4e4ee !important;
+  font-size: 0.72rem !important;
+  padding: 9px 4px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  letter-spacing: 0.01em;
+}
+
+.soc-tab-btn.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.88), rgba(56, 189, 248, 0.62)) !important;
+  border-color: rgba(168, 85, 247, 0.65) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.28), 0 0 20px rgba(56, 189, 248, 0.14) !important;
+}
+
+.soc-chat-box,
+.soc-user-card,
+.soc-thread,
+input,
+textarea,
+select {
+  background: #0a0a12 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #f4f4f9 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(168, 85, 247, 0.58) !important;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.18), 0 0 10px rgba(56, 189, 248, 0.12) !important;
+  outline: none !important;
+}
+
+.btn-primary {
+  background: #f4f4f9 !important;
+  color: #090910 !important;
+  border: 1px solid rgba(168, 85, 247, 0.35) !important;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.18) !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ffffff, #e9d5ff) !important;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.32), 0 0 22px rgba(56, 189, 248, 0.16) !important;
+}
+
+.btn-secondary,
+.icon-btn {
+  background: rgba(15, 15, 24, 0.9) !important;
+  border: 1px solid rgba(168, 85, 247, 0.22) !important;
+  color: #f0f0f7 !important;
+}
+
+.icon-btn:hover,
+.btn-secondary:hover {
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16) !important;
+}
+
+.zen-notif-panel {
+  border-color: rgba(139, 92, 246, 0.38) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 22px rgba(139, 92, 246, 0.14), 0 0 26px rgba(56, 189, 248, 0.08) !important;
+}
+
+.soc-badge.dev {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(56, 189, 248, 0.75)) !important;
+  color: #ffffff !important;
+}
+
+.soc-mini-av {
+  background: linear-gradient(135deg, #7c3aed, #0ea5e9) !important;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.26) !important;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(56, 189, 248, 0.08)) !important;
+  border-color: rgba(168, 85, 247, 0.42) !important;
+  color: #ffffff !important;
+}
+
+.zen-scroll-progress {
+  background: linear-gradient(90deg, #a855f7, #38bdf8, #ffffff) !important;
+}
+
+.status-pill {
+  border-color: rgba(168, 85, 247, 0.24) !important;
+  background: rgba(12, 12, 20, 0.9) !important;
+}
