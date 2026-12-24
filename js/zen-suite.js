@@ -222,24 +222,39 @@
       gate.insertBefore(stars, gate.firstChild);
     }
 
-    // 3D Glassy Open/Close Flip (197837.mp4 style) on Login <-> Register switch
+    // Unmistakable 2-phase 3D Glassy Buka-Tutup Flip on Masuk <-> Daftar Akun (197837.mp4 style)
     const authCard = document.querySelector('#authGate .auth-card');
     if (authCard && !authCard.dataset.zenFlipWired) {
       authCard.dataset.zenFlipWired = '1';
-      // Initial smooth unfold on load
-      authCard.classList.add('zen-auth-unfold');
-      setTimeout(() => authCard.classList.remove('zen-auth-unfold'), 750);
+      // Initial smooth unfold when auth screen opens
+      authCard.classList.add('zen-glass-open-init');
+      setTimeout(() => authCard.classList.remove('zen-glass-open-init'), 780);
 
-      const triggerAuthFlip = (dir) => {
-        authCard.classList.remove('zen-auth-flip-l', 'zen-auth-flip-r', 'zen-auth-unfold');
+      let flipping = false;
+      const play2PhaseFlip = (dir) => {
+        if (flipping) return;
+        flipping = true;
+        // Phase 1: Close / fold inward with glowing border
+        authCard.classList.remove('zen-glass-open', 'zen-glass-open-init', 'zen-glass-close-l', 'zen-glass-close-r');
         void authCard.offsetWidth;
-        authCard.classList.add(dir === 'reg' ? 'zen-auth-flip-r' : 'zen-auth-flip-l');
-        setTimeout(() => authCard.classList.remove('zen-auth-flip-l', 'zen-auth-flip-r'), 560);
+        authCard.classList.add(dir === 'reg' ? 'zen-glass-close-r' : 'zen-glass-close-l');
+
+        // Phase 2: Unfold open with diagonal glass sheen sweep
+        setTimeout(() => {
+          authCard.classList.remove('zen-glass-close-l', 'zen-glass-close-r');
+          void authCard.offsetWidth;
+          authCard.classList.add('zen-glass-open');
+          setTimeout(() => {
+            authCard.classList.remove('zen-glass-open');
+            flipping = false;
+          }, 420);
+        }, 240);
       };
+
       const btnLog = document.getElementById('tabLogin');
       const btnReg = document.getElementById('tabRegister');
-      if (btnLog) btnLog.addEventListener('click', () => triggerAuthFlip('log'));
-      if (btnReg) btnReg.addEventListener('click', () => triggerAuthFlip('reg'));
+      if (btnLog) btnLog.addEventListener('click', () => play2PhaseFlip('log'), true);
+      if (btnReg) btnReg.addEventListener('click', () => play2PhaseFlip('reg'), true);
     }
 
     const topbar = document.querySelector('.topbar');

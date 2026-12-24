@@ -5061,3 +5061,56 @@ html[data-theme="light"] .zen-shooting-star {
   display: none !important;
   pointer-events: none !important;
 }
+
+
+/* ===== v45: Rock-Solid 2-Phase 3D Glassy Buka-Tutup Flip (Zero Conflict) ===== */
+#authGate {
+  perspective: 1100px !important;
+}
+#authGate .auth-card {
+  transform-origin: center center !important;
+  transform-style: preserve-3d !important;
+  backface-visibility: visible !important;
+}
+#authGate .auth-card.zen-glass-open-init {
+  animation: zenGlassOpenInit 0.72s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+#authGate .auth-card.zen-glass-close-r {
+  animation: zenGlassCloseR 0.25s cubic-bezier(0.55, 0, 1, 0.45) both !important;
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.28), 0 0 44px rgba(168, 85, 247, 0.2) !important;
+}
+#authGate .auth-card.zen-glass-close-l {
+  animation: zenGlassCloseL 0.25s cubic-bezier(0.55, 0, 1, 0.45) both !important;
+  border-color: rgba(168, 85, 247, 0.65) !important;
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.28), 0 0 44px rgba(56, 189, 248, 0.2) !important;
+}
+#authGate .auth-card.zen-glass-open {
+  animation: zenGlassOpenUnfold 0.4s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+@keyframes zenGlassOpenInit {
+  0%   { opacity: 0; transform: rotateX(14deg) rotateY(-24deg) scale3d(0.88, 0.88, 1); }
+  60%  { opacity: 1; transform: rotateX(-2deg) rotateY(4deg) scale3d(1.02, 1.02, 1); }
+  100% { opacity: 1; transform: rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1); }
+}
+@keyframes zenGlassCloseR {
+  0%   { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); }
+  100% { opacity: 0.22; transform: rotateY(76deg) scale3d(0.9, 0.94, 1); }
+}
+@keyframes zenGlassCloseL {
+  0%   { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); }
+  100% { opacity: 0.22; transform: rotateY(-76deg) scale3d(0.9, 0.94, 1); }
+}
+@keyframes zenGlassOpenUnfold {
+  0%   { opacity: 0.25; transform: rotateY(-68deg) scale3d(0.9, 0.94, 1); }
+  65%  { opacity: 1; transform: rotateY(5deg) scale3d(1.015, 1.015, 1); }
+  100% { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); }
+}
+#authGate .auth-card.zen-glass-open::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 36%, rgba(255, 255, 255, 0.16) 50%, rgba(56, 189, 248, 0.12) 56%, transparent 68%);
+  pointer-events: none;
+  animation: zenGlassSheen 0.48s ease both;
+}

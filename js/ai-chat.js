@@ -201,7 +201,7 @@
   }
 
   // ---- Glassy Login / Register Flip Morph ----
-  function wireGlassyAuthFlip() {
+  function wireGlassyAuthFlip() { return; // Handled cleanly by js/zen-suite.js (prevents conflict)
     const gate = document.getElementById('authGate');
     if (!gate) return;
     const card = gate.querySelector('.auth-card');
