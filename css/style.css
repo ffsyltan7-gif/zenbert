@@ -2856,147 +2856,582 @@ body,
   gap: 8px;
 }
 
-
-/* ==== ZEN MONOCHROME + SUBTLE NEON PURPLE/BLUE THEME (v26) ==== */
-:root {
-  --bg: #07070c;
-  --bg-elev: #0c0c14;
-  --card: #0e0e18;
-  --card-2: #12121f;
-  --border: rgba(168, 85, 247, 0.22);
-  --border-soft: rgba(255, 255, 255, 0.08);
-  --text: #f4f4f9;
-  --muted: #989eb2;
-  --zen-purple: #a855f7;
-  --zen-blue: #38bdf8;
-  --zen-indigo: #6366f1;
+/* ==== ZEN v27: FULL-WIDTH TOPBAR + SCOPED DARK/LIGHT + STUDIO UI ==== */
+.main-wrap {
+  padding-top: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.topbar {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 960px) {
+  .main-wrap { padding: 0 !important; }
+  .content { padding: 14px 12px 26px !important; }
+  .topbar { padding: 0 12px !important; }
 }
 
-body {
+/* ---- DARK MODE (Obsidian Black + White + Soft Neon Purple & Blue) ---- */
+html[data-theme="dark"] body,
+html:not([data-theme="light"]) body {
   background:
     radial-gradient(620px circle at 12% 0%, rgba(168, 85, 247, 0.11), transparent 60%),
     radial-gradient(560px circle at 92% 18%, rgba(56, 189, 248, 0.08), transparent 62%),
     #07070c !important;
   color: #f4f4f9 !important;
 }
-
-.topbar,
-.sidebar {
-  background: rgba(9, 9, 15, 0.92) !important;
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .sidebar,
+html:not([data-theme="light"]) .topbar,
+html:not([data-theme="light"]) .sidebar {
+  background: rgba(9, 9, 15, 0.94) !important;
   border-color: rgba(168, 85, 247, 0.18) !important;
-  backdrop-filter: blur(14px);
+  color: #f4f4f9 !important;
 }
-
-.card,
-.zen-notif-panel,
-.soc-wrap,
-.soc-modal-card {
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .zen-notif-panel,
+html[data-theme="dark"] .soc-wrap,
+html[data-theme="dark"] .soc-modal-card,
+html:not([data-theme="light"]) .card,
+html:not([data-theme="light"]) .zen-notif-panel,
+html:not([data-theme="light"]) .soc-wrap,
+html:not([data-theme="light"]) .soc-modal-card {
   background: linear-gradient(180deg, rgba(16, 16, 26, 0.96), rgba(10, 10, 16, 0.98)) !important;
   border: 1px solid rgba(168, 85, 247, 0.22) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  color: #f4f4f9 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+html[data-theme="dark"] .soc-chat-box,
+html[data-theme="dark"] .soc-user-card,
+html[data-theme="dark"] .soc-thread,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: #0a0a12 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #f4f4f9 !important;
+}
+html[data-theme="dark"] .btn-primary {
+  background: #f4f4f9 !important;
+  color: #090910 !important;
+  border: 1px solid rgba(168, 85, 247, 0.35) !important;
+}
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .soc-tab-btn {
+  background: rgba(15, 15, 24, 0.92) !important;
+  border: 1px solid rgba(168, 85, 247, 0.24) !important;
+  color: #f0f0f7 !important;
+}
+html[data-theme="dark"] .status-pill {
+  background: rgba(14, 14, 22, 0.94) !important;
+  border: 1px solid rgba(168, 85, 247, 0.28) !important;
+  color: #f0f0f7 !important;
 }
 
-.card:hover,
-.soc-user-card:hover {
-  border-color: rgba(139, 92, 246, 0.42) !important;
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.14), 0 0 28px rgba(56, 189, 248, 0.07) !important;
+/* ---- LIGHT MODE (Crisp White + Dark Slate + Soft Purple/Blue Accent) ---- */
+html[data-theme="light"] body {
+  background:
+    radial-gradient(620px circle at 10% 0%, rgba(168, 85, 247, 0.10), transparent 58%),
+    radial-gradient(560px circle at 92% 14%, rgba(56, 189, 248, 0.10), transparent 60%),
+    #f5f6fb !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .topbar,
+html[data-theme="light"] .sidebar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .card,
+html[data-theme="light"] .zen-notif-panel,
+html[data-theme="light"] .soc-wrap,
+html[data-theme="light"] .soc-modal-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(124, 58, 237, 0.18) !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] .card h1,
+html[data-theme="light"] .card h2,
+html[data-theme="light"] .card h3,
+html[data-theme="light"] .card strong,
+html[data-theme="light"] .zen-studio-title,
+html[data-theme="light"] .soc-modal-card strong,
+html[data-theme="light"] .nav-item,
+html[data-theme="light"] .profile-name {
+  color: #0f172a !important;
+}
+html[data-theme="light"] .muted,
+html[data-theme="light"] .zen-studio-sub,
+html[data-theme="light"] .zen-metric-meta span,
+html[data-theme="light"] .soc-user-sub {
+  color: #475569 !important;
+}
+html[data-theme="light"] .soc-chat-box,
+html[data-theme="light"] .soc-user-card,
+html[data-theme="light"] .soc-thread,
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .btn-primary {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(124, 58, 237, 0.3) !important;
+}
+html[data-theme="light"] .btn-secondary,
+html[data-theme="light"] .icon-btn,
+html[data-theme="light"] .soc-tab-btn,
+html[data-theme="light"] .zen-style-chip {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .status-pill {
+  background: #f1f5f9 !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .zen-metric-box {
+  background: #f8fafc !important;
+  border-color: rgba(124, 58, 237, 0.16) !important;
+}
+html[data-theme="light"] .zen-ring-bg { stroke: rgba(15, 23, 42, 0.1); }
+html[data-theme="light"] .badge,
+html[data-theme="light"] .pill,
+html[data-theme="light"] .chip {
+  color: #1e293b;
 }
 
+/* ---- SHARED KOMUNITAS TAB GRID (1 row, fits mobile cleanly) ---- */
 .soc-tabs {
   display: grid !important;
   grid-template-columns: 0.85fr 1.35fr 0.8fr !important;
   gap: 6px !important;
 }
-
 .soc-tab-btn {
-  background: #0d0d16 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #e4e4ee !important;
   font-size: 0.72rem !important;
   padding: 9px 4px !important;
   white-space: nowrap !important;
   overflow: hidden !important;
-  text-overflow: clip !important;
-  letter-spacing: 0.01em;
 }
-
 .soc-tab-btn.active {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.88), rgba(56, 189, 248, 0.62)) !important;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(56, 189, 248, 0.7)) !important;
   border-color: rgba(168, 85, 247, 0.65) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.28), 0 0 20px rgba(56, 189, 248, 0.14) !important;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.25) !important;
 }
-
-.soc-chat-box,
-.soc-user-card,
-.soc-thread,
-input,
-textarea,
-select {
-  background: #0a0a12 !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
-  color: #f4f4f9 !important;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: rgba(168, 85, 247, 0.58) !important;
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.18), 0 0 10px rgba(56, 189, 248, 0.12) !important;
-  outline: none !important;
-}
-
-.btn-primary {
-  background: #f4f4f9 !important;
-  color: #090910 !important;
-  border: 1px solid rgba(168, 85, 247, 0.35) !important;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.18) !important;
-}
-
-.btn-primary:hover {
-  background: linear-gradient(135deg, #ffffff, #e9d5ff) !important;
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.32), 0 0 22px rgba(56, 189, 248, 0.16) !important;
-}
-
-.btn-secondary,
-.icon-btn {
-  background: rgba(15, 15, 24, 0.9) !important;
-  border: 1px solid rgba(168, 85, 247, 0.22) !important;
-  color: #f0f0f7 !important;
-}
-
-.icon-btn:hover,
-.btn-secondary:hover {
-  border-color: rgba(56, 189, 248, 0.45) !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16) !important;
-}
-
-.zen-notif-panel {
-  border-color: rgba(139, 92, 246, 0.38) !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 22px rgba(139, 92, 246, 0.14), 0 0 26px rgba(56, 189, 248, 0.08) !important;
-}
-
-.soc-badge.dev {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(56, 189, 248, 0.75)) !important;
-  color: #ffffff !important;
-}
-
-.soc-mini-av {
-  background: linear-gradient(135deg, #7c3aed, #0ea5e9) !important;
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.26) !important;
-}
-
-.nav-item.active {
-  background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(56, 189, 248, 0.08)) !important;
-  border-color: rgba(168, 85, 247, 0.42) !important;
-  color: #ffffff !important;
-}
-
 .zen-scroll-progress {
   background: linear-gradient(90deg, #a855f7, #38bdf8, #ffffff) !important;
 }
+.soc-badge.dev {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(56, 189, 248, 0.8)) !important;
+  color: #ffffff !important;
+}
+.soc-mini-av {
+  background: linear-gradient(135deg, #7c3aed, #0ea5e9) !important;
+}
 
-.status-pill {
-  border-color: rgba(168, 85, 247, 0.24) !important;
-  background: rgba(12, 12, 20, 0.9) !important;
+/* ---- ZEN LIVE STUDIO WIDGETS (inspired by reference videos) ---- */
+.zen-studio-card {
+  margin-top: 16px;
+  padding: 18px;
+  animation: zenFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes zenFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.zen-studio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.zen-studio-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.zen-studio-sub {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+.zen-studio-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.38);
+  color: #a855f7;
+  background: rgba(168, 85, 247, 0.09);
+  white-space: nowrap;
+}
+.zen-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 640px) {
+  .zen-insights-grid { grid-template-columns: 1fr; }
+}
+.zen-metric-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(12, 12, 20, 0.75);
+  border: 1px solid rgba(168, 85, 247, 0.16);
+}
+.zen-ring-svg { width: 52px; height: 52px; flex-shrink: 0; transform: rotate(-90deg); }
+.zen-ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 7; }
+.zen-ring-fg {
+  fill: none;
+  stroke: url(#zenRingGrad);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 201;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zen-metric-meta { display: flex; flex-direction: column; min-width: 0; }
+.zen-metric-meta strong { font-size: 0.96rem; font-weight: 800; line-height: 1.2; }
+.zen-metric-meta span { font-size: 0.7rem; color: #94a3b8; }
+
+.zen-mini-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 44px;
+  width: 78px;
+  flex-shrink: 0;
+}
+.zen-mini-bars span {
+  flex: 1;
+  height: var(--h, 50%);
+  border-radius: 4px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #38bdf8, #a855f7);
+  transition: height 0.4s ease, opacity 0.2s ease;
+}
+.zen-mini-bars span:hover { opacity: 0.78; }
+
+.zen-spark-svg { width: 88px; height: 42px; flex-shrink: 0; overflow: visible; }
+.zen-spark-area { fill: url(#zenSparkFill); }
+.zen-spark-line {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.45));
+}
+
+.zen-style-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.zen-style-label { font-size: 0.73rem; font-weight: 700; opacity: 0.75; }
+.zen-style-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.zen-style-chip {
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  background: rgba(15, 15, 24, 0.85);
+  color: #e2e8f0;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.zen-style-chip:active { transform: scale(0.95); }
+.zen-style-chip.active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(56, 189, 248, 0.7));
+  border-color: rgba(168, 85, 247, 0.75);
+  color: #ffffff;
+}
+
+/* ---- 4 UI STYLE PRESETS (persisted in localStorage) ---- */
+html[data-ui-style="glass"] .card,
+html[data-ui-style="glass"] .zen-notif-panel {
+  background: rgba(18, 18, 34, 0.48) !important;
+  backdrop-filter: blur(18px) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+html[data-theme="light"][data-ui-style="glass"] .card {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-color: rgba(124, 58, 237, 0.22) !important;
+}
+html[data-ui-style="cyber"][data-theme="dark"] body {
+  background: radial-gradient(700px circle at 20% 0%, rgba(14, 165, 233, 0.18), transparent 60%), #050a18 !important;
+}
+html[data-ui-style="cyber"][data-theme="dark"] .card {
+  border-color: rgba(56, 189, 248, 0.34) !important;
+  background: linear-gradient(180deg, rgba(8, 20, 48, 0.94), rgba(5, 11, 28, 0.98)) !important;
+}
+html[data-ui-style="mono"] .card,
+html[data-ui-style="mono"] .zen-notif-panel,
+html[data-ui-style="mono"] .btn-primary,
+html[data-ui-style="mono"] .soc-tab-btn.active,
+html[data-ui-style="mono"] .zen-style-chip.active {
+  border-color: currentColor !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+html[data-theme="dark"][data-ui-style="mono"] .card { background: #000000 !important; color: #ffffff !important; border-color: #ffffff !important; }
+html[data-theme="dark"][data-ui-style="mono"] .soc-tab-btn.active,
+html[data-theme="dark"][data-ui-style="mono"] .zen-style-chip.active { background: #ffffff !important; color: #000000 !important; }
+html[data-theme="light"][data-ui-style="mono"] .card { background: #ffffff !important; color: #000000 !important; border-color: #000000 !important; }
+html[data-theme="light"][data-ui-style="mono"] .soc-tab-btn.active,
+html[data-theme="light"][data-ui-style="mono"] .zen-style-chip.active { background: #000000 !important; color: #ffffff !important; }
+
+
+/* ==== ZEN v28: LOGIN & ENTRY ORB ANIMATIONS + STAGGERED TAB REVEAL ==== */
+@keyframes zenAuthIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes zenCardStagger {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes zenOrbPulse {
+  0%, 100% { transform: scale(0.94); box-shadow: 0 0 26px rgba(168, 85, 247, 0.55), 0 0 54px rgba(56, 189, 248, 0.35); }
+  50% { transform: scale(1.06); box-shadow: 0 0 42px rgba(168, 85, 247, 0.78), 0 0 78px rgba(56, 189, 248, 0.52); }
+}
+
+#authGate .auth-card,
+#authGate .card {
+  animation: zenAuthIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#zenEntryOrb {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(7, 7, 12, 0.86);
+  backdrop-filter: blur(10px);
+  opacity: 1;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+html[data-theme="light"] #zenEntryOrb {
+  background: rgba(245, 246, 251, 0.88);
+}
+#zenEntryOrb.zen-orb-out {
+  opacity: 0;
+  transform: scale(1.04);
+}
+.zen-orb-core {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c084fc 38%, #38bdf8 78%, #312e81 100%);
+  animation: zenOrbPulse 0.9s ease-in-out infinite;
+}
+.zen-orb-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  color: #e9d5ff;
+  text-transform: uppercase;
+}
+html[data-theme="light"] .zen-orb-label {
+  color: #4c1d95;
+}
+
+
+/* ==== ZEN v29: GLASSY LOGIN FORM v3 + FLOATING AI CHAT ORB ==== */
+@keyframes zenGlassFlip {
+  0%   { opacity: 0.35; transform: perspective(900px) rotateY(-12deg) scale(0.96); }
+  55%  { opacity: 1;    transform: perspective(900px) rotateY(3deg) scale(1.01); }
+  100% { opacity: 1;    transform: perspective(900px) rotateY(0deg) scale(1); }
+}
+.zen-glass-auth {
+  position: relative !important;
+  background: linear-gradient(155deg, rgba(16, 18, 30, 0.72), rgba(8, 10, 18, 0.86)) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 28px rgba(139, 92, 246, 0.14),
+    0 0 36px rgba(56, 189, 248, 0.10) !important;
+  overflow: hidden;
+}
+html[data-theme="light"] .zen-glass-auth {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82), rgba(241, 245, 255, 0.90)) !important;
+  border-color: rgba(99, 102, 241, 0.32) !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.zen-glass-auth::before,
+.zen-glass-auth::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  border-color: rgba(56, 189, 248, 0.78);
+  border-style: solid;
+}
+.zen-glass-auth::before {
+  top: 10px; left: 10px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 10px;
+}
+.zen-glass-auth::after {
+  bottom: 10px; right: 10px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 10px;
+  border-color: rgba(168, 85, 247, 0.78);
+}
+.zen-glass-flip {
+  animation: zenGlassFlip 0.42s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* ---- Floating AI Chat Orb & Panel ---- */
+#zenAiFab {
+  position: fixed;
+  right: 18px;
+  bottom: 76px;
+  z-index: 950;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(192, 132, 252, 0.65);
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #a855f7 45%, #38bdf8 95%);
+  color: #0b0b12;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(139, 92, 246, 0.45), 0 0 18px rgba(56, 189, 248, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#zenAiFab:hover { transform: scale(1.07); }
+#zenAiFab:active { transform: scale(0.94); }
+#zenAiFab.open { transform: rotate(45deg) scale(0.96); }
+.zen-ai-fab-sym { line-height: 1; color: #ffffff; text-shadow: 0 0 8px rgba(0, 0, 0, 0.35); }
+
+.zen-ai-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 136px;
+  z-index: 960;
+  width: min(350px, calc(100vw - 24px));
+  height: min(440px, calc(100vh - 180px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(11, 11, 19, 0.96);
+  border: 1px solid rgba(168, 85, 247, 0.38);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68), 0 0 22px rgba(139, 92, 246, 0.16);
+  backdrop-filter: blur(16px);
+  animation: zenCardStagger 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zen-ai-panel.hidden { display: none !important; }
+html[data-theme="light"] .zen-ai-panel {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(124, 58, 237, 0.25);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+.zen-ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.zen-ai-title-wrap { display: flex; align-items: center; gap: 9px; }
+.zen-ai-title-wrap strong { display: block; font-size: 0.9rem; line-height: 1.1; }
+.zen-ai-sub { display: block; font-size: 0.68rem; color: #94a3b8; }
+.zen-ai-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #a855f7, #38bdf8);
+  color: #ffffff; font-size: 0.85rem;
+}
+.zen-ai-head-actions { display: flex; gap: 6px; }
+.zen-ai-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: transparent; color: inherit; cursor: pointer; font-size: 0.85rem;
+}
+
+.zen-ai-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zen-ai-msg { display: flex; }
+.zen-ai-msg.user { justify-content: flex-end; }
+.zen-ai-bubble {
+  max-width: 84%;
+  padding: 8px 12px;
+  border-radius: 13px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(148, 163, 184, 0.14);
+}
+.zen-ai-msg.user .zen-ai-bubble {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(56, 189, 248, 0.72));
+  color: #ffffff;
+}
+
+.zen-ai-form {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+.zen-ai-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+}
+.zen-ai-send {
+  width: 36px; height: 36px; border-radius: 10px;
+  border: none; cursor: pointer; font-weight: 800; font-size: 1rem;
+  background: linear-gradient(135deg, #a855f7, #38bdf8);
+  color: #ffffff;
 }
