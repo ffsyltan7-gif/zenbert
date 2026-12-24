@@ -3761,3 +3761,139 @@ html[data-theme="light"] .nav-item.active svg {
   stroke: #ffffff !important;
   opacity: 1 !important;
 }
+
+
+/* ===== v35: 3D Z Splash + Login Menu Stagger + Ultra-Smooth Theme Fade ===== */
+#zenEntryOrb.zen-z3d-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 7, 12, 0.92);
+  backdrop-filter: none !important;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  will-change: opacity;
+}
+html[data-theme="light"] #zenEntryOrb.zen-z3d-overlay {
+  background: rgba(245, 246, 251, 0.94);
+}
+#zenEntryOrb.zen-z3d-overlay.zen-orb-out {
+  opacity: 0;
+}
+
+.zen-z3d-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  perspective: 720px;
+}
+
+.zen-z3d-card {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  transform-style: preserve-3d;
+  animation: zenZ3DSpin 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.zen-z3d-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: linear-gradient(145deg, #11131d 0%, #090a10 100%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+.zen-z3d-back {
+  transform: rotateY(180deg);
+}
+.zen-z3d-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.zen-z3d-svg {
+  width: 44px;
+  height: 44px;
+}
+.zen-z3d-label {
+  font-family: 'Orbitron', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: #e9d5ff;
+  text-indent: 0.34em;
+  animation: zenZ3DLabelIn 0.42s ease both;
+}
+html[data-theme="light"] .zen-z3d-label {
+  color: #18181b;
+}
+
+@keyframes zenZ3DSpin {
+  0% {
+    transform: translate3d(0, 12px, 0) scale3d(0.76, 0.76, 1) rotateY(-180deg) rotateX(12deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translate3d(0, 0, 0) scale3d(1.06, 1.06, 1) rotateY(14deg) rotateX(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateY(0deg) rotateX(0deg);
+    opacity: 1;
+  }
+}
+@keyframes zenZ3DLabelIn {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Staggered All-Menu Entrance after Login */
+@keyframes zenNavSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes zenTopbarIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.topbar.zen-topbar-in {
+  animation: zenTopbarIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Lightweight 60fps Light/Dark fade (replaces heavy ViewTransition raster clip) */
+html.zen-theme-anim,
+html.zen-theme-anim body,
+html.zen-theme-anim .topbar,
+html.zen-theme-anim .sidebar,
+html.zen-theme-anim .card,
+html.zen-theme-anim .soc-wrap,
+html.zen-theme-anim .btn,
+html.zen-theme-anim .icon-btn,
+html.zen-theme-anim .nav-item {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease !important;
+}

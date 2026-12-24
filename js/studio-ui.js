@@ -144,17 +144,45 @@
     init();
   }
 
-  // ---- Entry Orb Splash (inspired by modern AI dashboard transition) ----
+  // ---- Lightweight 3D "Z" Splash (replaces purple ball orb) ----
+  let zSplashRunning = false;
   function playEntryOrb() {
-    if (document.getElementById('zenEntryOrb')) return;
+    if (zSplashRunning || document.getElementById('zenEntryOrb')) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    zSplashRunning = true;
+
     const el = document.createElement('div');
     el.id = 'zenEntryOrb';
+    el.className = 'zen-z3d-overlay';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="zen-orb-core"></div><span class="zen-orb-label">ZEN</span>';
+    el.innerHTML = `
+      <div class="zen-z3d-stage">
+        <div class="zen-z3d-card">
+          <div class="zen-z3d-face zen-z3d-front">
+            <img src="/zen-logo.png" alt="Z" class="zen-z3d-img" />
+          </div>
+          <div class="zen-z3d-face zen-z3d-back">
+            <svg viewBox="0 0 64 64" class="zen-z3d-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="zenZ3dGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c084fc"/>
+                  <stop offset="50%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <path d="M14 14h36v8L25 46h25v8H14v-8l25-24H14z" fill="url(#zenZ3dGrad)"/>
+            </svg>
+          </div>
+        </div>
+        <span class="zen-z3d-label">ZEN</span>
+      </div>
+    `;
     document.body.appendChild(el);
-    setTimeout(() => el.classList.add('zen-orb-out'), 300);
-    setTimeout(() => el.remove(), 580);
+    setTimeout(() => el.classList.add('zen-orb-out'), 520);
+    setTimeout(() => {
+      el.remove();
+      zSplashRunning = false;
+    }, 820);
   }
 
   // ---- Staggered Card Reveal on Tab Switch ----
@@ -162,14 +190,58 @@
     if (!panel) return;
     panel.style.animation = 'none';
     void panel.offsetWidth;
-    panel.style.animation = 'zenPanelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both';
+    panel.style.animation = 'zenPanelEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both';
 
     const cards = panel.querySelectorAll('.card, .social-card, .soc-card, .soc-wrap, .zen-studio-card, .stat-card, .hero-card');
     cards.forEach((c, i) => {
       c.style.animation = 'none';
       void c.offsetWidth;
-      c.style.animation = `zenCardStagger 0.26s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 32, 130)}ms both`;
+      c.style.animation = `zenCardStagger 0.24s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 28, 120)}ms both`;
     });
+  }
+
+  // ---- Staggered All-Menu Entrance After Login ----
+  let shellAnimated = false;
+  function animateShellMenuEntrance() {
+    if (shellAnimated) return;
+    shellAnimated = true;
+
+    const topbar = document.querySelector('.topbar');
+    if (topbar) {
+      topbar.classList.remove('zen-topbar-in');
+      void topbar.offsetWidth;
+      topbar.classList.add('zen-topbar-in');
+    }
+
+    const navItems = document.querySelectorAll('.sidebar .nav-item');
+    navItems.forEach((item, i) => {
+      item.style.animation = 'none';
+      void item.offsetWidth;
+      item.style.animation = `zenNavSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 26, 280)}ms both`;
+    });
+
+    const activePanel = document.querySelector('.tab-panel.active');
+    if (activePanel) staggerActiveTab(activePanel);
+  }
+
+  function watchDashboardLogin() {
+    const shell = document.getElementById('appShell');
+    if (!shell) return;
+    if (!shell.classList.contains('hidden')) {
+      animateShellMenuEntrance();
+      return;
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => {
+        if (!shell.classList.contains('hidden')) {
+          playEntryOrb();
+          setTimeout(animateShellMenuEntrance, 60);
+        } else {
+          shellAnimated = false;
+        }
+      });
+      obs.observe(shell, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   document.addEventListener('click', (e) => {
@@ -187,25 +259,18 @@
         if (!pane) return;
         pane.style.animation = 'none';
         void pane.offsetWidth;
-        pane.style.animation = 'zenSubPaneIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both';
+        pane.style.animation = 'zenSubPaneIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both';
       }, 16);
     }
   });
 
-  // Trigger orb splash & stagger right after page load (or login form submit)
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       playEntryOrb();
-      staggerActiveTab(document.querySelector('.tab-panel.active'));
+      watchDashboardLogin();
     });
   } else {
     playEntryOrb();
-    staggerActiveTab(document.querySelector('.tab-panel.active'));
+    watchDashboardLogin();
   }
-
-  document.addEventListener('submit', (e) => {
-    if (e.target && e.target.closest('#authGate')) {
-      playEntryOrb();
-    }
-  });
 })();
