@@ -16,12 +16,57 @@
     }
   }
   applyTheme((() => { try { return localStorage.getItem('zen_theme') || 'dark'; } catch (_) { return 'dark'; } })());
+  function toggleThemeAnimated(triggerEl) {
+    const curr = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = curr === 'light' ? 'dark' : 'light';
+
+    // Spin the moon/sun icon gently
+    const topBtn = $('topbarThemeBtn');
+    if (topBtn) {
+      topBtn.classList.remove('zen-theme-spin');
+      void topBtn.offsetWidth;
+      topBtn.classList.add('zen-theme-spin');
+    }
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && typeof document.startViewTransition === 'function') {
+      const rect = triggerEl ? triggerEl.getBoundingClientRect() : null;
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+      document.documentElement.style.setProperty('--theme-x', `${x}px`);
+      document.documentElement.style.setProperty('--theme-y', `${y}px`);
+      document.documentElement.style.setProperty('--theme-r', `${maxR}px`);
+
+      const vt = document.startViewTransition(() => applyTheme(next));
+      vt.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxR}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 460,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      }).catch(() => {});
+      return;
+    }
+
+    // Smooth fallback for browsers without View Transitions
+    document.documentElement.classList.add('zen-theme-anim');
+    applyTheme(next);
+    setTimeout(() => document.documentElement.classList.remove('zen-theme-anim'), 420);
+  }
+
   ['sidebarThemeToggle', 'topbarThemeBtn'].forEach((id) => {
     const el = $(id);
-    if (el) el.addEventListener('click', () => {
-      const curr = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      applyTheme(curr === 'light' ? 'dark' : 'light');
-    });
+    if (el) el.addEventListener('click', () => toggleThemeAnimated(el));
   });
 
   // Dismiss Z splash loader smoothly
@@ -181,12 +226,15 @@
         },
       });
       wrap.innerHTML = '';
+      const authForm = $('authForm');
+      const targetW = Math.min(400, Math.max(220, Math.round((authForm?.clientWidth || wrap.clientWidth || 320))));
       window.google.accounts.id.renderButton(wrap, {
-        theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'outline' : 'filled_black',
+        theme: 'outline',
         size: 'large',
-        width: 320,
+        width: targetW,
         text: 'continue_with',
-        shape: 'rectangular',
+        shape: 'pill',
+        logo_alignment: 'center',
       });
       return true;
     };

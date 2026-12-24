@@ -137,9 +137,34 @@
     });
   }
 
+  function syncAiVisibility() {
+    const fab = document.getElementById('zenAiFab');
+    const panel = document.getElementById('zenAiPanel');
+    const gate = document.getElementById('authGate');
+    const shell = document.getElementById('appShell');
+    const loggedIn = (!gate || gate.classList.contains('hidden')) && (!shell || !shell.classList.contains('hidden'));
+    if (fab) fab.classList.toggle('hidden', !loggedIn);
+    if (!loggedIn && panel) {
+      isOpen = false;
+      panel.classList.add('hidden');
+      if (fab) fab.classList.remove('open');
+    }
+  }
+
+  function watchAuthState() {
+    const targets = [document.getElementById('authGate'), document.getElementById('appShell')].filter(Boolean);
+    if (targets.length && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(syncAiVisibility);
+      targets.forEach((el) => obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] }));
+    }
+    syncAiVisibility();
+    window.addEventListener('pageshow', syncAiVisibility);
+  }
+
   function init() {
     buildWidget();
     wireGlassyAuthFlip();
+    watchAuthState();
   }
 
   if (document.readyState === 'loading') {

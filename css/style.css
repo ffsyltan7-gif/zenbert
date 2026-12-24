@@ -2967,7 +2967,7 @@ html[data-theme="light"] .card h3,
 html[data-theme="light"] .card strong,
 html[data-theme="light"] .zen-studio-title,
 html[data-theme="light"] .soc-modal-card strong,
-html[data-theme="light"] .nav-item,
+html[data-theme="light"] .nav-item:not(.active),
 html[data-theme="light"] .profile-name {
   color: #0f172a !important;
 }
@@ -3538,4 +3538,226 @@ html[data-theme="light"] #zenEntryOrb {
 /* Hide desktop cursor glow completely on touch devices */
 @media (hover: none), (pointer: coarse) {
   .zen-cursor-glow { display: none !important; }
+}
+
+
+/* ===== v31: Clean Google Pill Button & Hide AI Chat on Login ===== */
+.google-btn-wrap {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.google-btn-wrap > div,
+.google-btn-wrap iframe {
+  border-radius: 999px !important;
+  max-width: 100% !important;
+  color-scheme: light;
+}
+.btn-google {
+  border-radius: 999px !important;
+  height: 42px;
+  padding: 0 18px;
+  background: #ffffff !important;
+  color: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.btn-google:hover {
+  background: #f4f4f6 !important;
+  box-shadow: 0 6px 22px rgba(168, 85, 247, 0.22);
+}
+.btn-google:active {
+  transform: scale3d(0.98, 0.98, 1);
+}
+html[data-theme="light"] .btn-google {
+  border-color: rgba(0, 0, 0, 0.14) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+#zenAiFab.hidden {
+  display: none !important;
+  pointer-events: none !important;
+}
+body:has(#authGate:not(.hidden)) #zenAiFab,
+body:has(#authGate:not(.hidden)) #zenAiPanel,
+body:has(#appShell.hidden) #zenAiFab,
+body:has(#appShell.hidden) #zenAiPanel {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+
+/* ===== v32: Silky Tab/Menu & Komunitas Transitions + Sleek Scrollbar ===== */
+@keyframes zenPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale3d(0.992, 0.992, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes zenSubPaneIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-panel.active {
+  animation: zenPanelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+.tab-panel.active.zen-panel-reanim {
+  animation: zenPanelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.soc-pane:not(.hidden) {
+  animation: zenSubPaneIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.nav-item {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease, box-shadow 0.2s ease !important;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .nav-item:hover:not(.active) {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+.nav-item:active {
+  transform: scale3d(0.975, 0.975, 1) !important;
+}
+.nav-item.active {
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.22);
+}
+
+/* Sleek ultra-thin sidebar scrollbar (replaces bright default Chrome scrollbar) */
+.sidebar,
+.sidebar-nav,
+.content,
+.soc-messages {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.38) transparent;
+}
+.sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar,
+.content::-webkit-scrollbar,
+.soc-messages::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.sidebar::-webkit-scrollbar-track,
+.sidebar-nav::-webkit-scrollbar-track,
+.content::-webkit-scrollbar-track,
+.soc-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb,
+.sidebar-nav::-webkit-scrollbar-thumb,
+.content::-webkit-scrollbar-thumb,
+.soc-messages::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.32);
+  border-radius: 999px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover,
+.sidebar-nav::-webkit-scrollbar-thumb:hover,
+.content::-webkit-scrollbar-thumb:hover,
+.soc-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+}
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .sidebar-nav,
+html[data-theme="light"] .content {
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+html[data-theme="light"] .sidebar::-webkit-scrollbar-thumb,
+html[data-theme="light"] .sidebar-nav::-webkit-scrollbar-thumb,
+html[data-theme="light"] .content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+
+/* ===== v33: Smooth Circular Light/Dark Theme Transition ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.zen-theme-anim,
+html.zen-theme-anim body,
+html.zen-theme-anim .topbar,
+html.zen-theme-anim .sidebar,
+html.zen-theme-anim .card,
+html.zen-theme-anim .soc-wrap,
+html.zen-theme-anim .btn,
+html.zen-theme-anim .icon-btn,
+html.zen-theme-anim .nav-item {
+  transition: background-color 0.36s ease, color 0.36s ease, border-color 0.36s ease, box-shadow 0.36s ease !important;
+}
+
+@keyframes zenThemeSpin {
+  0% {
+    transform: rotate(-140deg) scale3d(0.7, 0.7, 1);
+    opacity: 0.4;
+  }
+  65% {
+    transform: rotate(12deg) scale3d(1.12, 1.12, 1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale3d(1, 1, 1);
+    opacity: 1;
+  }
+}
+
+#topbarThemeBtn.zen-theme-spin svg {
+  animation: zenThemeSpin 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+#topbarThemeBtn {
+  overflow: hidden;
+  transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#topbarThemeBtn:active {
+  transform: scale3d(0.92, 0.92, 1);
+}
+
+
+/* ===== v34: High-Contrast Active Sidebar Nav in Light Mode ===== */
+html[data-theme="light"] .nav-item.active {
+  background: linear-gradient(135deg, #18181b 0%, #3b0764 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28) !important;
+}
+html[data-theme="light"] .nav-item.active .nav-svg,
+html[data-theme="light"] .nav-item.active svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
 }

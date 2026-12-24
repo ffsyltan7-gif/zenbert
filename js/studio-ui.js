@@ -160,20 +160,36 @@
   // ---- Staggered Card Reveal on Tab Switch ----
   function staggerActiveTab(panel) {
     if (!panel) return;
-    const cards = panel.querySelectorAll('.card, .soc-wrap, .zen-studio-card');
+    panel.style.animation = 'none';
+    void panel.offsetWidth;
+    panel.style.animation = 'zenPanelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both';
+
+    const cards = panel.querySelectorAll('.card, .social-card, .soc-card, .soc-wrap, .zen-studio-card, .stat-card, .hero-card');
     cards.forEach((c, i) => {
       c.style.animation = 'none';
-      // force reflow
       void c.offsetWidth;
-      c.style.animation = `zenCardStagger 0.24s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 30, 120)}ms both`;
+      c.style.animation = `zenCardStagger 0.26s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 32, 130)}ms both`;
     });
   }
 
   document.addEventListener('click', (e) => {
     const nav = e.target.closest('.nav-item[data-tab]');
-    if (!nav) return;
-    const tabId = `tab-${nav.dataset.tab}`;
-    setTimeout(() => staggerActiveTab(document.getElementById(tabId)), 20);
+    if (nav) {
+      const tabId = `tab-${nav.dataset.tab}`;
+      setTimeout(() => staggerActiveTab(document.getElementById(tabId)), 16);
+      return;
+    }
+    const socBtn = e.target.closest('[data-soc-tab]');
+    if (socBtn) {
+      const paneId = `soc-pane-${socBtn.dataset.socTab}`;
+      setTimeout(() => {
+        const pane = document.getElementById(paneId);
+        if (!pane) return;
+        pane.style.animation = 'none';
+        void pane.offsetWidth;
+        pane.style.animation = 'zenSubPaneIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both';
+      }, 16);
+    }
   });
 
   // Trigger orb splash & stagger right after page load (or login form submit)
