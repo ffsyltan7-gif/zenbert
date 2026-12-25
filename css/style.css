@@ -6048,3 +6048,154 @@ html[data-theme="light"] .zen-splash.zen-splash-sig {
   96%     { transform: scale(15); opacity: 0.9; }
   100%    { transform: scale(18); opacity: 0; }
 }
+
+
+/* ===== v56: Silky 60fps Z -> ZEN Splash (Pure transform + opacity, Zero Duplicate Box) ===== */
+.zen-splash.zen-splash-sig {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #090c18 !important;
+  overflow: hidden !important;
+  transition: opacity 0.4s ease, visibility 0.4s ease !important;
+}
+html[data-theme="light"] .zen-splash.zen-splash-sig {
+  background: #1d4ed8 !important;
+}
+.zen-sig-camera {
+  position: relative;
+  width: auto !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  will-change: transform, opacity;
+  transform-origin: center center;
+  animation: zenSigZoomSmooth 3.4s linear both !important;
+}
+.zen-sig-lockup {
+  position: relative;
+  width: 220px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zen-sig-mark {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 68px !important;
+  height: 68px !important;
+  margin-left: -34px !important;
+  margin-top: -34px !important;
+  will-change: transform, opacity;
+  animation: zenSigZSmooth 3.4s linear both !important;
+}
+.zen-sig-word-mask {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128px;
+  height: 64px;
+  margin-left: -18px;
+  margin-top: -32px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.zen-sig-wordmark {
+  position: static !important;
+  display: inline-block !important;
+  clip-path: none !important;
+  font-family: 'Orbitron', 'Inter', sans-serif !important;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  will-change: transform, opacity;
+  animation: zenSigZenSmooth 3.4s linear both !important;
+}
+
+@keyframes zenSigZSmooth {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.8);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    animation-timing-function: ease;
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(-58px, 0, 0) scale(0.95);
+    animation-timing-function: ease;
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(-58px, 0, 0) scale(0.95);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  80%, 100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zenSigZenSmooth {
+  0%, 27% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  43% {
+    opacity: 1;
+    transform: translate3d(0%, 0, 0);
+    animation-timing-function: ease;
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(0%, 0, 0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0);
+  }
+}
+
+@keyframes zenSigZoomSmooth {
+  0%, 82% {
+    transform: scale(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.2);
+  }
+  95% {
+    transform: scale(12);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(18);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 769px) {
+  .zen-sig-lockup { width: 260px; height: 96px; }
+  .zen-sig-mark { width: 78px !important; height: 78px !important; margin-left: -39px !important; margin-top: -39px !important; }
+  .zen-sig-word-mask { width: 152px; height: 72px; margin-left: -20px; margin-top: -36px; }
+  .zen-sig-wordmark { font-size: 46px !important; }
+}

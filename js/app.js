@@ -55,8 +55,8 @@
     const sp = $('zenSplashLoader');
     if (!sp) return;
     // Let the full smooth choreography play (~2.0s), then cleanly remove GPU layer
-    setTimeout(() => sp.classList.add('fade-out'), 3250);
-    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 3800);
+    setTimeout(() => sp.classList.add('fade-out'), 3180);
+    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 3680);
   });
 
   let authMode = 'login';

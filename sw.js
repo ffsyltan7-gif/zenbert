@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zen-dashboard-v20261225f';
+const CACHE_NAME = 'zen-dashboard-v20261225g';
 const SHELL_ASSETS = [
   '/',
   '/manifest.json',

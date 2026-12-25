@@ -277,11 +277,11 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-      playEntryOrb();
+      // Removed duplicate square-Z burst on Login/Daftar load (single Z -> ZEN splash only)
       watchDashboardLogin();
     });
   } else {
-    playEntryOrb();
+      // Removed duplicate square-Z burst on Login/Daftar load (single Z -> ZEN splash only)
     watchDashboardLogin();
   }
 })();
