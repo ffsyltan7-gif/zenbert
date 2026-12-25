@@ -1136,3 +1136,364 @@ html.zen-theme-switching *::after {
     max-width: 64% !important;
   }
 }
+
+
+/* ---------- 16. Screenshot Polish: Bell, Settings, Commands, Chat, Light Hero, Autofill & Z Burst ---------- */
+
+/* A. Notification Bell Swing + Dropdown Panel */
+@keyframes zenBellRing {
+  0%, 100% { transform: rotate(0deg); }
+  12% { transform: rotate(15deg); }
+  24% { transform: rotate(-13deg); }
+  36% { transform: rotate(10deg); }
+  48% { transform: rotate(-8deg); }
+  60% { transform: rotate(4deg); }
+  72% { transform: rotate(0deg); }
+}
+.zen-notif-wrap {
+  position: relative;
+}
+#zenBellBtn.has-unread .zen-bell-icon {
+  transform-origin: 50% 4px;
+  animation: zenBellRing 2.1s ease-in-out infinite;
+}
+#zenBellBadge.hidden {
+  display: none !important;
+}
+#zenNotifPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(300px, calc(100vw - 24px));
+  border-radius: 18px !important;
+  background: rgba(16, 16, 26, 0.98) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
+  color: #f4f4f9 !important;
+  z-index: 950 !important;
+  overflow: hidden;
+}
+#zenNotifPanel.hidden {
+  display: none !important;
+}
+#zenNotifPanel .zen-notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 13px;
+  font-weight: 700;
+}
+#zenNotifPanel #zenNotifReadBtn {
+  background: rgba(168, 85, 247, 0.18);
+  color: #e9d5ff;
+  border: 1px solid rgba(168, 85, 247, 0.34);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#zenNotifList {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#zenNotifList .zen-notif-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+#zenNotifList .zen-notif-item strong { font-size: 12.5px; color: #ffffff; }
+#zenNotifList .zen-notif-item span { color: #cbd5e1; line-height: 1.35; }
+#zenNotifList .zen-notif-item small { color: #94a3b8; font-size: 10.5px; }
+#zenNotifList .zen-notif-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
+[data-theme="light"] #zenNotifPanel {
+  background: rgba(255, 255, 255, 0.99) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+[data-theme="light"] #zenNotifPanel .zen-notif-head {
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+[data-theme="light"] #zenNotifPanel #zenNotifReadBtn {
+  background: rgba(168, 85, 247, 0.12);
+  color: #6b21a8;
+  border-color: rgba(168, 85, 247, 0.28);
+}
+[data-theme="light"] #zenNotifList .zen-notif-item {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] #zenNotifList .zen-notif-item strong { color: #0f172a; }
+[data-theme="light"] #zenNotifList .zen-notif-item span { color: #334155; }
+[data-theme="light"] #zenNotifList .zen-notif-item small { color: #64748b; }
+
+/* B. Tidy Mode Bot Select + Checkbox Row + Save Button (Dark & Light) */
+#tab-settings .checkbox-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px 20px !important;
+  margin: 12px 0 16px !important;
+  width: 100% !important;
+}
+#tab-settings .checkbox-row label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13.5px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+}
+#tab-settings #setMode,
+#tab-settings select,
+#tab-settings input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#tab-settings button[type="submit"] {
+  width: 100% !important;
+  min-height: 44px !important;
+}
+
+/* C. Tidy Command Manager Search & Category Filter Bar */
+#tab-commands .filter-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#tab-commands #cmdSearchInput {
+  flex: 1 1 220px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#tab-commands #cmdCategorySelect {
+  flex: 1 1 170px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 640px) {
+  #tab-commands #cmdSearchInput,
+  #tab-commands #cmdCategorySelect {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* D. Taller Komunitas ZEN Chat Box */
+#tab-social .soc-chat-box,
+#socialGlobalList {
+  min-height: 360px !important;
+  max-height: 62vh !important;
+}
+@media (min-width: 769px) {
+  #tab-social .soc-chat-box,
+  #socialGlobalList {
+    min-height: 420px !important;
+  }
+}
+
+/* E. Crisp Readable Hero Text & Buttons in Light Mode */
+[data-theme="light"] #tab-overview .hero-card {
+  color: #f8fafc !important;
+  background: radial-gradient(circle at 76% 42%, rgba(168, 85, 247, 0.24), rgba(56, 189, 248, 0.10) 40%, #090910 78%) !important;
+}
+[data-theme="light"] #tab-overview .hero-card .hero-title {
+  color: #ffffff !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55) !important;
+}
+[data-theme="light"] #tab-overview .hero-card .hero-desc {
+  color: rgba(241, 245, 249, 0.92) !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55) !important;
+}
+[data-theme="light"] #tab-overview .hero-card .hero-clock-pill,
+[data-theme="light"] #tab-overview .hero-card .hero-server-pill {
+  color: #f8fafc !important;
+  background: rgba(15, 15, 24, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+[data-theme="light"] #tab-overview .hero-card .btn-primary {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+}
+[data-theme="light"] #tab-overview .hero-card .btn-glass {
+  background: rgba(15, 15, 24, 0.58) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+/* F. Fix Chrome White Autofill Box in Login & Register */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #141420 inset !important;
+  box-shadow: 0 0 0 1000px #141420 inset !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  color: #f8fafc !important;
+  caret-color: #ffffff !important;
+  transition: background-color 9999s ease-in-out 0s !important;
+}
+[data-theme="light"] input:-webkit-autofill,
+[data-theme="light"] input:-webkit-autofill:hover,
+[data-theme="light"] input:-webkit-autofill:focus,
+[data-theme="light"] input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #f1f5f9 inset !important;
+  box-shadow: 0 0 0 1000px #f1f5f9 inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  color: #0f172a !important;
+  caret-color: #0f172a !important;
+}
+
+/* G. Crisp Visible Z / ZEN Burst on Every Menu Switch */
+#zenEntryOrb.zen-zb-overlay.zen-zb-fast {
+  background: rgba(7, 7, 13, 0.84) !important;
+  color: #ffffff !important;
+}
+html[data-theme="light"] #zenEntryOrb.zen-zb-overlay.zen-zb-fast {
+  background: rgba(248, 250, 252, 0.86) !important;
+  color: #0f172a !important;
+}
+#zenEntryOrb.zen-zb-overlay .zen-zb-solid {
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55)) drop-shadow(0 0 10px rgba(56, 189, 248, 0.42)) !important;
+}
+
+
+/* ---------- 17. Hide Arrow Button, Use Topbar ☰ on Laptop ---------- */
+#zenSideCollapseBtn {
+  display: none !important;
+}
+@media (min-width: 769px) {
+  #openSidebarBtn.mobile-only,
+  #appShell .topbar #openSidebarBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+  }
+  #closeSidebarBtn {
+    display: none !important;
+  }
+}
+
+
+/* ---------- 18. Hero "Mulai Sekarang" Shimmer Glow + Symmetric Connect & Card Hover ---------- */
+#tab-overview .hero-actions .btn-primary {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(56, 189, 248, 0.26)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.24s ease,
+              border-color 0.22s ease !important;
+}
+#tab-overview .hero-actions .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: translate3d(-140%, 0, 0) skewX(-18deg);
+  animation: zenBtnShimmer 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes zenBtnShimmer {
+  0%, 58% { transform: translate3d(-140%, 0, 0) skewX(-18deg); opacity: 0; }
+  68%     { opacity: 1; }
+  100%    { transform: translate3d(290%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+#tab-overview .hero-actions .btn-primary:hover {
+  transform: translate3d(0, -2px, 0) scale(1.04) !important;
+  border-color: rgba(56, 189, 248, 0.72) !important;
+  box-shadow: 0 12px 30px rgba(168, 85, 247, 0.44), 0 0 18px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.46) !important;
+}
+#tab-overview .hero-actions .btn-primary:active {
+  transform: translate3d(0, 0, 0) scale(0.96) !important;
+}
+
+/* Symmetric QR & Pairing Connect layout */
+#tab-connection .two-col-grid {
+  align-items: stretch !important;
+  gap: 16px !important;
+}
+#tab-connection .two-col-grid > .card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-width: 0 !important;
+}
+#tab-connection .control-btn-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+}
+#tab-connection .control-btn-row .btn {
+  flex: 1 1 130px;
+}
+@media (min-width: 769px) {
+  .ov-connect-split {
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+  .ov-connect-split > * {
+    min-width: 0 !important;
+  }
+}
+
+/* Clean lightweight desktop hover lift & glow on cards */
+@media (hover: hover) and (pointer: fine) {
+  #appShell .metric-card,
+  #appShell .quick-card,
+  #appShell .feature-card,
+  #appShell .profile-card,
+  #appShell .soc-card {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease,
+                box-shadow 0.24s ease !important;
+  }
+  #appShell .metric-card:hover,
+  #appShell .quick-card:hover,
+  #appShell .feature-card:hover,
+  #appShell .soc-card:hover {
+    transform: translate3d(0, -3px, 0) !important;
+    border-color: rgba(168, 85, 247, 0.44) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.22) !important;
+  }
+  [data-theme="light"] #appShell .metric-card:hover,
+  [data-theme="light"] #appShell .quick-card:hover,
+  [data-theme="light"] #appShell .feature-card:hover,
+  [data-theme="light"] #appShell .soc-card:hover {
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(168, 85, 247, 0.26) !important;
+  }
+}

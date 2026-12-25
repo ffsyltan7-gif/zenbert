@@ -13,26 +13,25 @@
     const nav = sidebar?.querySelector('.sidebar-nav');
     if (!sidebar || !nav) return;
 
-    // 1. Add floating circular collapse/expand button
-    if (!document.getElementById('zenSideCollapseBtn')) {
-      const btn = document.createElement('button');
-      btn.id = 'zenSideCollapseBtn';
-      btn.type = 'button';
-      btn.title = 'Perkecil / Perluas Sidebar';
-      btn.setAttribute('aria-label', 'Perkecil atau perluas sidebar');
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
-      sidebar.appendChild(btn);
-
-      if (localStorage.getItem('zen_sidebar_collapsed') === '1' && window.innerWidth >= 769) {
-        sidebar.classList.add('zen-collapsed');
-      }
-
-      btn.addEventListener('click', () => {
-        const collapsed = sidebar.classList.toggle('zen-collapsed');
-        localStorage.setItem('zen_sidebar_collapsed', collapsed ? '1' : '0');
-        setTimeout(moveSidePill, 40);
-        setTimeout(moveSidePill, 350);
-      });
+    // 1. Remove any stray floating arrow button; use topbar ☰ (#openSidebarBtn) on laptop
+    document.getElementById('zenSideCollapseBtn')?.remove();
+    if (localStorage.getItem('zen_sidebar_collapsed') === '1' && window.innerWidth >= 769) {
+      sidebar.classList.add('zen-collapsed');
+    }
+    const topToggle = document.getElementById('openSidebarBtn');
+    if (topToggle && !topToggle.dataset.zenBound) {
+      topToggle.dataset.zenBound = '1';
+      topToggle.addEventListener('click', (e) => {
+        if (window.innerWidth >= 769) {
+          e.preventDefault();
+          e.stopPropagation();
+          sidebar.classList.remove('open');
+          const collapsed = sidebar.classList.toggle('zen-collapsed');
+          localStorage.setItem('zen_sidebar_collapsed', collapsed ? '1' : '0');
+          setTimeout(moveSidePill, 40);
+          setTimeout(moveSidePill, 350);
+        }
+      }, true);
     }
 
     // 2. Populate tooltip data-label for collapsed rail
@@ -313,6 +312,112 @@
     }, { passive: true });
   }
 
+  function initNotifBell() {
+    const btn = document.getElementById('zenBellBtn');
+    const badge = document.getElementById('zenBellBadge');
+    const panel = document.getElementById('zenNotifPanel');
+    const listEl = document.getElementById('zenNotifList');
+    const readBtn = document.getElementById('zenNotifReadBtn');
+    if (!btn || !panel || !listEl) return;
+
+    const statusText = document.getElementById('topbarStatusText');
+    let unread = 1;
+
+    function getTimeStr() {
+      try {
+        return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function renderItems(items) {
+      listEl.innerHTML = '';
+      if (!items.length) {
+        const empty = document.createElement('li');
+        empty.className = 'zen-notif-empty';
+        empty.textContent = 'Belum ada notifikasi baru.';
+        listEl.appendChild(empty);
+        return;
+      }
+      items.forEach((it) => {
+        const li = document.createElement('li');
+        li.className = 'zen-notif-item';
+        const strong = document.createElement('strong');
+        strong.textContent = it.title;
+        const p = document.createElement('span');
+        p.textContent = it.body;
+        const tm = document.createElement('small');
+        tm.textContent = it.time;
+        li.appendChild(strong);
+        li.appendChild(p);
+        li.appendChild(tm);
+        listEl.appendChild(li);
+      });
+    }
+
+    function syncBellState() {
+      if (badge) {
+        badge.textContent = String(unread);
+        badge.classList.toggle('hidden', unread <= 0);
+      }
+      btn.classList.toggle('has-unread', unread > 0);
+    }
+
+    const items = [
+      {
+        title: 'ZEN Dashboard aktif',
+        body: 'Status server: ' + ((statusText && statusText.textContent) || 'Terhubung') + '. Semua panel siap dipakai.',
+        time: getTimeStr(),
+      },
+    ];
+    renderItems(items);
+    syncBellState();
+
+    // Update notification feed if server status text changes live
+    if (statusText && typeof MutationObserver !== 'undefined') {
+      let lastSt = statusText.textContent;
+      const obs = new MutationObserver(() => {
+        const cur = (statusText.textContent || '').trim();
+        if (!cur || cur === lastSt) return;
+        lastSt = cur;
+        items.unshift({
+          title: 'Status Server Diperbarui',
+          body: 'Koneksi bot berubah menjadi: ' + cur,
+          time: getTimeStr(),
+        });
+        if (items.length > 6) items.pop();
+        unread += 1;
+        renderItems(items);
+        syncBellState();
+      });
+      obs.observe(statusText, { childList: true, characterData: true, subtree: true });
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    if (readBtn) {
+      readBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unread = 0;
+        syncBellState();
+      });
+    }
+
+    panel.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => {
+      if (!panel.classList.contains('hidden')) {
+        panel.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   function boot() {
     initSideBarBubble();
     initAuthBounce();
@@ -320,6 +425,7 @@
     initLiquidThemeToggle();
     initHeroLightning();
     initCursorWave();
+    initNotifBell();
   }
 
   if (document.readyState === 'loading') {
