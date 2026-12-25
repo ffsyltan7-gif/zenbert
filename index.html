@@ -10,7 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://hardening-sanitizer-yearbook.ngrok-free.dev/socket.io/socket.io.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="/css/style.css?v=20261224z_20261217f" />
+  <link rel="stylesheet" href="/css/style.css?v=20261225a_20261217f" />
   <script>
     (function(){
       try {
@@ -35,12 +35,20 @@
 <body>
   <div id="zenScrollBar" class="zen-scroll-bar" aria-hidden="true"></div>
   <div class="zen-aurora" aria-hidden="true"></div>
-  <!-- ZEN Z SPLASH LOADER -->
-  <div id="zenSplashLoader" class="zen-splash" aria-hidden="true">
-    <svg class="zen-z-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path class="zen-z-path" d="M22 24H78L24 76H78" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22 24H78L24 76H78" stroke="rgba(255,255,255,0.18)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+  <!-- ZEN Z 3D ZOOM SPLASH LOADER (masuk ke Login/Daftar) -->
+  <div id="zenSplashLoader" class="zen-splash zen-splash-3d" aria-hidden="true">
+    <div class="zen-z3d-glow"></div>
+    <div class="zen-z3d-scene">
+      <div class="zen-z3d-stack">
+        <svg class="zen-z3d-layer" style="transform:translateZ(-24px);opacity:0.22" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
+        <svg class="zen-z3d-layer" style="transform:translateZ(-20px);opacity:0.30" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
+        <svg class="zen-z3d-layer" style="transform:translateZ(-16px);opacity:0.38" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
+        <svg class="zen-z3d-layer" style="transform:translateZ(-12px);opacity:0.46" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
+        <svg class="zen-z3d-layer" style="transform:translateZ(-8px);opacity:0.54" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
+        <svg class="zen-z3d-layer" style="transform:translateZ(-4px);opacity:0.62" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
+        <svg class="zen-z3d-layer zen-z3d-front" style="transform:translateZ(0px)" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="currentColor"/></svg>
+      </div>
+    </div>
   </div>
   <!-- AUTH GATE -->
   <div id="authGate" class="auth-gate hidden">
@@ -812,8 +820,8 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="/js/app.js?v=20261224z"></script>
-  <script src="/js/effects.js?v=20261224z" defer></script>
+  <script src="/js/app.js?v=20261225a"></script>
+  <script src="/js/effects.js?v=20261225a" defer></script>
   <!-- MODAL PROFIL USER KOMUNITAS -->
   <div id="socialProfileModal" class="soc-modal-bg hidden" role="dialog" aria-modal="true">
     <div class="soc-modal-card">
@@ -833,10 +841,10 @@
     </div>
   </div>
 
-  <script src="/js/social.js?v=20261224z" defer></script>
-  <script src="js/studio-ui.js?v=20261224z"></script>
-  <script src="js/ai-chat.js?v=20261224z"></script>
-  <script src="js/zen-suite.js?v=20261224z" defer></script>
+  <script src="/js/social.js?v=20261225a" defer></script>
+  <script src="js/studio-ui.js?v=20261225a"></script>
+  <script src="js/ai-chat.js?v=20261225a"></script>
+  <script src="js/zen-suite.js?v=20261225a" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

@@ -50,10 +50,13 @@
     if (el) el.addEventListener('click', () => toggleThemeAnimated(el));
   });
 
-  // Dismiss Z splash loader smoothly
+  // Dismiss Z 3D zoom splash smoothly straight into Login/Daftar
   window.addEventListener('DOMContentLoaded', () => {
     const sp = $('zenSplashLoader');
-    if (sp) setTimeout(() => sp.classList.add('fade-out'), 350);
+    if (!sp) return;
+    setTimeout(() => sp.classList.add('zen-3d-zooming'), 120);
+    setTimeout(() => sp.classList.add('fade-out'), 780);
+    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 1320);
   });
 
   let authMode = 'login';
