@@ -558,6 +558,8 @@
 
   // ---------- 5. Minimal Mobile Quick-Action Floating Dock ----------
   function mountMobileDock() {
+    // Replaced by unified floating glassy bubble #zenBottomDock
+    return;
     if (document.getElementById('zenMobileDock')) return;
     const dock = document.createElement('nav');
     dock.id = 'zenMobileDock';

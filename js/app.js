@@ -140,8 +140,8 @@
     $('tabRegister').classList.toggle('active', mode === 'register');
     $('registerExtra').classList.toggle('hidden', mode !== 'register');
     $('authConfirmPassword').required = mode === 'register';
-    if ($('authUserLabel')) $('authUserLabel').textContent = mode === 'register' ? 'Username' : 'Email atau Username';
-    if ($('authUsername')) $('authUsername').placeholder = mode === 'register' ? 'Minimal 3 karakter (contoh: zen)' : 'Masukkan email atau username';
+    if ($('authUserLabel')) $('authUserLabel').textContent = mode === 'register' ? 'Username' : 'Username';
+    if ($('authUsername')) $('authUsername').placeholder = mode === 'register' ? 'Minimal 3 karakter (contoh: zen)' : 'Masukkan username';
     if ($('authEmail')) $('authEmail').required = mode === 'register';
     if ($('authEmailCode')) $('authEmailCode').required = false;
     if ($('authPassword')) {
@@ -320,54 +320,6 @@
     }
   }
 
-  let _emailCooldownTimer = null;
-  if ($('sendEmailCodeBtn')) {
-    $('sendEmailCodeBtn').addEventListener('click', async () => {
-      const btn = $('sendEmailCodeBtn');
-      const hint = $('emailCodeHint');
-      const email = ($('authEmail')?.value || '').trim();
-      const username = ($('authUsername')?.value || '').trim();
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (hint) { hint.textContent = 'Masukkan email yang valid dulu.'; hint.style.color = '#f87171'; }
-        $('authEmail')?.focus();
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-      if (hint) { hint.textContent = ''; hint.style.color = ''; }
-      try {
-        const res = await api('/api/auth/send-code', {
-          method: 'POST',
-          body: JSON.stringify({ email, username }),
-        });
-        if (hint) {
-          hint.textContent = res.message || 'Kode 6 digit terkirim ke email kamu.';
-          hint.style.color = '#4ade80';
-        }
-        let sec = 60;
-        btn.textContent = `${sec}s`;
-        if (_emailCooldownTimer) clearInterval(_emailCooldownTimer);
-        _emailCooldownTimer = setInterval(() => {
-          sec -= 1;
-          if (sec <= 0) {
-            clearInterval(_emailCooldownTimer);
-            btn.disabled = false;
-            btn.textContent = 'Kirim Kode';
-          } else {
-            btn.textContent = `${sec}s`;
-          }
-        }, 1000);
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Kode';
-        if (hint) {
-          hint.textContent = err.message || 'Endpoint /api/auth/send-code belum aktif di server bot.';
-          hint.style.color = '#fbbf24';
-        }
-      }
-    });
-  }
-
   $('authForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('authError').classList.add('hidden');
@@ -375,8 +327,6 @@
     const password = $('authPassword').value;
     const confirmPassword = $('authConfirmPassword').value;
     const bio = $('authBio').value.trim();
-    const email = ($('authEmail')?.value || '').trim();
-    const emailCode = ($('authEmailCode')?.value || '').trim();
 
     if (authMode === 'register' && password !== confirmPassword) {
       $('authError').textContent = 'Konfirmasi password tidak cocok.';
@@ -393,7 +343,7 @@
     try {
       const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
       const payload = authMode === 'register'
-        ? { username, password, confirmPassword, bio, email, emailCode, humanToken: humanVerifiedToken }
+        ? { username, password, confirmPassword, bio, humanToken: humanVerifiedToken }
         : { username, password, humanToken: humanVerifiedToken };
       const res = await api(endpoint, { method: 'POST', body: JSON.stringify(payload) });
       currentUser = res.user;
