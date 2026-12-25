@@ -10,7 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://hardening-sanitizer-yearbook.ngrok-free.dev/socket.io/socket.io.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="/css/style.css?v=20261225b_20261217f" />
+  <link rel="stylesheet" href="/css/style.css?v=20261225f_20261217f" />
   <script>
     (function(){
       try {
@@ -35,34 +35,20 @@
 <body>
   <div id="zenScrollBar" class="zen-scroll-bar" aria-hidden="true"></div>
   <div class="zen-aurora" aria-hidden="true"></div>
-  <!-- ZEN SIGNATURE SPLASH (198511.mp4 style: beveled Z -> ZEN slide-out -> Z zoom reveal) -->
+  <!-- ZEN SIGNATURE SPLASH (1:1 198511.mp4 choreography: Z -> Z+ZEN -> Z -> Zoom into Login) -->
   <div id="zenSplashLoader" class="zen-splash zen-splash-sig" aria-hidden="true">
-    <div class="zen-sig-glow"></div>
-    <div class="zen-sig-stage">
+    <div class="zen-sig-camera">
       <div class="zen-sig-mark">
         <svg class="zen-sig-z" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="zenZGrad" x1="12" y1="16" x2="108" y2="104" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="55%" stop-color="#e2e8f0"/>
-              <stop offset="100%" stop-color="#93c5fd"/>
-            </linearGradient>
-          </defs>
-          <!-- Unique split-bevel geometric Z -->
-          <path d="M18 20H102L92 38H18V20Z" fill="url(#zenZGrad)"/>
-          <path d="M100 22L44 82L18 82L76 22H100Z" fill="#ffffff" opacity="0.96"/>
-          <path d="M18 82H102V100H28L18 82Z" fill="url(#zenZGrad)"/>
-          <!-- Subtle diagonal tech accent notch -->
-          <path d="M62 49L78 33L84 39L68 55Z" fill="#38bdf8" opacity="0.88"/>
-          <path d="M36 73L50 59L55 64L41 78Z" fill="#a855f7" opacity="0.72"/>
+          <!-- Clean bold double-cut geometric Z (white icon matching 198511.mp4) -->
+          <path d="M16 18H104L92 38H16V18Z" fill="currentColor"/>
+          <path d="M102 20L46 82H18L74 20H102Z" fill="currentColor"/>
+          <path d="M16 82H104V102H28L16 82Z" fill="currentColor"/>
+          <!-- Tiny signature diagonal accent cut -->
+          <path d="M64 47L78 32L83 37L69 52Z" fill="#090c18"/>
         </svg>
       </div>
-      <div class="zen-sig-word-wrap">
-        <div class="zen-sig-word">
-          <span class="zen-sig-title">ZEN</span>
-          <span class="zen-sig-sub">BY BERTDEV</span>
-        </div>
-      </div>
+      <span class="zen-sig-wordmark">ZEN</span>
     </div>
   </div>
   <!-- AUTH GATE -->
@@ -87,8 +73,8 @@
 
       <form id="authForm" class="auth-form" method="post" action="/api/auth/login">
         <div class="form-group">
-          <label for="authUsername">Username</label>
-          <input id="authUsername" name="username" type="text" placeholder="Minimal 3 karakter (contoh: zen)" required autocomplete="username" />
+          <label id="authUserLabel" for="authUsername">Email atau Username</label>
+          <input id="authUsername" name="username" type="text" placeholder="Masukkan email atau username" required autocomplete="username" />
         </div>
         <div class="form-group">
           <label for="authPassword">Password</label>
@@ -847,8 +833,8 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="/js/app.js?v=20261225b"></script>
-  <script src="/js/effects.js?v=20261225b" defer></script>
+  <script src="/js/app.js?v=20261225f"></script>
+  <script src="/js/effects.js?v=20261225f" defer></script>
   <!-- MODAL PROFIL USER KOMUNITAS -->
   <div id="socialProfileModal" class="soc-modal-bg hidden" role="dialog" aria-modal="true">
     <div class="soc-modal-card">
@@ -868,10 +854,10 @@
     </div>
   </div>
 
-  <script src="/js/social.js?v=20261225b" defer></script>
-  <script src="js/studio-ui.js?v=20261225b"></script>
-  <script src="js/ai-chat.js?v=20261225b"></script>
-  <script src="js/zen-suite.js?v=20261225b" defer></script>
+  <script src="/js/social.js?v=20261225f" defer></script>
+  <script src="js/studio-ui.js?v=20261225f"></script>
+  <script src="js/ai-chat.js?v=20261225f"></script>
+  <script src="js/zen-suite.js?v=20261225f" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

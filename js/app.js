@@ -55,8 +55,8 @@
     const sp = $('zenSplashLoader');
     if (!sp) return;
     // Let the full smooth choreography play (~2.0s), then cleanly remove GPU layer
-    setTimeout(() => sp.classList.add('fade-out'), 1880);
-    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 2380);
+    setTimeout(() => sp.classList.add('fade-out'), 3250);
+    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 3800);
   });
 
   let authMode = 'login';
@@ -140,6 +140,8 @@
     $('tabRegister').classList.toggle('active', mode === 'register');
     $('registerExtra').classList.toggle('hidden', mode !== 'register');
     $('authConfirmPassword').required = mode === 'register';
+    if ($('authUserLabel')) $('authUserLabel').textContent = mode === 'register' ? 'Username' : 'Email atau Username';
+    if ($('authUsername')) $('authUsername').placeholder = mode === 'register' ? 'Minimal 3 karakter (contoh: zen)' : 'Masukkan email atau username';
     if ($('authEmail')) $('authEmail').required = mode === 'register';
     if ($('authEmailCode')) $('authEmailCode').required = false;
     if ($('authPassword')) {
@@ -297,7 +299,7 @@
       });
       wrap.innerHTML = '';
       const authForm = $('authForm');
-      const targetW = Math.min(364, Math.max(240, Math.round((authForm?.clientWidth || wrap.clientWidth || 320))));
+      const targetW = Math.min(340, Math.max(230, Math.round((authForm?.clientWidth || wrap.clientWidth || 310) - 8)));
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       window.google.accounts.id.renderButton(wrap, {
         theme: isLight ? 'outline' : 'filled_black',

@@ -5866,3 +5866,185 @@ html[data-theme="light"] .zen-otp-btn {
   .zen-sig-sub { font-size: 11px; }
   .zen-sig-glow { width: 340px; height: 340px; }
 }
+
+
+/* ===== v53: Fix Google GIS button right-edge G icon clipping ===== */
+#googleBtnWrap.google-btn-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 2px 0 !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+}
+#googleBtnWrap.google-btn-wrap > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+}
+#googleBtnWrap.google-btn-wrap iframe {
+  color-scheme: normal !important;
+  margin: 0 auto !important;
+  display: block !important;
+  max-width: 100% !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+}
+
+
+/* ===== v54: 1:1 198511.mp4 Pure GPU Splash (Z -> Z+ZEN -> Z -> Full Zoom) ===== */
+.zen-splash.zen-splash-sig {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #090c18 !important;
+  overflow: hidden !important;
+  transition: opacity 0.34s ease, visibility 0.34s ease !important;
+}
+html[data-theme="light"] .zen-splash.zen-splash-sig {
+  background: #1d4ed8 !important;
+}
+.zen-sig-camera {
+  position: relative;
+  width: 240px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  will-change: transform, opacity;
+  animation: zenSigCameraZoom 2.25s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.zen-sig-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  margin-left: -35px;
+  margin-top: -35px;
+  will-change: transform, opacity;
+  animation: zenSigMarkSlide 2.25s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.zen-sig-z {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: none !important;
+}
+.zen-sig-wordmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-12px, -50%, 0);
+  font-family: 'Orbitron', 'Inter', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path, transform, opacity;
+  animation: zenSigWordUnmask 2.25s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* 0-18%: Z pops up dead center
+   18-36%: Z slides left (-54px) while ZEN unmasks from behind
+   36-56%: Hold clean Z ZEN lockup
+   56-72%: ZEN masks shut back behind Z & Z slides dead center
+   72-100%: Z zooms massively (1 -> 18) directly into Login/Daftar */
+@keyframes zenSigMarkSlide {
+  0%        { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.74); }
+  16%       { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  22%       { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  36%, 56%  { opacity: 1; transform: translate3d(-60px, 0, 0) scale(0.92); }
+  70%, 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes zenSigWordUnmask {
+  0%, 24%   { clip-path: inset(0 100% 0 0); opacity: 0; transform: translate3d(-24px, -50%, 0); }
+  38%, 56%  { clip-path: inset(0 0% 0 0);   opacity: 1; transform: translate3d(-12px, -50%, 0); }
+  70%, 100% { clip-path: inset(0 100% 0 0); opacity: 0; transform: translate3d(-24px, -50%, 0); }
+}
+@keyframes zenSigCameraZoom {
+  0%, 73% { transform: scale(1); opacity: 1; }
+  94%     { transform: scale(16); opacity: 1; }
+  100%    { transform: scale(20); opacity: 0; }
+}
+
+@media (min-width: 769px) {
+  .zen-sig-camera { transform-origin: center center; }
+  .zen-sig-mark { width: 82px; height: 82px; margin-left: -41px; margin-top: -41px; }
+  .zen-sig-wordmark { font-size: 48px; }
+}
+
+
+/* ===== v55: Single Calm Z -> ZEN Splash (3.5s pacing like 198511.mp4, Zero Duplicate 3D Z) ===== */
+.zen-z3d-scene,
+.zen-z3d-stack,
+.zen-z3d-glow,
+.zen-z3d-layer {
+  display: none !important;
+  animation: none !important;
+}
+.zen-splash.zen-splash-sig {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #090c18 !important;
+  overflow: hidden !important;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease !important;
+}
+html[data-theme="light"] .zen-splash.zen-splash-sig {
+  background: #1d4ed8 !important;
+}
+.zen-sig-camera {
+  animation: zenSigCameraZoomSlow 3.5s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.zen-sig-mark {
+  animation: zenSigMarkSlideSlow 3.5s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.zen-sig-wordmark {
+  animation: zenSigWordUnmaskSlow 3.5s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Calm, readable choreography (3.5s total):
+   0-18%  (0.0-0.63s): Z glides softly up to dead center
+   18-28% (0.63-0.98s): Brief crisp pause on solo Z
+   28-46% (0.98-1.61s): Z shifts left, ZEN smoothly unmasks beside it
+   46-68% (1.61-2.38s): Hold clean Z ZEN lockup so it's clearly readable
+   68-82% (2.38-2.87s): ZEN tucks back behind Z, Z slides to center
+   82-100%(2.87-3.50s): Z zooms smoothly large straight into Login/Daftar */
+@keyframes zenSigMarkSlideSlow {
+  0%        { opacity: 0; transform: translate3d(0, 30px, 0) scale(0.76); }
+  18%, 27%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  45%, 68%  { opacity: 1; transform: translate3d(-62px, 0, 0) scale(0.94); }
+  82%, 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes zenSigWordUnmaskSlow {
+  0%, 30%   { clip-path: inset(0 100% 0 0); opacity: 0; transform: translate3d(-26px, -50%, 0); }
+  46%, 68%  { clip-path: inset(0 0% 0 0);   opacity: 1; transform: translate3d(-12px, -50%, 0); }
+  81%, 100% { clip-path: inset(0 100% 0 0); opacity: 0; transform: translate3d(-26px, -50%, 0); }
+}
+@keyframes zenSigCameraZoomSlow {
+  0%, 83% { transform: scale(1); opacity: 1; }
+  96%     { transform: scale(15); opacity: 0.9; }
+  100%    { transform: scale(18); opacity: 0; }
+}

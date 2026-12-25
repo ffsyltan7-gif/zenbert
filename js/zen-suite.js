@@ -236,14 +236,12 @@
       };
 
       const gateEl = document.getElementById('authGate');
-      if (gateEl && !gateEl.classList.contains('hidden')) {
-        playSpinEnter();
-      }
+      // Disabled duplicate auth-card entrance so only the single Z -> ZEN splash plays
       if (gateEl) {
         let wasHidden = gateEl.classList.contains('hidden');
         const gateObs = new MutationObserver(() => {
           const isHidden = gateEl.classList.contains('hidden');
-          if (wasHidden && !isHidden) playSpinEnter();
+          // No duplicate Z/card entrance here
           wasHidden = isHidden;
         });
         gateObs.observe(gateEl, { attributes: true, attributeFilter: ['class'] });
