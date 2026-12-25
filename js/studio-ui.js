@@ -194,18 +194,12 @@
   function playEntryOrb() { playZBurst('entry'); }
   window.__zenPlayZBurst = playZBurst;
 
-  // ---- Staggered Card Reveal on Tab Switch ----
+  // ---- Smooth Zero-Jitter Reveal on Tab Switch (no per-card reflow loop) ----
   function staggerActiveTab(panel) {
     if (!panel) return;
-    panel.style.animation = 'none';
-    void panel.offsetWidth;
-    panel.style.animation = 'zenPanelEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both';
-
-    const cards = panel.querySelectorAll('.card, .social-card, .soc-card, .soc-wrap, .zen-studio-card, .stat-card, .hero-card');
-    cards.forEach((c, i) => {
-      c.style.animation = 'none';
-      void c.offsetWidth;
-      c.style.animation = `zenCardStagger 0.24s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 28, 120)}ms both`;
+    panel.classList.remove('zen-panel-ready');
+    requestAnimationFrame(() => {
+      panel.classList.add('zen-panel-ready');
     });
   }
 
@@ -218,15 +212,15 @@
     const topbar = document.querySelector('.topbar');
     if (topbar) {
       topbar.classList.remove('zen-topbar-in');
-      void topbar.offsetWidth;
-      topbar.classList.add('zen-topbar-in');
+      requestAnimationFrame(() => topbar.classList.add('zen-topbar-in'));
     }
 
     const navItems = document.querySelectorAll('.sidebar .nav-item');
-    navItems.forEach((item, i) => {
-      item.style.animation = 'none';
-      void item.offsetWidth;
-      item.style.animation = `zenNavSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 26, 280)}ms both`;
+    navItems.forEach((item) => { item.style.animation = 'none'; });
+    requestAnimationFrame(() => {
+      navItems.forEach((item, i) => {
+        item.style.animation = `zenNavSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) ${Math.min(i * 24, 240)}ms both`;
+      });
     });
 
     const activePanel = document.querySelector('.tab-panel.active');

@@ -319,12 +319,13 @@
     }
     const panel = document.querySelector('#tab-overview.active, .tab-panel.active');
     if (panel) {
-      const cards = panel.querySelectorAll('.hero-card, .profile-card, .card, .stat-card, .bento-card');
-      cards.forEach((c, i) => {
-        c.classList.remove('zen-cascade-in');
-        void c.offsetWidth;
-        c.style.animationDelay = `${Math.min(180 + i * 70, 720)}ms`;
-        c.classList.add('zen-cascade-in');
+      const cards = Array.from(panel.querySelectorAll('.hero-card, .profile-card, .card, .stat-card, .bento-card'));
+      cards.forEach((c) => c.classList.remove('zen-cascade-in'));
+      requestAnimationFrame(() => {
+        cards.forEach((c, i) => {
+          c.style.animationDelay = `${Math.min(140 + i * 55, 520)}ms`;
+          c.classList.add('zen-cascade-in');
+        });
       });
     }
   }

@@ -196,17 +196,44 @@
   #sidebar.zen-collapsed {
     width: 74px !important;
     min-width: 74px !important;
-    border-radius: 999px !important;
+    max-width: 74px !important;
+    border-radius: 36px !important;
+  }
+  #sidebar.zen-collapsed #zenSideCollapseBtn {
+    top: 24px !important;
+    right: -13px !important;
   }
   #sidebar.zen-collapsed #zenSideCollapseBtn svg { transform: rotate(180deg); }
+  #sidebar.zen-collapsed .brand-row > div,
   #sidebar.zen-collapsed .brand-text,
+  #sidebar.zen-collapsed .brand-name,
+  #sidebar.zen-collapsed .brand-sub,
   #sidebar.zen-collapsed .nav-label,
   #sidebar.zen-collapsed #sidebarThemeLabel,
   #sidebar.zen-collapsed .theme-pill,
   #sidebar.zen-collapsed #sidebarWaText { display: none !important; }
   #sidebar.zen-collapsed .sidebar-header {
     justify-content: center !important;
-    padding: 16px 0 10px !important;
+    padding: 18px 0 12px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  #sidebar.zen-collapsed .brand-row {
+    justify-content: center !important;
+    gap: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #sidebar.zen-collapsed .brand-logo {
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 auto !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+  }
+  #sidebar.zen-collapsed .sidebar-nav {
+    padding: 10px 0 18px !important;
+    align-items: center !important;
   }
   #sidebar.zen-collapsed .nav-item {
     justify-content: center !important;
@@ -217,16 +244,41 @@
     font-size: 0 !important;
     gap: 0 !important;
   }
+  #sidebar.zen-collapsed .nav-item:hover {
+    transform: none !important;
+  }
   #sidebar.zen-collapsed .nav-item .nav-svg {
     width: 19px !important;
     height: 19px !important;
     margin: 0 !important;
   }
-  #sidebar.zen-collapsed #zenSidePill { left: 15px; right: 15px; }
+  #sidebar.zen-collapsed #zenSidePill {
+    left: 50% !important;
+    right: auto !important;
+    width: 44px !important;
+    margin-left: -22px !important;
+  }
+  #sidebar.zen-collapsed .sidebar-footer {
+    padding: 10px 0 14px !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
   #sidebar.zen-collapsed .theme-switch-row,
-  #sidebar.zen-collapsed .wa-pill {
+  #sidebar.zen-collapsed .wa-pill,
+  #sidebar.zen-collapsed #logoutWebBtn {
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     justify-content: center !important;
-    padding: 8px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+  #sidebar.zen-collapsed .theme-switch-row svg,
+  #sidebar.zen-collapsed #logoutWebBtn svg {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
   }
   #sidebar.zen-collapsed .nav-item:hover::after {
     content: attr(data-label);
@@ -471,5 +523,616 @@
   .auth-card .form-group input, #sidebar.sidebar, #zenBottomDock, #zenAiFab {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* ---------- 6. Sleek Translucent Dark-Glass Buttons (No Harsh Solid White) ---------- */
+#appShell .btn-primary,
+#appShell .btn-light,
+#appShell button[type="submit"],
+.auth-card .btn-primary {
+  background: rgba(255, 255, 255, 0.085) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+#appShell .btn-primary:hover,
+#appShell .btn-light:hover,
+#appShell button[type="submit"]:hover,
+.auth-card .btn-primary:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(56, 189, 248, 0.20)) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+}
+#appShell .btn-outline,
+#appShell .btn-secondary {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+}
+#appShell .btn-outline:hover,
+#appShell .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+/* Light mode clean contrast for buttons */
+[data-theme="light"] #appShell .btn-primary,
+[data-theme="light"] #appShell .btn-light,
+[data-theme="light"] #appShell button[type="submit"],
+[data-theme="light"] .auth-card .btn-primary {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+[data-theme="light"] #appShell .btn-primary:hover,
+[data-theme="light"] .auth-card .btn-primary:hover {
+  background: rgba(168, 85, 247, 0.16) !important;
+  border-color: rgba(168, 85, 247, 0.36) !important;
+}
+
+/* ---------- 7. Rounded Bubble "Pilih File" Input Button ---------- */
+#appShell input[type="file"] {
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+}
+#appShell input[type="file"]::file-selector-button,
+#appShell input[type="file"]::-webkit-file-upload-button {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  margin-right: 10px !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.2s ease !important;
+}
+#appShell input[type="file"]::file-selector-button:hover,
+#appShell input[type="file"]::-webkit-file-upload-button:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+[data-theme="light"] #appShell input[type="file"] {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #475569 !important;
+}
+[data-theme="light"] #appShell input[type="file"]::file-selector-button,
+[data-theme="light"] #appShell input[type="file"]::-webkit-file-upload-button {
+  background: rgba(15, 23, 42, 0.09) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+/* ---------- 8. Rounded Dark-Glass Checkboxes & Inner Boxes ---------- */
+#appShell input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 6px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+  vertical-align: middle;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.18s ease, border-color 0.18s ease !important;
+}
+#appShell input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #a855f7, #38bdf8) !important;
+  border-color: transparent !important;
+}
+#appShell input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Round remaining inner panels / console / chat / feature list tiles */
+#appShell .console-box,
+#appShell .terminal-box,
+#appShell #consoleOutput,
+#appShell .soc-chat-box,
+#appShell .soc-messages,
+#appShell .feature-item,
+#appShell .feature-card,
+#appShell .quick-item {
+  border-radius: 18px !important;
+}
+
+/* Round topbar action buttons cleanly */
+#appShell .topbar .icon-btn,
+#appShell .topbar button:not(.topbar-pill) {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+[data-theme="light"] #appShell .topbar .icon-btn,
+[data-theme="light"] #appShell .topbar button:not(.topbar-pill) {
+  background: rgba(15, 23, 42, 0.05) !important;
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+/* ---------- 9. Liquid Glass Dark/Light Bubble Toggle (198753.mp4 style) ---------- */
+#sidebarThemeToggle.theme-switch-row {
+  padding: 5px 8px 5px 12px !important;
+  min-height: 44px !important;
+  overflow: visible !important;
+}
+#sidebarThemeSwitch.theme-pill {
+  position: relative !important;
+  width: 72px !important;
+  height: 30px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 8px !important;
+  flex-shrink: 0 !important;
+}
+[data-theme="light"] #sidebarThemeSwitch.theme-pill {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.10), rgba(15, 23, 42, 0.04)) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Crisp mini Dark / Light word label inside the track opposite the bubble */
+#sidebarThemeSwitch.theme-pill::before {
+  content: 'Dark';
+  position: absolute;
+  left: 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(241, 245, 249, 0.72);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+[data-theme="light"] #sidebarThemeSwitch.theme-pill::before {
+  content: 'Light';
+  left: auto;
+  right: 10px;
+  color: rgba(15, 23, 42, 0.72);
+}
+
+/* Protruding liquid-glass spherical bubble knob with specular highlights */
+#sidebarThemeSwitch .theme-knob {
+  position: absolute !important;
+  top: 50% !important;
+  left: -3px !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin-top: -18px !important;
+  border-radius: 999px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08) 38%, rgba(18, 18, 28, 0.62) 72%, rgba(8, 8, 14, 0.88)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+    0 6px 16px rgba(0, 0, 0, 0.45) !important;
+  transform: translate3d(38px, 0, 0) !important;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.28s ease !important;
+  will-change: transform;
+  z-index: 3 !important;
+}
+#sidebarThemeSwitch .theme-knob::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.58);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+/* Light mode slides the liquid-glass bubble cleanly to the left */
+[data-theme="light"] #sidebarThemeSwitch .theme-knob {
+  transform: translate3d(0, 0, 0) !important;
+  color: #0f172a !important;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.52) 44%, rgba(203, 213, 225, 0.65) 78%, rgba(148, 163, 184, 0.55)) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.14),
+    0 6px 14px rgba(15, 23, 42, 0.18) !important;
+}
+
+@keyframes zenLiquidSquish {
+  0%   { scale: 1 1; }
+  40%  { scale: 1.22 0.88; }
+  75%  { scale: 0.94 1.06; }
+  100% { scale: 1 1; }
+}
+#sidebarThemeSwitch .theme-knob.zen-squish {
+  animation: zenLiquidSquish 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#sidebarThemeSwitch .theme-knob svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-theme="light"] #sidebarThemeSwitch .theme-knob svg {
+  filter: none;
+  transform: rotate(35deg);
+}
+
+/* ---------- 10. Light Mode Contrast Fixes (Buttons, Checkboxes, Tooltips) ---------- */
+[data-theme="light"] #appShell .btn-outline,
+[data-theme="light"] #appShell .btn-secondary,
+[data-theme="light"] #logoutWebBtn {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+[data-theme="light"] #appShell .btn-outline:hover,
+[data-theme="light"] #appShell .btn-secondary:hover,
+[data-theme="light"] #logoutWebBtn:hover {
+  background: rgba(15, 23, 42, 0.10) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+}
+[data-theme="light"] #appShell input[type="checkbox"] {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.28) !important;
+}
+[data-theme="light"] #sidebar.zen-collapsed .nav-item:hover::after {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(168, 85, 247, 0.30);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+[data-theme="light"] #appShell input[type="file"]::file-selector-button:hover,
+[data-theme="light"] #appShell input[type="file"]::-webkit-file-upload-button:hover {
+  background: rgba(15, 23, 42, 0.14) !important;
+}
+
+
+/* ---------- 11. Zero-Lag Instant Theme Flip & Point-to-Point Wave ---------- */
+html.zen-theme-switching *:not(#zenThemeWave):not(.theme-knob):not(#topbarThemeBtn svg),
+html.zen-theme-switching *::before:not(#sidebarThemeSwitch::before),
+html.zen-theme-switching *::after {
+  transition: none !important;
+}
+
+#zenThemeWave {
+  position: fixed;
+  display: none;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2147483000;
+  will-change: transform, opacity;
+  contain: strict;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+#zenThemeWave.to-light {
+  background: radial-gradient(circle at center, #f5f6fa 0%, #f1f3f9 82%, #e9ecf5 100%);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.28), 0 0 28px rgba(56, 189, 248, 0.22);
+}
+#zenThemeWave.to-dark {
+  background: radial-gradient(circle at center, #090910 0%, #07070c 82%, #05050a 100%);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.36), 0 0 28px rgba(56, 189, 248, 0.24);
+}
+
+
+/* ---------- 12. Crisp Z 3D Burst + Zero-Jitter Tab Switch ---------- */
+#zenEntryOrb.zen-zb-overlay {
+  z-index: 999999 !important;
+  perspective: 720px !important;
+  transform-style: preserve-3d;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#zenEntryOrb.zen-zb-overlay .zen-zb-stage {
+  transform-style: preserve-3d;
+  animation: zenZ3dTilt 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+@keyframes zenZ3dTilt {
+  0%   { transform: rotateY(-38deg) rotateX(14deg) scale3d(0.76, 0.76, 1); }
+  55%  { transform: rotateY(10deg) rotateX(-4deg) scale3d(1.04, 1.04, 1); }
+  100% { transform: rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1); }
+}
+.tab-panel.active {
+  animation: zenTabSmoothIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  will-change: transform, opacity;
+}
+@keyframes zenTabSmoothIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+
+/* ---------- 13. Idle Performance & Blur Cap ---------- */
+@media (min-width: 769px) {
+  .zen-ai-panel,
+  .zen-cp-overlay,
+  .zen-notif-panel {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+}
+@media (max-width: 768px) {
+  .zen-aurora,
+  .zen-aurora::before,
+  .zen-aurora::after {
+    animation: none !important;
+  }
+  .zen-cp-overlay,
+  .zen-notif-panel,
+  .zen-ai-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+
+/* ---------- 14. Prominent Anime Hero, Lightning Bolts & Cursor Wave ---------- */
+#tab-overview .hero-card {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 76% 42%, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.08) 38%, #07070d 76%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Vivid Anime Backdrop (clearly visible!) */
+#tab-overview .hero-card .hero-backdrop {
+  filter: saturate(1.14) contrast(1.08) brightness(1.02) !important;
+  opacity: 0.62 !important;
+  animation: zenHeroAnimeFloat 7.5s ease-in-out infinite alternate !important;
+  will-change: transform;
+  z-index: 0;
+}
+
+@keyframes zenHeroAnimeFloat {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.07) translate3d(0, -10px, 0); }
+  100% { transform: scale(1.04) translate3d(0, 4px, 0); }
+}
+
+/* Subtle cosmic grid overlay */
+#tab-overview .hero-card .hero-grid-overlay {
+  z-index: 1;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, rgba(7, 7, 13, 0.12) 0%, rgba(7, 7, 13, 0.72) 88%) !important;
+  background-size: 26px 26px, 100% 100% !important;
+}
+
+/* Desktop split layout: text left, anime shining right (198754.mp4 style) */
+@media (min-width: 769px) {
+  #tab-overview .hero-card {
+    min-height: 360px !important;
+    padding: 44px 40px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+  #tab-overview .hero-card .hero-content {
+    align-items: flex-start !important;
+    max-width: 56% !important;
+    z-index: 3;
+  }
+  #tab-overview .hero-card .hero-backdrop {
+    left: auto !important;
+    right: 0 !important;
+    width: 62% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 18% !important;
+    opacity: 0.94 !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, #000 40%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, #000 40%, #000 100%);
+  }
+  #tab-overview .hero-card .hero-grid-overlay {
+    background:
+      radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(7, 7, 13, 0.90) 0%, rgba(7, 7, 13, 0.62) 44%, rgba(7, 7, 13, 0.10) 76%, rgba(7, 7, 13, 0.24) 100%) !important;
+    background-size: 26px 26px, 100% 100% !important;
+  }
+}
+
+/* Lightning SVG + Flash Layer inside Hero */
+#zenHeroLightning {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+#zenHeroLightning .zen-bolt-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 68% 28%, rgba(255, 255, 255, 0.34), rgba(56, 189, 248, 0.20) 36%, rgba(168, 85, 247, 0.12) 62%, transparent 82%);
+  will-change: opacity;
+}
+#zenHeroLightning svg {
+  position: absolute;
+  top: -4%;
+  height: 108%;
+  width: auto;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+#zenHeroLightning .zen-bolt-a { right: 16%; }
+#zenHeroLightning .zen-bolt-b { right: 42%; transform: scaleX(-1); }
+
+@keyframes zenLightningFlash {
+  0%   { opacity: 0; }
+  8%   { opacity: 1; }
+  18%  { opacity: 0.18; }
+  28%  { opacity: 0.88; }
+  52%  { opacity: 0.08; }
+  100% { opacity: 0; }
+}
+#zenHeroLightning.is-striking .zen-bolt-flash {
+  animation: zenLightningFlash 0.62s ease-out both;
+}
+#zenHeroLightning.is-striking .zen-bolt-a {
+  animation: zenLightningFlash 0.56s ease-out both;
+}
+#zenHeroLightning.is-striking.is-double .zen-bolt-b {
+  animation: zenLightningFlash 0.52s ease-out 0.12s both;
+}
+
+/* Interactive Cursor Wave / Water Ripple */
+.zen-cursor-wave {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2147482000;
+  border: 1.5px solid rgba(56, 189, 248, 0.58);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 72%);
+  transform: translate3d(-50%, -50%, 0) scale(0.25);
+  opacity: 0.82;
+  will-change: transform, opacity;
+  animation: zenCursorWaveExpand 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.zen-cursor-wave.is-click {
+  width: 36px;
+  height: 36px;
+  border-width: 2px;
+  border-color: rgba(168, 85, 247, 0.78);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 68%);
+  animation-duration: 0.74s;
+}
+[data-theme="light"] .zen-cursor-wave {
+  border-color: rgba(124, 58, 237, 0.45);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.10) 0%, transparent 72%);
+}
+[data-theme="light"] .zen-cursor-wave.is-click {
+  border-color: rgba(56, 189, 248, 0.72);
+}
+@keyframes zenCursorWaveExpand {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.25);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(2.85);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tab-overview .hero-card .hero-backdrop,
+  #zenHeroLightning,
+  .zen-cursor-wave {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+
+/* ---------- 15. Fix Laptop 769px-1024px Sidebar & Zero-Clip Layout ---------- */
+@media (min-width: 769px) {
+  #appShell.app-shell {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  #sidebar.sidebar {
+    position: sticky !important;
+    top: 14px !important;
+    left: 0 !important;
+    flex: 0 0 256px !important;
+    width: 256px !important;
+    transform: none !important;
+    margin: 14px 0 14px 14px !important;
+    height: calc(100vh - 28px) !important;
+  }
+  #sidebar.sidebar.zen-collapsed {
+    flex: 0 0 74px !important;
+    width: 74px !important;
+  }
+  #appShell .main-wrap {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #appShell .topbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #appShell .content {
+    width: 100% !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    padding: 20px 24px 56px !important;
+    box-sizing: border-box !important;
+  }
+  #appShell .topbar .mobile-only,
+  #sidebar .mobile-only {
+    display: none !important;
+  }
+  #tab-overview .hero-card,
+  #tab-overview .profile-card,
+  #appShell .tab-panel,
+  #appShell .metrics-grid,
+  #appShell .quick-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #appShell .metrics-grid > *,
+  #appShell .quick-grid > * {
+    min-width: 0 !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  #sidebar.sidebar:not(.zen-collapsed) {
+    flex: 0 0 218px !important;
+    width: 218px !important;
+  }
+  #appShell .content {
+    padding: 16px 16px 48px !important;
+  }
+  #appShell .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  #tab-overview .hero-card {
+    padding: 28px 24px !important;
+    min-height: 300px !important;
+  }
+  #tab-overview .hero-card .hero-content {
+    max-width: 64% !important;
   }
 }

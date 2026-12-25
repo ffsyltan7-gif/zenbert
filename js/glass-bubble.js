@@ -31,6 +31,7 @@
         const collapsed = sidebar.classList.toggle('zen-collapsed');
         localStorage.setItem('zen_sidebar_collapsed', collapsed ? '1' : '0');
         setTimeout(moveSidePill, 40);
+        setTimeout(moveSidePill, 350);
       });
     }
 
@@ -85,14 +86,17 @@
     function triggerWaveBounce() {
       const groups = authCard.querySelectorAll('#authForm .form-group');
       let visibleIdx = 0;
+      const activeGroups = [];
       groups.forEach((g) => {
         if (g.closest('.hidden')) return;
         g.classList.remove('zen-hop');
-        // Force reflow once per node so animation replays smoothly
-        void g.offsetWidth;
-        g.style.animationDelay = `${visibleIdx * 48}ms`;
-        g.classList.add('zen-hop');
-        visibleIdx += 1;
+        activeGroups.push(g);
+      });
+      requestAnimationFrame(() => {
+        activeGroups.forEach((g, idx) => {
+          g.style.animationDelay = `${idx * 45}ms`;
+          g.classList.add('zen-hop');
+        });
       });
     }
 
@@ -200,10 +204,122 @@
     setTimeout(positionBubble, 120);
   }
 
+
+  function initLiquidThemeToggle() {
+    const btn = document.getElementById('sidebarThemeToggle');
+    const knob = document.querySelector('#sidebarThemeSwitch .theme-knob');
+    if (!btn || !knob) return;
+
+    const MOON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>';
+
+    function syncIcon() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      knob.innerHTML = isLight ? SUN : MOON;
+    }
+
+    syncIcon();
+    btn.addEventListener('click', () => {
+      knob.classList.remove('zen-squish');
+      requestAnimationFrame(() => knob.classList.add('zen-squish'));
+      setTimeout(syncIcon, 30);
+    });
+
+    const obs = new MutationObserver(syncIcon);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  function initHeroLightning() {
+    const hero = document.querySelector('#tab-overview .hero-card');
+    if (!hero || document.getElementById('zenHeroLightning')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'zenHeroLightning';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = `
+      <div class="zen-bolt-flash"></div>
+      <svg class="zen-bolt-a" viewBox="0 0 120 320" fill="none">
+        <path d="M68 0 L42 112 L74 126 L28 240 L60 248 L36 320" stroke="rgba(56,189,248,0.55)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M68 0 L42 112 L74 126 L28 240 L60 248 L36 320" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="zen-bolt-b" viewBox="0 0 120 320" fill="none">
+        <path d="M54 0 L78 88 L46 106 L82 212 L52 224 L74 320" stroke="rgba(168,85,247,0.52)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M54 0 L78 88 L46 106 L82 212 L52 224 L74 320" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+    hero.appendChild(wrap);
+
+    function strike(isDouble) {
+      if (document.hidden) return;
+      wrap.classList.remove('is-striking', 'is-double');
+      requestAnimationFrame(() => {
+        wrap.classList.add('is-striking');
+        if (isDouble) wrap.classList.add('is-double');
+      });
+    }
+
+    // Dramatic lightning strike right when dashboard opens
+    setTimeout(() => strike(true), 520);
+    setTimeout(() => strike(false), 1850);
+
+    // Subtle periodic lightning every ~5.8s when tab is visible
+    setInterval(() => {
+      const ov = document.getElementById('tab-overview');
+      if (ov && ov.classList.contains('active') && !document.hidden) {
+        strike(Math.random() > 0.45);
+      }
+    }, 5800);
+  }
+
+  function initCursorWave() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let lastT = 0;
+    let lastX = -999;
+    let lastY = -999;
+    let activeCount = 0;
+    const MAX_WAVES = 6;
+
+    function spawnWave(x, y, isClick) {
+      if (activeCount >= MAX_WAVES && !isClick) return;
+      const el = document.createElement('span');
+      el.className = isClick ? 'zen-cursor-wave is-click' : 'zen-cursor-wave';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      activeCount += 1;
+      document.body.appendChild(el);
+      const cleanup = () => {
+        if (el.parentNode) el.remove();
+        activeCount = Math.max(0, activeCount - 1);
+      };
+      el.addEventListener('animationend', cleanup, { once: true });
+      setTimeout(cleanup, 800);
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const now = performance.now();
+      if (now - lastT < 70) return;
+      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      if (dist < 18) return;
+      lastT = now;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      spawnWave(e.clientX, e.clientY, false);
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      spawnWave(e.clientX, e.clientY, true);
+    }, { passive: true });
+  }
+
   function boot() {
     initSideBarBubble();
     initAuthBounce();
     initBottomBubbleDock();
+    initLiquidThemeToggle();
+    initHeroLightning();
+    initCursorWave();
   }
 
   if (document.readyState === 'loading') {

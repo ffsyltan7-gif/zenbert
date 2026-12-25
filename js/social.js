@@ -369,6 +369,7 @@
     switchSub(activeSub);
     if (!pollTimer) {
       pollTimer = setInterval(() => {
+        if (document.hidden) return;
         const panel = $('tab-social');
         if (!panel || !panel.classList.contains('active')) return;
         if (activeSub === 'global') loadGlobal();

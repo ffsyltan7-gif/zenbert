@@ -16,38 +16,111 @@
     }
   }
   applyTheme((() => { try { return localStorage.getItem('zen_theme') || 'dark'; } catch (_) { return 'dark'; } })());
-  let themeTimer = null;
-  function toggleThemeAnimated() {
+  let themeFlipTimer = null;
+  let themeEndTimer = null;
+  let themeCleanupTimer = null;
+  let themeWaveEl = null;
+
+  function getThemeWaveEl() {
+    if (themeWaveEl && themeWaveEl.isConnected) return themeWaveEl;
+    const el = document.createElement('div');
+    el.id = 'zenThemeWave';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+    themeWaveEl = el;
+    return el;
+  }
+
+  function applyThemeInstant(next) {
+    const html = document.documentElement;
+    html.classList.add('zen-theme-switching');
+    applyTheme(next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#f5f6fa' : '#07070c');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        html.classList.remove('zen-theme-switching');
+      });
+    });
+  }
+
+  function toggleThemeAnimated(sourceEl, ev) {
     const curr = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     const next = curr === 'light' ? 'dark' : 'light';
 
     const topBtn = $('topbarThemeBtn');
     if (topBtn) {
       topBtn.classList.remove('zen-theme-spin');
-      void topBtn.offsetWidth;
-      topBtn.classList.add('zen-theme-spin');
+      requestAnimationFrame(() => topBtn.classList.add('zen-theme-spin'));
     }
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      applyTheme(next);
+      applyThemeInstant(next);
       return;
     }
 
-    document.documentElement.classList.add('zen-theme-anim');
+    // Clear any in-flight wave timers cleanly so rapid taps never glitch
+    if (themeFlipTimer) { clearTimeout(themeFlipTimer); themeFlipTimer = null; }
+    if (themeEndTimer) { clearTimeout(themeEndTimer); themeEndTimer = null; }
+    if (themeCleanupTimer) { clearTimeout(themeCleanupTimer); themeCleanupTimer = null; }
+
+    // Origin point: exact tap/click coordinates, else button center
+    let x = window.innerWidth * 0.5;
+    let y = window.innerHeight * 0.5;
+    if (ev && typeof ev.clientX === 'number' && typeof ev.clientY === 'number' && (ev.clientX !== 0 || ev.clientY !== 0)) {
+      x = ev.clientX;
+      y = ev.clientY;
+    } else if (sourceEl && sourceEl.getBoundingClientRect) {
+      const r = sourceEl.getBoundingClientRect();
+      x = r.left + r.width * 0.5;
+      y = r.top + r.height * 0.5;
+    }
+
+    const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 12;
+    const size = Math.ceil(maxR * 2);
+
+    const wave = getThemeWaveEl();
+    wave.className = next === 'light' ? 'to-light' : 'to-dark';
+    wave.style.width = size + 'px';
+    wave.style.height = size + 'px';
+    wave.style.left = x + 'px';
+    wave.style.top = y + 'px';
+    wave.style.display = 'block';
+    wave.style.opacity = '1';
+    wave.style.transition = 'none';
+    wave.style.transform = 'translate3d(-50%, -50%, 0) scale(0)';
+
     requestAnimationFrame(() => {
-      applyTheme(next);
+      // Pure GPU compositor animation: transform + opacity only (60fps on mobile & PC)
+      wave.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
+      wave.style.transform = 'translate3d(-50%, -50%, 0) scale(1)';
+
+      // Flip DOM theme instantaneously right as the expanding wave covers the screen
+      themeFlipTimer = setTimeout(() => {
+        applyThemeInstant(next);
+        themeFlipTimer = null;
+      }, 165);
+
+      // Fade out wave smoothly to reveal the crisp new theme underneath
+      themeEndTimer = setTimeout(() => {
+        wave.style.transition = 'opacity 0.18s ease-out';
+        wave.style.opacity = '0';
+        themeEndTimer = null;
+      }, 335);
+
+      themeCleanupTimer = setTimeout(() => {
+        wave.style.display = 'none';
+        wave.style.transform = 'translate3d(-50%, -50%, 0) scale(0)';
+        wave.style.transition = 'none';
+        themeCleanupTimer = null;
+      }, 530);
     });
-    if (themeTimer) clearTimeout(themeTimer);
-    themeTimer = setTimeout(() => {
-      document.documentElement.classList.remove('zen-theme-anim');
-      themeTimer = null;
-    }, 280);
   }
 
   ['sidebarThemeToggle', 'topbarThemeBtn'].forEach((id) => {
     const el = $(id);
-    if (el) el.addEventListener('click', () => toggleThemeAnimated(el));
+    if (el) el.addEventListener('click', (ev) => toggleThemeAnimated(el, ev));
   });
 
   // Dismiss Signature Z -> ZEN slide-out -> Z zoom splash smoothly into Login/Daftar
@@ -1190,7 +1263,14 @@
       appendConsoleLine('fullLogsBox', entry);
     });
     socket.on('bot:error', (entry) => appendConsoleLine('errorLogsBox', entry, true));
-    socket.on('bot:command', () => loadOverview());
+    let _cmdOverviewTimer = null;
+    socket.on('bot:command', () => {
+      if (document.hidden || _cmdOverviewTimer) return;
+      _cmdOverviewTimer = setTimeout(() => {
+        _cmdOverviewTimer = null;
+        if (!document.hidden) loadOverview();
+      }, 1500);
+    });
   }
 
   function enterDashboard() {
@@ -1201,7 +1281,7 @@
     loadLogs();
     initSocket();
     if (overviewTimer) clearInterval(overviewTimer);
-    overviewTimer = setInterval(loadOverview, 15000);
+    overviewTimer = setInterval(() => { if (!document.hidden) loadOverview(); }, 15000);
   }
 
 
