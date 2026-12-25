@@ -10,7 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://hardening-sanitizer-yearbook.ngrok-free.dev/socket.io/socket.io.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="/css/style.css?v=20261225a_20261217f" />
+  <link rel="stylesheet" href="/css/style.css?v=20261225b_20261217f" />
   <script>
     (function(){
       try {
@@ -35,18 +35,33 @@
 <body>
   <div id="zenScrollBar" class="zen-scroll-bar" aria-hidden="true"></div>
   <div class="zen-aurora" aria-hidden="true"></div>
-  <!-- ZEN Z 3D ZOOM SPLASH LOADER (masuk ke Login/Daftar) -->
-  <div id="zenSplashLoader" class="zen-splash zen-splash-3d" aria-hidden="true">
-    <div class="zen-z3d-glow"></div>
-    <div class="zen-z3d-scene">
-      <div class="zen-z3d-stack">
-        <svg class="zen-z3d-layer" style="transform:translateZ(-24px);opacity:0.22" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
-        <svg class="zen-z3d-layer" style="transform:translateZ(-20px);opacity:0.30" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
-        <svg class="zen-z3d-layer" style="transform:translateZ(-16px);opacity:0.38" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
-        <svg class="zen-z3d-layer" style="transform:translateZ(-12px);opacity:0.46" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
-        <svg class="zen-z3d-layer" style="transform:translateZ(-8px);opacity:0.54" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
-        <svg class="zen-z3d-layer" style="transform:translateZ(-4px);opacity:0.62" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="#64748b"/></svg>
-        <svg class="zen-z3d-layer zen-z3d-front" style="transform:translateZ(0px)" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 18H80V34L43 66H80V82H20V66L57 34H20Z" fill="currentColor"/></svg>
+  <!-- ZEN SIGNATURE SPLASH (198511.mp4 style: beveled Z -> ZEN slide-out -> Z zoom reveal) -->
+  <div id="zenSplashLoader" class="zen-splash zen-splash-sig" aria-hidden="true">
+    <div class="zen-sig-glow"></div>
+    <div class="zen-sig-stage">
+      <div class="zen-sig-mark">
+        <svg class="zen-sig-z" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="zenZGrad" x1="12" y1="16" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#93c5fd"/>
+            </linearGradient>
+          </defs>
+          <!-- Unique split-bevel geometric Z -->
+          <path d="M18 20H102L92 38H18V20Z" fill="url(#zenZGrad)"/>
+          <path d="M100 22L44 82L18 82L76 22H100Z" fill="#ffffff" opacity="0.96"/>
+          <path d="M18 82H102V100H28L18 82Z" fill="url(#zenZGrad)"/>
+          <!-- Subtle diagonal tech accent notch -->
+          <path d="M62 49L78 33L84 39L68 55Z" fill="#38bdf8" opacity="0.88"/>
+          <path d="M36 73L50 59L55 64L41 78Z" fill="#a855f7" opacity="0.72"/>
+        </svg>
+      </div>
+      <div class="zen-sig-word-wrap">
+        <div class="zen-sig-word">
+          <span class="zen-sig-title">ZEN</span>
+          <span class="zen-sig-sub">BY BERTDEV</span>
+        </div>
       </div>
     </div>
   </div>
@@ -83,6 +98,18 @@
           <div class="form-group">
             <label for="authConfirmPassword">Konfirmasi Password</label>
             <input id="authConfirmPassword" name="confirmPassword" type="password" placeholder="Ulangi password Anda" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="authEmail">Email</label>
+            <input id="authEmail" name="email" type="email" placeholder="nama@email.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="authEmailCode">Kode Verifikasi Email</label>
+            <div class="zen-otp-row">
+              <input id="authEmailCode" name="emailCode" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code" />
+              <button id="sendEmailCodeBtn" class="btn zen-otp-btn" type="button">Kirim Kode</button>
+            </div>
+            <span id="emailCodeHint" class="zen-otp-hint"></span>
           </div>
           <div class="form-group">
             <label for="authBio">Bio</label>
@@ -820,8 +847,8 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <script src="/js/app.js?v=20261225a"></script>
-  <script src="/js/effects.js?v=20261225a" defer></script>
+  <script src="/js/app.js?v=20261225b"></script>
+  <script src="/js/effects.js?v=20261225b" defer></script>
   <!-- MODAL PROFIL USER KOMUNITAS -->
   <div id="socialProfileModal" class="soc-modal-bg hidden" role="dialog" aria-modal="true">
     <div class="soc-modal-card">
@@ -841,10 +868,10 @@
     </div>
   </div>
 
-  <script src="/js/social.js?v=20261225a" defer></script>
-  <script src="js/studio-ui.js?v=20261225a"></script>
-  <script src="js/ai-chat.js?v=20261225a"></script>
-  <script src="js/zen-suite.js?v=20261225a" defer></script>
+  <script src="/js/social.js?v=20261225b" defer></script>
+  <script src="js/studio-ui.js?v=20261225b"></script>
+  <script src="js/ai-chat.js?v=20261225b"></script>
+  <script src="js/zen-suite.js?v=20261225b" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

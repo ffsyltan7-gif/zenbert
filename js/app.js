@@ -50,13 +50,13 @@
     if (el) el.addEventListener('click', () => toggleThemeAnimated(el));
   });
 
-  // Dismiss Z 3D zoom splash smoothly straight into Login/Daftar
+  // Dismiss Signature Z -> ZEN slide-out -> Z zoom splash smoothly into Login/Daftar
   window.addEventListener('DOMContentLoaded', () => {
     const sp = $('zenSplashLoader');
     if (!sp) return;
-    setTimeout(() => sp.classList.add('zen-3d-zooming'), 120);
-    setTimeout(() => sp.classList.add('fade-out'), 780);
-    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 1320);
+    // Let the full smooth choreography play (~2.0s), then cleanly remove GPU layer
+    setTimeout(() => sp.classList.add('fade-out'), 1880);
+    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 2380);
   });
 
   let authMode = 'login';
@@ -68,13 +68,42 @@
 
   const API_BASE = 'https://hardening-sanitizer-yearbook.ngrok-free.dev';
 
+  function getStoredAuthToken() {
+    try { return localStorage.getItem('zen_auth_token') || ''; } catch (_) { return ''; }
+  }
+  function saveSessionUser(user, token) {
+    try {
+      if (user) localStorage.setItem('zen_session_user', JSON.stringify(user));
+      if (user?.username) localStorage.setItem('zen_last_username', user.username);
+      if (token) localStorage.setItem('zen_auth_token', String(token));
+      localStorage.removeItem('zen_logged_out');
+    } catch (_) {}
+  }
+  function readCachedSessionUser() {
+    try {
+      if (localStorage.getItem('zen_logged_out') === '1') return null;
+      const raw = localStorage.getItem('zen_session_user');
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) { return null; }
+  }
+  function clearSessionUser() {
+    try {
+      localStorage.removeItem('zen_session_user');
+      localStorage.removeItem('zen_auth_token');
+      localStorage.removeItem('zen_last_username');
+      localStorage.setItem('zen_logged_out', '1');
+    } catch (_) {}
+  }
+
   async function api(url, opts = {}) {
     const fullUrl = /^https?:\/\//i.test(url) ? url : `${API_BASE}${url}`;
+    const token = getStoredAuthToken();
     const res = await fetch(fullUrl, {
       credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         'ngrok-skip-browser-warning': 'true',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(opts.headers || {}),
       },
       ...opts,
@@ -111,6 +140,8 @@
     $('tabRegister').classList.toggle('active', mode === 'register');
     $('registerExtra').classList.toggle('hidden', mode !== 'register');
     $('authConfirmPassword').required = mode === 'register';
+    if ($('authEmail')) $('authEmail').required = mode === 'register';
+    if ($('authEmailCode')) $('authEmailCode').required = false;
     if ($('authPassword')) {
       $('authPassword').setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
     }
@@ -253,6 +284,7 @@
               body: JSON.stringify({ credential: response.credential }),
             });
             currentUser = res.user;
+            saveSessionUser(currentUser, res.token || '');
             try { if (currentUser?.username) localStorage.setItem('zen_last_username', currentUser.username); } catch (_) {}
             if (res.avatarUrl) refreshAllImages('avatar', res.avatarUrl);
             if (res.bannerUrl) refreshAllImages('banner', res.bannerUrl);
@@ -286,6 +318,54 @@
     }
   }
 
+  let _emailCooldownTimer = null;
+  if ($('sendEmailCodeBtn')) {
+    $('sendEmailCodeBtn').addEventListener('click', async () => {
+      const btn = $('sendEmailCodeBtn');
+      const hint = $('emailCodeHint');
+      const email = ($('authEmail')?.value || '').trim();
+      const username = ($('authUsername')?.value || '').trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (hint) { hint.textContent = 'Masukkan email yang valid dulu.'; hint.style.color = '#f87171'; }
+        $('authEmail')?.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+      if (hint) { hint.textContent = ''; hint.style.color = ''; }
+      try {
+        const res = await api('/api/auth/send-code', {
+          method: 'POST',
+          body: JSON.stringify({ email, username }),
+        });
+        if (hint) {
+          hint.textContent = res.message || 'Kode 6 digit terkirim ke email kamu.';
+          hint.style.color = '#4ade80';
+        }
+        let sec = 60;
+        btn.textContent = `${sec}s`;
+        if (_emailCooldownTimer) clearInterval(_emailCooldownTimer);
+        _emailCooldownTimer = setInterval(() => {
+          sec -= 1;
+          if (sec <= 0) {
+            clearInterval(_emailCooldownTimer);
+            btn.disabled = false;
+            btn.textContent = 'Kirim Kode';
+          } else {
+            btn.textContent = `${sec}s`;
+          }
+        }, 1000);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Kode';
+        if (hint) {
+          hint.textContent = err.message || 'Endpoint /api/auth/send-code belum aktif di server bot.';
+          hint.style.color = '#fbbf24';
+        }
+      }
+    });
+  }
+
   $('authForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('authError').classList.add('hidden');
@@ -293,6 +373,8 @@
     const password = $('authPassword').value;
     const confirmPassword = $('authConfirmPassword').value;
     const bio = $('authBio').value.trim();
+    const email = ($('authEmail')?.value || '').trim();
+    const emailCode = ($('authEmailCode')?.value || '').trim();
 
     if (authMode === 'register' && password !== confirmPassword) {
       $('authError').textContent = 'Konfirmasi password tidak cocok.';
@@ -309,13 +391,11 @@
     try {
       const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
       const payload = authMode === 'register'
-        ? { username, password, confirmPassword, bio, humanToken: humanVerifiedToken }
+        ? { username, password, confirmPassword, bio, email, emailCode, humanToken: humanVerifiedToken }
         : { username, password, humanToken: humanVerifiedToken };
       const res = await api(endpoint, { method: 'POST', body: JSON.stringify(payload) });
       currentUser = res.user;
-      try {
-        if (currentUser?.username) localStorage.setItem('zen_last_username', currentUser.username);
-      } catch (_) {}
+      saveSessionUser(currentUser, res.token || '');
       if (res.avatarUrl) refreshAllImages('avatar', res.avatarUrl);
       if (res.bannerUrl) refreshAllImages('banner', res.bannerUrl);
       enterDashboard();
@@ -327,6 +407,12 @@
   });
 
   async function checkAuth() {
+    const cached = readCachedSessionUser();
+    // Instant seamless restore so refresh doesn't flash login screen or log you out!
+    if (cached && cached.username) {
+      currentUser = cached;
+      enterDashboard();
+    }
     try {
       const st = await api('/api/auth/status');
       initGoogleSignIn(st.googleClientId || '');
@@ -334,14 +420,15 @@
       if (st.bannerUrl) refreshAllImages('banner', st.bannerUrl);
       if (st.authenticated && st.user) {
         currentUser = st.user;
-        try {
-          if (currentUser?.username) localStorage.setItem('zen_last_username', currentUser.username);
-        } catch (_) {}
+        saveSessionUser(currentUser, st.token || '');
+        enterDashboard();
+      } else if (cached && cached.username) {
+        // Keep user logged in across cross-origin cookie/ngrok hiccups until explicit Logout
+        currentUser = cached;
         enterDashboard();
       } else {
-        try { localStorage.removeItem('zen_last_username'); } catch (_) {}
         $('authGate').classList.remove('hidden');
-        $('appShell').classList.add('hidden');
+        if ($('appShell')) $('appShell').classList.add('hidden');
         if (!st.hasUsers) {
           setAuthMode('register');
           $('authHint').textContent = 'Belum ada akun terdaftar. Silakan buat akun Owner pertama Anda.';
@@ -353,12 +440,18 @@
               $('authUsername').value = savedUser;
             }
           } catch (_) {}
-          $('authHint').textContent = 'Masuk dengan akun Anda (username & password tersimpan di perangkat/browser).';
+          $('authHint').textContent = 'Masuk dengan akun Anda (sesi tersimpan di perangkat/browser).';
         }
       }
     } catch (_) {
-      $('authGate').classList.remove('hidden');
-      if ($('appShell')) $('appShell').classList.add('hidden');
+      if (cached && cached.username) {
+        // Backend/ngrok briefly unreachable — stay smoothly inside dashboard!
+        currentUser = cached;
+        enterDashboard();
+      } else {
+        $('authGate').classList.remove('hidden');
+        if ($('appShell')) $('appShell').classList.add('hidden');
+      }
     }
   }
 
@@ -396,7 +489,7 @@
       }
     } catch (_) {}
 
-    try { localStorage.removeItem('zen_last_username'); } catch (_) {}
+    clearSessionUser();
     try { sessionStorage.clear(); } catch (_) {}
     try {
       document.cookie.split(';').forEach((c) => {

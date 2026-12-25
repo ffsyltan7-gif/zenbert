@@ -5694,3 +5694,175 @@ html[data-theme="light"] .zen-z3d-stack {
   .zen-z3d-stack { width: 136px; height: 136px; }
   .zen-z3d-glow  { width: 320px; height: 320px; }
 }
+
+
+/* ===== v52: Signature Splash (198511.mp4 style: Beveled Z -> ZEN slide-out -> Z zoom) ===== */
+.zen-splash.zen-splash-sig {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: radial-gradient(circle at 50% 48%, #121528 0%, #05060b 72%) !important;
+  overflow: hidden !important;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease !important;
+}
+html[data-theme="light"] .zen-splash.zen-splash-sig {
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #e6ebf5 75%) !important;
+}
+.zen-sig-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(168, 85, 247, 0.14) 45%, transparent 72%);
+  pointer-events: none;
+  animation: zenSigGlow 2.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zen-sig-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  animation: zenSigZoomOut 2.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zen-sig-mark {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+  animation: zenSigZPop 2.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zen-sig-z {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.42));
+}
+html[data-theme="light"] .zen-sig-z path[fill="#ffffff"] {
+  fill: #0f172a;
+}
+.zen-sig-word-wrap {
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  will-change: max-width, opacity, margin-left;
+  animation: zenSigWordReveal 2.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zen-sig-word {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+.zen-sig-title {
+  font-family: 'Orbitron', 'Inter', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #ffffff 10%, #bae6fd 60%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .zen-sig-title {
+  background: linear-gradient(135deg, #0f172a 10%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.zen-sig-sub {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: rgba(226, 232, 240, 0.68);
+  margin-top: 5px;
+  padding-left: 2px;
+}
+html[data-theme="light"] .zen-sig-sub {
+  color: rgba(15, 23, 42, 0.58);
+}
+
+@keyframes zenSigZPop {
+  0%   { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.76); }
+  20%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  74%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes zenSigWordReveal {
+  0%, 22%  { max-width: 0; opacity: 0; margin-left: 0; transform: translate3d(-12px, 0, 0); }
+  42%, 62% { max-width: 190px; opacity: 1; margin-left: 14px; transform: translate3d(0, 0, 0); }
+  78%, 100%{ max-width: 0; opacity: 0; margin-left: 0; transform: translate3d(-10px, 0, 0); }
+}
+@keyframes zenSigZoomOut {
+  0%, 76% { transform: scale(1); opacity: 1; }
+  100%    { transform: scale(12.5); opacity: 0; }
+}
+@keyframes zenSigGlow {
+  0%   { opacity: 0; transform: scale(0.6); }
+  35%  { opacity: 0.95; transform: scale(1.05); }
+  76%  { opacity: 0.9; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+/* Email OTP row inside Register form */
+.zen-otp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.zen-otp-row input {
+  flex: 1;
+  min-width: 0;
+  letter-spacing: 0.14em;
+}
+.zen-otp-btn {
+  flex-shrink: 0;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, opacity 0.18s ease;
+}
+.zen-otp-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.24);
+}
+.zen-otp-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+html[data-theme="light"] .zen-otp-btn {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.28);
+}
+.zen-otp-hint {
+  display: block;
+  min-height: 14px;
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+.zen-otp-hint:empty {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .zen-sig-mark { width: 88px; height: 88px; }
+  .zen-sig-title { font-size: 46px; }
+  .zen-sig-sub { font-size: 11px; }
+  .zen-sig-glow { width: 340px; height: 340px; }
+}
