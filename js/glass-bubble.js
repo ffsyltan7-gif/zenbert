@@ -54,8 +54,11 @@
         pill.style.opacity = '0';
         return;
       }
-      const top = active.offsetTop;
-      const h = active.offsetHeight || 42;
+      const navRect = nav.getBoundingClientRect();
+      const actRect = active.getBoundingClientRect();
+      if (navRect.height === 0 || actRect.height === 0) return;
+      const top = Math.round(actRect.top - navRect.top + nav.scrollTop);
+      const h = Math.round(actRect.height);
       pill.style.height = `${h}px`;
       pill.style.transform = `translate3d(0, ${top}px, 0)`;
       pill.style.opacity = '1';
