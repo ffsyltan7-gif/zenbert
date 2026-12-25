@@ -5916,7 +5916,7 @@ html[data-theme="light"] .zen-otp-btn {
   transition: opacity 0.34s ease, visibility 0.34s ease !important;
 }
 html[data-theme="light"] .zen-splash.zen-splash-sig {
-  background: #1d4ed8 !important;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #eef2f7 82%) !important;
 }
 .zen-sig-camera {
   position: relative;
@@ -6013,7 +6013,7 @@ html[data-theme="light"] .zen-splash.zen-splash-sig {
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease !important;
 }
 html[data-theme="light"] .zen-splash.zen-splash-sig {
-  background: #1d4ed8 !important;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #eef2f7 82%) !important;
 }
 .zen-sig-camera {
   animation: zenSigCameraZoomSlow 3.5s cubic-bezier(0.22, 1, 0.36, 1) both !important;
@@ -6063,7 +6063,7 @@ html[data-theme="light"] .zen-splash.zen-splash-sig {
   transition: opacity 0.4s ease, visibility 0.4s ease !important;
 }
 html[data-theme="light"] .zen-splash.zen-splash-sig {
-  background: #1d4ed8 !important;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #eef2f7 82%) !important;
 }
 .zen-sig-camera {
   position: relative;
