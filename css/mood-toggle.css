@@ -1,0 +1,97 @@
+/* ZEN 3-State Mood Toggle — Sidebar Oversized Protruding Knob (Light / Sunset / Dark) */
+html[data-zen-mood="light"] {
+  --bg-main: #f4f5f8;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef0f5;
+  --bg-hover: #e4e7ef;
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --accent-blue: #2563eb;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+}
+
+html[data-zen-mood="sunset"] {
+  --bg-main: #18111b;
+  --bg-surface: #221726;
+  --bg-elevated: #2c1e31;
+  --bg-hover: #38273e;
+  --border: rgba(251, 146, 60, 0.16);
+  --border-strong: rgba(251, 146, 60, 0.30);
+  --text-main: #fff7ed;
+  --text-muted: #d6b8a2;
+  --text-dim: #b5927a;
+  --accent-blue: #fb923c;
+  --shadow: 0 12px 32px rgba(24, 17, 27, 0.55);
+}
+
+#sidebarThemeToggle .theme-pill {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 78px !important;
+  height: 28px !important;
+  padding: 0 4px !important;
+  border-radius: 999px !important;
+  overflow: visible !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  background: linear-gradient(135deg, #1b172c 0%, #3b2e6a 100%) !important;
+  transition: border-color 0.3s ease, background 0.3s ease !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-zen-mood="light"] #sidebarThemeToggle .theme-pill {
+  background: linear-gradient(135deg, #ffffff 0%, #ddd6fe 100%) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+html[data-zen-mood="sunset"] #sidebarThemeToggle .theme-pill {
+  background: linear-gradient(135deg, #352038 0%, #9d4e66 55%, #e07b42 100%) !important;
+  border-color: rgba(251, 146, 60, 0.45) !important;
+}
+
+/* Oversized protruding circular knob ("bulat besar") matching the old sidebar style */
+#sidebarThemeToggle .theme-knob {
+  position: absolute !important;
+  top: 50% !important;
+  left: -4px !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin-top: -18px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: radial-gradient(circle at 30% 25%, #3a344c 0%, #191624 72%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+  will-change: transform !important;
+  transform: translate3d(48px, 0, 0) !important;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease !important;
+  pointer-events: none !important;
+}
+
+html[data-zen-mood="light"] #sidebarThemeToggle .theme-knob {
+  transform: translate3d(0px, 0, 0) !important;
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fef3c7 100%) !important;
+  border-color: rgba(245, 158, 11, 0.65) !important;
+  color: #f59e0b !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.32), inset 0 1px 2px #fff !important;
+}
+
+html[data-zen-mood="sunset"] #sidebarThemeToggle .theme-knob {
+  transform: translate3d(24px, 0, 0) !important;
+  background: radial-gradient(circle at 30% 25%, #4b2b44 0%, #24162b 75%) !important;
+  border-color: rgba(251, 146, 60, 0.72) !important;
+  color: #fbbf24 !important;
+  box-shadow: 0 4px 14px rgba(251, 146, 60, 0.38), inset 0 1px 2px rgba(255, 237, 213, 0.25) !important;
+}
+
+#sidebarThemeToggle .theme-knob svg {
+  width: 17px;
+  height: 17px;
+}

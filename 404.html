@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id" data-mood="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — SIGNAL LOST | ZEN</title>
+  <style>
+    :root {
+      --bg: #070910;
+      --surface: rgba(13, 18, 32, 0.72);
+      --border: rgba(56, 189, 248, 0.25);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #f43f5e;
+      --btn-text: #04101a;
+      --scan: rgba(255, 255, 255, 0.03);
+    }
+
+    html[data-mood="sunset"] {
+      --bg: #1b1024;
+      --surface: rgba(38, 20, 48, 0.72);
+      --border: rgba(251, 146, 60, 0.3);
+      --text: #fff7ed;
+      --muted: #fdba74;
+      --accent: #fb923c;
+      --accent-2: #ec4899;
+      --accent-3: #facc15;
+      --btn-text: #1b1024;
+    }
+
+    html[data-mood="light"] {
+      --bg: #eef2ff;
+      --surface: rgba(255, 255, 255, 0.84);
+      --border: rgba(99, 102, 241, 0.28);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --accent-2: #ec4899;
+      --accent-3: #06b6d4;
+      --btn-text: #ffffff;
+      --scan: rgba(15, 23, 42, 0.025);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", ui-monospace, SFMono-Regular, Menlo, monospace, sans-serif;
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+      transition: background 0.45s ease, color 0.4s ease;
+    }
+
+    /* Animated cyber particle canvas */
+    #cyberCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle CRT scanlines */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        var(--scan) 4px
+      );
+    }
+
+    .scan-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 90px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.07), transparent);
+      animation: scanMove 6s linear infinite;
+    }
+
+    @keyframes scanMove {
+      0% { transform: translateY(-100px); }
+      100% { transform: translateY(105vh); }
+    }
+
+    /* Main Card */
+    .panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      padding: 40px 28px 34px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), 0 0 40px rgba(56, 189, 248, 0.08);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 10px var(--accent-3);
+      animation: blinkDot 1.2s ease-in-out infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    /* RGB Split Glitch 404 */
+    .glitch {
+      position: relative;
+      display: inline-block;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(78px, 19vw, 132px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 12px;
+      text-shadow: 0 0 26px rgba(56, 189, 248, 0.25);
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .glitch::before {
+      color: var(--accent);
+      transform: translate(-3px, 0);
+      opacity: 0.85;
+      clip-path: polygon(0 0, 100% 0, 100% 34%, 0 34%);
+      animation: glitchTop 2.8s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      color: var(--accent-2);
+      transform: translate(3px, 0);
+      opacity: 0.85;
+      clip-path: polygon(0 64%, 100% 64%, 100% 100%, 0 100%);
+      animation: glitchBottom 2.2s infinite linear alternate-reverse;
+    }
+
+    .glitch.burst::before {
+      transform: translate(-9px, -2px);
+      opacity: 1;
+    }
+    .glitch.burst::after {
+      transform: translate(9px, 2px);
+      opacity: 1;
+    }
+
+    @keyframes glitchTop {
+      0%, 82%, 100% { clip-path: polygon(0 8%, 100% 8%, 100% 24%, 0 24%); transform: translate(-2px, 0); }
+      84% { clip-path: polygon(0 28%, 100% 28%, 100% 42%, 0 42%); transform: translate(-7px, -1px); }
+      88% { clip-path: polygon(0 5%, 100% 5%, 100% 18%, 0 18%); transform: translate(5px, 1px); }
+      92% { clip-path: polygon(0 45%, 100% 45%, 100% 58%, 0 58%); transform: translate(-5px, 0); }
+    }
+
+    @keyframes glitchBottom {
+      0%, 78%, 100% { clip-path: polygon(0 70%, 100% 70%, 100% 88%, 0 88%); transform: translate(2px, 0); }
+      80% { clip-path: polygon(0 58%, 100% 58%, 100% 74%, 0 74%); transform: translate(7px, 2px); }
+      85% { clip-path: polygon(0 80%, 100% 80%, 100% 96%, 0 96%); transform: translate(-6px, -1px); }
+      90% { clip-path: polygon(0 62%, 100% 62%, 100% 76%, 0 76%); transform: translate(4px, 1px); }
+    }
+
+    h1 {
+      font-size: clamp(19px, 4vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Terminal status line */
+    .terminal {
+      display: inline-block;
+      text-align: left;
+      width: 100%;
+      max-width: 410px;
+      padding: 12px 14px;
+      margin: 10px auto 24px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    html[data-mood="light"] .terminal {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .terminal .ok { color: var(--accent); font-weight: 600; }
+    .terminal .err { color: var(--accent-3); font-weight: 600; }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 13px;
+      vertical-align: -2px;
+      background: var(--accent);
+      margin-left: 3px;
+      animation: blinkDot 0.9s steps(1) infinite;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--btn-text);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(168, 85, 247, 0.4);
+      filter: brightness(1.08);
+    }
+
+    .btn-home:active {
+      transform: translateY(0);
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.72;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    @media (max-width: 440px) {
+      .panel { padding: 32px 18px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cyberCanvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scan-bar" aria-hidden="true"></div>
+
+  <main class="panel">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>ZEN // SIGNAL LOST</span>
+    </div>
+
+    <div>
+      <div class="glitch" id="glitchCode" data-text="404" role="button" tabindex="0" aria-label="Klik untuk efek glitch">404</div>
+    </div>
+
+    <h1>Halaman Tidak Ditemukan</h1>
+
+    <div class="terminal" aria-live="polite">
+      <div><span class="err">[ERR]</span> Route tidak tersedia di server</div>
+      <div><span class="ok">[SYS]</span> <span id="typedPath">Memindai koneksi...</span><span class="cursor"></span></div>
+    </div>
+
+    <div>
+      <a href="/" class="btn-home">
+        <span>←</span>
+        <span>Kembali ke Beranda</span>
+      </a>
+    </div>
+
+    <p class="hint">Klik angka 404 untuk memicu Glitch Pulse</p>
+  </main>
+
+  <script>
+    // Sync mood with ZEN Dashboard Mood Toggle
+    try {
+      const m = localStorage.getItem('zen_mood');
+      if (m === 'light' || m === 'sunset' || m === 'dark') {
+        document.documentElement.dataset.mood = m;
+      }
+    } catch (_) {}
+
+    // Show requested path in terminal
+    const typedEl = document.getElementById('typedPath');
+    const safePath = (window.location.pathname || '/unknown').slice(0, 32);
+    const fullText = `Path "${safePath}" → 404_NOT_FOUND`;
+    let ti = 0;
+    function typeNext() {
+      if (ti <= fullText.length) {
+        typedEl.textContent = fullText.slice(0, ti);
+        ti++;
+        setTimeout(typeNext, 28);
+      }
+    }
+    typeNext();
+
+    // Subtle cyber beep on glitch tap
+    let actx = null;
+    function playGlitchBeep() {
+      try {
+        if (!actx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) actx = new AC();
+        }
+        if (!actx) return;
+        if (actx.state === 'suspended') actx.resume().catch(() => {});
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.09);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (_) {}
+    }
+
+    const glitchEl = document.getElementById('glitchCode');
+    function triggerBurst() {
+      glitchEl.classList.remove('burst');
+      void glitchEl.offsetWidth;
+      glitchEl.classList.add('burst');
+      playGlitchBeep();
+      setTimeout(() => glitchEl.classList.remove('burst'), 180);
+    }
+    glitchEl.addEventListener('click', triggerBurst);
+    glitchEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerBurst();
+      }
+    });
+
+    // Interactive Cyber Particle Network Canvas
+    const canvas = document.getElementById('cyberCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, particles = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      const count = Math.min(58, Math.max(24, Math.floor((W * H) / 22000)));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: Math.random() * 1.8 + 0.8,
+      }));
+    }
+
+    function accentColor() {
+      const m = document.documentElement.dataset.mood;
+      if (m === 'sunset') return '251, 146, 60';
+      if (m === 'light') return '79, 70, 229';
+      return '56, 189, 248';
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const rgb = accentColor();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, 0.55)`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 130) * 0.16})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
