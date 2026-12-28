@@ -213,6 +213,7 @@
     const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>';
 
     function syncIcon() {
+      if (document.documentElement.dataset.zenMood) return;
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       knob.innerHTML = isLight ? SUN : MOON;
     }
