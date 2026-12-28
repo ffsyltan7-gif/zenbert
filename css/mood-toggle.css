@@ -1,8 +1,17 @@
-/* ZEN 3-State Mood Toggle — Full Cohesive Light / Sunset / Dark Themes
-   Syncs seamlessly with html[data-theme="light"|"dark"] + html[data-zen-mood="light"|"sunset"|"dark"]
-   Lightweight CSS only (no heavy animated blur) for smooth 60fps on Android Chrome. */
+/* ZEN 3-State Mood Toggle — Ultra-Light 60fps Light / Sunset / Dark Themes
+   Zero CSS filter on animated layers + instant transition freeze via .zen-theme-switching */
 
-/* ---------- 1. LIGHT MODE (Crisp & High Contrast) ---------- */
+/* Freeze non-knob transitions during theme swap so switching is instant on mobile */
+html.zen-theme-switching *,
+html.zen-theme-switching *::before,
+html.zen-theme-switching *::after {
+  transition: none !important;
+}
+html.zen-theme-switching #sidebarThemeToggle .theme-knob {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ---------- 1. LIGHT MODE ---------- */
 html[data-zen-mood="light"],
 html[data-theme="light"]:not([data-zen-mood="sunset"]) {
   --bg-main: #f4f6fa;
@@ -15,24 +24,24 @@ html[data-theme="light"]:not([data-zen-mood="sunset"]) {
   --text-muted: #475569;
   --text-dim: #64748b;
   --accent-blue: #2563eb;
-  --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
 
 html[data-zen-mood="light"] body {
-  background: linear-gradient(180deg, #f6f8fc 0%, #eef2f8 100%) !important;
+  background: #f4f6fa !important;
   color: #0f172a !important;
 }
 
+/* Hide heavy animated aurora filter completely in Light mode */
 html[data-zen-mood="light"] .zen-aurora {
-  opacity: 0.22 !important;
-  filter: hue-rotate(-10deg) saturate(0.65) brightness(1.35) !important;
+  display: none !important;
 }
 
 html[data-zen-mood="light"] #appShell .topbar {
-  background: rgba(255, 255, 255, 0.90) !important;
+  background: #ffffff !important;
   border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
   color: #0f172a !important;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
 }
 
 html[data-zen-mood="light"] #appShell .topbar .topbar-pill,
@@ -57,7 +66,7 @@ html[data-zen-mood="light"] #zenAiPanel {
   background: #ffffff !important;
   color: #0f172a !important;
   border-color: rgba(15, 23, 42, 0.09) !important;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
 }
 
 html[data-zen-mood="light"] #sidebar.sidebar {
@@ -66,74 +75,73 @@ html[data-zen-mood="light"] #sidebar.sidebar {
   color: #0f172a !important;
 }
 
-/* Keep hero artwork crisp & readable in Light mode (white text on soft dark scrim) */
 html[data-zen-mood="light"] #tab-overview .hero-card {
   color: #f8fafc !important;
-  background: linear-gradient(160deg, #111827 0%, #1e1b4b 100%) !important;
+  background: #141827 !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
 }
 html[data-zen-mood="light"] #tab-overview .hero-card::before,
 html[data-zen-mood="light"] #tab-overview .hero-card .hero-overlay {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.56) 0%, rgba(15, 23, 42, 0.72) 100%) !important;
+  background: rgba(15, 23, 42, 0.62) !important;
 }
 html[data-zen-mood="light"] #tab-overview .hero-card .hero-title,
 html[data-zen-mood="light"] #tab-overview .hero-card h1,
 html[data-zen-mood="light"] #tab-overview .hero-card h2 {
   color: #ffffff !important;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65) !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55) !important;
 }
 html[data-zen-mood="light"] #tab-overview .hero-card .hero-desc,
 html[data-zen-mood="light"] #tab-overview .hero-card p {
-  color: rgba(248, 250, 252, 0.94) !important;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65) !important;
+  color: #f1f5f9 !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55) !important;
 }
 html[data-zen-mood="light"] #tab-overview .hero-card .btn-primary {
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+  background: #2563eb !important;
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
 }
 html[data-zen-mood="light"] #tab-overview .hero-card .btn-glass {
-  background: rgba(15, 23, 42, 0.55) !important;
+  background: rgba(15, 23, 42, 0.62) !important;
   color: #f8fafc !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
 }
 
-/* ---------- 2. SUNSET MODE (Cohesive Warm Golden-Hour / Dusk) ---------- */
+/* ---------- 2. SUNSET MODE (Warm Dusk, Zero Heavy Filters) ---------- */
 html[data-zen-mood="sunset"] {
-  --bg-main: #1d1020;
-  --bg-surface: #2a1729;
-  --bg-elevated: #381f33;
-  --bg-hover: #49283e;
-  --border: rgba(251, 146, 60, 0.22);
+  --bg-main: #211224;
+  --bg-surface: #2e192c;
+  --bg-elevated: #3c2135;
+  --bg-hover: #4c2940;
+  --border: rgba(251, 146, 60, 0.24);
   --border-strong: rgba(251, 146, 60, 0.40);
   --text-main: #fff7ed;
   --text-muted: #f2cab0;
   --text-dim: #d4a388;
   --accent-blue: #fb923c;
-  --shadow: 0 12px 32px rgba(20, 8, 22, 0.55);
+  --shadow: 0 8px 20px rgba(18, 7, 20, 0.42);
 }
 
 html[data-zen-mood="sunset"] body {
-  background: linear-gradient(180deg, #1b0f22 0%, #2a1428 45%, #3d1d2d 100%) !important;
+  background: #231224 !important;
   color: #fff7ed !important;
 }
 
+/* Disable expensive CSS filter on full-screen animated aurora */
 html[data-zen-mood="sunset"] .zen-aurora {
-  opacity: 0.72 !important;
-  filter: hue-rotate(305deg) saturate(1.25) brightness(0.95) !important;
+  display: none !important;
 }
 
 html[data-zen-mood="sunset"] #appShell .topbar {
-  background: rgba(36, 18, 36, 0.90) !important;
-  border-bottom: 1px solid rgba(251, 146, 60, 0.24) !important;
+  background: #2a1529 !important;
+  border-bottom: 1px solid rgba(251, 146, 60, 0.26) !important;
   color: #fff7ed !important;
-  box-shadow: 0 6px 22px rgba(18, 7, 20, 0.45) !important;
+  box-shadow: 0 2px 12px rgba(18, 7, 20, 0.36) !important;
 }
 
 html[data-zen-mood="sunset"] #appShell .topbar .icon-btn,
 html[data-zen-mood="sunset"] #appShell .topbar button:not(.topbar-pill) {
-  background: rgba(251, 146, 60, 0.12) !important;
-  border-color: rgba(251, 146, 60, 0.26) !important;
+  background: #3d1f35 !important;
+  border-color: rgba(251, 146, 60, 0.28) !important;
   color: #ffedd5 !important;
 }
 
@@ -147,14 +155,14 @@ html[data-zen-mood="sunset"] .status-badge,
 html[data-zen-mood="sunset"] .clock-pill,
 html[data-zen-mood="sunset"] .status-chip,
 html[data-zen-mood="sunset"] .countdown-pill {
-  background: rgba(66, 33, 52, 0.85) !important;
-  border-color: rgba(251, 146, 60, 0.30) !important;
+  background: #422134 !important;
+  border-color: rgba(251, 146, 60, 0.32) !important;
   color: #ffedd5 !important;
 }
 
 html[data-zen-mood="sunset"] #sidebar.sidebar {
-  background: linear-gradient(180deg, #211226 0%, #31182c 100%) !important;
-  border-right: 1px solid rgba(251, 146, 60, 0.22) !important;
+  background: #251326 !important;
+  border-right: 1px solid rgba(251, 146, 60, 0.24) !important;
   color: #fff7ed !important;
 }
 
@@ -162,20 +170,20 @@ html[data-zen-mood="sunset"] #sidebar .nav-item {
   color: #f2cab0 !important;
 }
 html[data-zen-mood="sunset"] #sidebar .nav-item:hover {
-  background: rgba(251, 146, 60, 0.12) !important;
+  background: rgba(251, 146, 60, 0.14) !important;
   color: #fff7ed !important;
 }
 html[data-zen-mood="sunset"] #sidebar .nav-item.active {
-  background: linear-gradient(135deg, rgba(249, 115, 22, 0.30), rgba(236, 72, 153, 0.26)) !important;
-  border-color: rgba(251, 146, 60, 0.42) !important;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.32), rgba(236, 72, 153, 0.26)) !important;
+  border-color: rgba(251, 146, 60, 0.44) !important;
   color: #fff7ed !important;
 }
 
 html[data-zen-mood="sunset"] #sidebar .theme-switch-row,
 html[data-zen-mood="sunset"] #sidebar .wa-pill,
 html[data-zen-mood="sunset"] #logoutWebBtn {
-  background: rgba(54, 27, 46, 0.86) !important;
-  border-color: rgba(251, 146, 60, 0.26) !important;
+  background: #361b2e !important;
+  border-color: rgba(251, 146, 60, 0.28) !important;
   color: #fff7ed !important;
 }
 
@@ -190,48 +198,47 @@ html[data-zen-mood="sunset"] #appShell .setting-card,
 html[data-zen-mood="sunset"] #appShell .log-card,
 html[data-zen-mood="sunset"] #appShell .modal-card,
 html[data-zen-mood="sunset"] #zenAiPanel {
-  background: linear-gradient(160deg, rgba(49, 25, 45, 0.94) 0%, rgba(33, 17, 34, 0.96) 100%) !important;
+  background: #2f192d !important;
   border-color: rgba(251, 146, 60, 0.24) !important;
   color: #fff7ed !important;
-  box-shadow: 0 12px 30px rgba(18, 7, 20, 0.48), inset 0 1px 0 rgba(253, 186, 116, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(18, 7, 20, 0.36) !important;
 }
 
 html[data-zen-mood="sunset"] #appShell .tele-box,
 html[data-zen-mood="sunset"] #appShell .quick-card,
 html[data-zen-mood="sunset"] #appShell .api-item,
 html[data-zen-mood="sunset"] #appShell .feature-row {
-  background: rgba(62, 31, 50, 0.72) !important;
+  background: #3c2033 !important;
   border-color: rgba(251, 146, 60, 0.20) !important;
   color: #fff7ed !important;
 }
 
 html[data-zen-mood="sunset"] #tab-overview .hero-card {
-  background: linear-gradient(145deg, #2d1428 0%, #5e2433 55%, #8f3b2e 100%) !important;
+  background: #441c2f !important;
   border-color: rgba(251, 146, 60, 0.34) !important;
   color: #fff7ed !important;
 }
 html[data-zen-mood="sunset"] #tab-overview .hero-card::before,
 html[data-zen-mood="sunset"] #tab-overview .hero-card .hero-overlay {
-  background: linear-gradient(180deg, rgba(45, 20, 40, 0.50) 0%, rgba(90, 32, 42, 0.64) 100%) !important;
+  background: linear-gradient(180deg, rgba(45, 20, 40, 0.50) 0%, rgba(102, 36, 44, 0.62) 100%) !important;
 }
 html[data-zen-mood="sunset"] #tab-overview .hero-card .hero-title {
   color: #fff7ed !important;
-  text-shadow: 0 2px 16px rgba(24, 9, 20, 0.65) !important;
+  text-shadow: 0 1px 10px rgba(24, 9, 20, 0.60) !important;
 }
 html[data-zen-mood="sunset"] #tab-overview .hero-card .hero-desc {
   color: #ffedd5 !important;
-  text-shadow: 0 1px 10px rgba(24, 9, 20, 0.6) !important;
+  text-shadow: 0 1px 8px rgba(24, 9, 20, 0.55) !important;
 }
 html[data-zen-mood="sunset"] #tab-overview .hero-card .btn-primary,
 html[data-zen-mood="sunset"] #appShell .btn-primary {
-  background: linear-gradient(135deg, #f97316 0%, #ec4899 100%) !important;
+  background: linear-gradient(135deg, #f97316, #ec4899) !important;
   color: #fff7ed !important;
   border-color: rgba(255, 237, 213, 0.34) !important;
-  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.32) !important;
 }
 html[data-zen-mood="sunset"] #tab-overview .hero-card .btn-glass,
 html[data-zen-mood="sunset"] #appShell .btn-outline {
-  background: rgba(58, 28, 46, 0.68) !important;
+  background: #3a1c2e !important;
   color: #ffedd5 !important;
   border-color: rgba(251, 146, 60, 0.34) !important;
 }
@@ -239,22 +246,22 @@ html[data-zen-mood="sunset"] #appShell .btn-outline {
 html[data-zen-mood="sunset"] #appShell input,
 html[data-zen-mood="sunset"] #appShell textarea,
 html[data-zen-mood="sunset"] #appShell select {
-  background: rgba(34, 17, 34, 0.90) !important;
+  background: #221122 !important;
   color: #fff7ed !important;
   border-color: rgba(251, 146, 60, 0.28) !important;
 }
 
 html[data-zen-mood="sunset"] #zenBottomDock {
-  background: rgba(42, 21, 38, 0.92) !important;
-  border-color: rgba(251, 146, 60, 0.28) !important;
-  box-shadow: 0 12px 30px rgba(18, 7, 20, 0.55) !important;
+  background: #2c1629 !important;
+  border-color: rgba(251, 146, 60, 0.30) !important;
+  box-shadow: 0 8px 20px rgba(18, 7, 20, 0.44) !important;
 }
 html[data-zen-mood="sunset"] #zenDockBubble {
-  background: radial-gradient(circle at 35% 25%, rgba(251, 146, 60, 0.48), rgba(236, 72, 153, 0.32) 70%) !important;
+  background: rgba(249, 115, 22, 0.36) !important;
   border-color: rgba(253, 186, 116, 0.52) !important;
 }
 html[data-zen-mood="sunset"] .zen-dock-btn {
-  color: rgba(255, 237, 213, 0.64) !important;
+  color: rgba(255, 237, 213, 0.68) !important;
 }
 html[data-zen-mood="sunset"] .zen-dock-btn.active {
   color: #fff7ed !important;
@@ -262,13 +269,12 @@ html[data-zen-mood="sunset"] .zen-dock-btn.active {
 
 html[data-zen-mood="sunset"] #zenAiFab {
   background: linear-gradient(135deg, #f97316, #a855f7) !important;
-  border-color: rgba(253, 186, 116, 0.5) !important;
-  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.36) !important;
+  border-color: rgba(253, 186, 116, 0.50) !important;
 }
 
 html[data-zen-mood="sunset"] #zenNotifPanel {
-  background: rgba(36, 18, 36, 0.96) !important;
-  border-color: rgba(251, 146, 60, 0.26) !important;
+  background: #2a1529 !important;
+  border-color: rgba(251, 146, 60, 0.28) !important;
   color: #fff7ed !important;
 }
 
@@ -285,13 +291,12 @@ html[data-zen-mood="sunset"] #zenNotifPanel {
   overflow: visible !important;
   border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
   background: linear-gradient(135deg, #1b172c 0%, #3b2e6a 100%) !important;
-  transition: border-color 0.3s ease, background 0.3s ease !important;
   flex-shrink: 0 !important;
 }
 
 html[data-zen-mood="light"] #sidebarThemeToggle .theme-pill {
   background: linear-gradient(135deg, #ffffff 0%, #fde68a 55%, #ddd6fe 100%) !important;
-  border-color: rgba(245, 158, 11, 0.42) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
 }
 
 html[data-zen-mood="sunset"] #sidebarThemeToggle .theme-pill {
@@ -312,11 +317,11 @@ html[data-zen-mood="sunset"] #sidebarThemeToggle .theme-pill {
   justify-content: center !important;
   background: radial-gradient(circle at 30% 25%, #3a344c 0%, #191624 72%) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42) !important;
   color: #f8fafc !important;
   will-change: transform !important;
   transform: translate3d(52px, 0, 0) !important;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
   pointer-events: none !important;
 }
 
@@ -325,7 +330,7 @@ html[data-zen-mood="light"] #sidebarThemeToggle .theme-knob {
   background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fef3c7 100%) !important;
   border-color: rgba(245, 158, 11, 0.72) !important;
   color: #f59e0b !important;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35), inset 0 1px 2px #fff !important;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.32) !important;
 }
 
 html[data-zen-mood="sunset"] #sidebarThemeToggle .theme-knob {
@@ -333,7 +338,7 @@ html[data-zen-mood="sunset"] #sidebarThemeToggle .theme-knob {
   background: radial-gradient(circle at 30% 25%, #5c2841 0%, #261428 75%) !important;
   border-color: rgba(251, 146, 60, 0.80) !important;
   color: #fbbf24 !important;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.44), inset 0 1px 2px rgba(255, 237, 213, 0.28) !important;
+  box-shadow: 0 3px 10px rgba(249, 115, 22, 0.38) !important;
 }
 
 #sidebarThemeToggle .theme-knob svg {

@@ -1,6 +1,8 @@
-const CACHE_NAME = 'zen-dashboard-v20261228b';
+const CACHE_NAME = 'zen-dashboard-v20261228d';
+const OFFLINE_PAGE = '/404.html';
 const SHELL_ASSETS = [
   '/',
+  OFFLINE_PAGE,
   '/manifest.json',
   '/zen-logo.png',
   '/assets/icon-192.png',
@@ -10,7 +12,9 @@ const SHELL_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL_ASSETS).catch(() => {}))
+      .then((cache) => Promise.all(
+        SHELL_ASSETS.map((url) => cache.add(url).catch(() => {}))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -42,6 +46,14 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('/')))
+      .catch(async () => {
+        if (req.mode === 'navigate') {
+          const offline = await caches.match(OFFLINE_PAGE);
+          if (offline) return offline;
+        }
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        return req.mode === 'navigate' ? caches.match('/') : Response.error();
+      })
   );
 });
