@@ -2001,7 +2001,9 @@ html[data-theme="light"] .btn-google:hover {
 }
 
 .owner-support-btn {
-  display: inline-flex;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
@@ -2496,7 +2498,7 @@ body,
 .app-shell,
 .main-wrap {
   max-width: 100vw;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
 }
 
 /* Keep avatar online dot neat, round, and strictly inside bottom-right of avatar */
@@ -6199,3 +6201,5 @@ html[data-theme="light"] .zen-splash.zen-splash-sig {
   .zen-sig-word-mask { width: 152px; height: 72px; margin-left: -20px; margin-top: -36px; }
   .zen-sig-wordmark { font-size: 46px !important; }
 }
+
+

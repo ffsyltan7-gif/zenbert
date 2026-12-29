@@ -34,7 +34,7 @@
 
     // Developer / Owner / Identity
     if (/(siapa|who).*(dev|developer|pembuat|creator|bikin|buat|owner|pemilik)|^(dev|owner|developer)$|bertdev|bertzen/i.test(q)) {
-      return 'ZEN WhatsApp Bot & Dashboard ini dikembangkan oleh BertDev (akun developer: BertZen • ID 000001).\n• WhatsApp: 6288740494525\n• TikTok: @nbert67\n• Instagram: @albertttttt67\n• Email: Bertdevzen@gmail.com';
+      return 'ZEN WhatsApp Bot & Dashboard ini dikembangkan oleh BertDev (akun developer: BertZen • ID 000001).\n• WhatsApp: 6288740494525\n• TikTok: @nbert67\n• Instagram: @albertttttt67\n• Email: Bertdevzen@gmail.com\n• Saweria: https://saweria.co/bertzen';
     }
     if (/(siapa kamu|kamu siapa|tentang zen|apa itu zen)/i.test(q)) {
       return 'Aku ZEN AI, asisten bawaan Dashboard ZEN WhatsApp Bot (berbasis Node.js & @whiskeysockets/baileys) yang dibuat oleh BertDev untuk mengelola bot, memantau statistik, dan membantu menjelaskan semua fitur.';

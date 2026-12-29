@@ -1564,15 +1564,22 @@ html[data-theme="light"] #appShell input[type="checkbox"]:checked::after,
 }
 @media (min-width: 769px) {
   #tab-overview .hero-card .hero-backdrop {
-    left: auto !important;
+    display: block !important;
+    visibility: visible !important;
+    inset: auto !important;
+    top: 0 !important;
     right: 0 !important;
-    width: 60% !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: 58% !important;
     height: 100% !important;
+    max-width: none !important;
     object-fit: cover !important;
-    object-position: center 18% !important;
-    opacity: 0.96 !important;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 20%, #000 42%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 20%, #000 42%, #000 100%);
+    object-position: center 22% !important;
+    opacity: 0.95 !important;
+    filter: saturate(1.12) contrast(1.06) brightness(1.04) !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 18%, #000 40%, #000 100%) !important;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 18%, #000 40%, #000 100%) !important;
   }
   #appShell .content {
     padding-bottom: 72px !important;
@@ -1586,4 +1593,82 @@ html[data-theme="light"] #appShell input[type="checkbox"]:checked::after,
 html[data-theme="light"] #zenEntryOrb.zen-zb-overlay {
   background: rgba(248, 250, 252, 0.94) !important;
   color: #0f172a !important;
+}
+
+/* F. Laptop/Desktop/Tablet Full-Height Sticky Sidebar & Clean Responsive Sizing (Mobile <=768px untouched!) */
+@media (min-width: 769px) {
+  html,
+  body {
+    overflow-x: clip !important;
+  }
+  #appShell.app-shell,
+  #appShell {
+    align-items: flex-start !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  #sidebar.sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 20px 20px 0 !important;
+    align-self: flex-start !important;
+    overflow-y: auto !important;
+  }
+  #appShell .main-wrap {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: auto !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  #appShell .content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 20px 56px !important;
+    box-sizing: border-box !important;
+  }
+  #tab-overview .hero-card {
+    min-height: 270px !important;
+    padding: 28px 34px !important;
+    margin-bottom: 14px !important;
+  }
+  #tab-overview .profile-card {
+    margin-top: 0 !important;
+    padding: 22px 28px !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  #sidebar.sidebar:not(.zen-collapsed) {
+    flex: 0 0 218px !important;
+    width: 218px !important;
+  }
+  #appShell .content {
+    padding: 14px 16px 48px !important;
+  }
+  #appShell .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  #tab-overview .hero-card {
+    min-height: 250px !important;
+    padding: 24px 24px !important;
+  }
+  #tab-overview .profile-card {
+    padding: 18px 20px !important;
+  }
+}
+
+@media (min-width: 1441px) {
+  #appShell .content {
+    padding: 18px 28px 64px !important;
+  }
+  #tab-overview .hero-card {
+    min-height: 300px !important;
+    padding: 32px 40px !important;
+  }
 }

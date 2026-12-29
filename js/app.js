@@ -401,6 +401,10 @@
     const confirmPassword = $('authConfirmPassword').value;
     const bio = $('authBio').value.trim();
 
+    if (authMode === 'register' && !(password.length >= 6 && /[a-z]/.test(password) && /[A-Z]/.test(password) && /[^A-Za-z0-9]/.test(password))) {
+      $('authError').textContent = 'Password minimal 6 karakter dan wajib mengandung huruf kecil, huruf besar, serta simbol.';
+      return;
+    }
     if (authMode === 'register' && password !== confirmPassword) {
       $('authError').textContent = 'Konfirmasi password tidak cocok.';
       $('authError').classList.remove('hidden');
@@ -1227,6 +1231,11 @@
 
   $('accountUpdateForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const _npw = $('accNewPassword').value;
+    if (_npw && !(_npw.length >= 6 && /[a-z]/.test(_npw) && /[A-Z]/.test(_npw) && /[^A-Za-z0-9]/.test(_npw))) {
+      $('accountStatus').textContent = '✖ Password baru minimal 6 karakter dan wajib mengandung huruf kecil, huruf besar, serta simbol.';
+      return;
+    }
     try {
       const res = await api('/api/auth/update', {
         method: 'POST',
@@ -1311,7 +1320,10 @@
     if (!raw) return fallbackLocal;
     if (/^(data:|blob:|https?:\/\/)/i.test(raw)) return raw;
     if (raw.startsWith('/default-avatar.jpg')) return raw;
-    if (raw.startsWith('/assets/dashboard-avatar.png') || raw.startsWith('/assets/zen-banner.png')) {
+    if (raw.startsWith('/assets/zen-banner.png')) {
+      return '/assets/zen-banner.png';
+    }
+    if (raw.startsWith('/assets/dashboard-avatar.png')) {
       return `${API_BASE}${raw}`;
     }
     return raw.startsWith('/') ? `${API_BASE}${raw}` : raw;
