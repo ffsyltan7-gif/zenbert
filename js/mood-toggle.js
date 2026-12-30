@@ -111,10 +111,12 @@
     } catch (_) {}
 
     if (switchTimer) clearTimeout(switchTimer);
-    switchTimer = setTimeout(() => {
-      html.classList.remove('zen-theme-switching');
-      switchTimer = null;
-    }, 60);
+    requestAnimationFrame(() => {
+      switchTimer = setTimeout(() => {
+        html.classList.remove('zen-theme-switching');
+        switchTimer = null;
+      }, 32);
+    });
 
     if (play) playSound(mood);
   }

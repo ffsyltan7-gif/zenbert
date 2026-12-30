@@ -345,3 +345,77 @@ html[data-zen-mood="sunset"] #sidebarThemeToggle .theme-knob {
   width: 17px;
   height: 17px;
 }
+
+/* === ZEN Zero-Lag Theme Switch + Light Mode Contrast Fix (v20261230b) === */
+html.zen-theme-switching *,
+html.zen-theme-switching *::before,
+html.zen-theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+html[data-zen-mood="light"] #sidebar.sidebar .nav-item,
+html[data-zen-mood="light"] #sidebar.sidebar .nav-btn,
+html[data-zen-mood="light"] #sidebar.sidebar a {
+  color: #334155 !important;
+}
+html[data-zen-mood="light"] #sidebar.sidebar .nav-item.active,
+html[data-zen-mood="light"] #sidebar.sidebar .nav-btn.active,
+html[data-zen-mood="light"] #sidebar.sidebar button.active {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  background: #e0f2fe !important;
+  border-color: #38bdf8 !important;
+}
+@media (max-width: 900px) {
+  .card, .stat-card, .kpi-card, .panel, .metric-card, .profile-card, .modal-card, #sidebar.sidebar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .zen-fx-card {
+    will-change: auto !important;
+  }
+  .zen-aurora {
+    display: none !important;
+  }
+}
+.zen-topcmd-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 2px;
+}
+.zen-bar-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 38px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.zen-bar-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zen-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.zen-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+}
+.zen-bar-val {
+  text-align: right;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.chart-wrap {
+  min-height: 120px !important;
+}

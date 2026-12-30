@@ -923,34 +923,61 @@
         )
         .join('');
 
-      // Chart
-      const labels = (data.topCommands || []).map((c) => `.${c.name}`);
-      const values = (data.topCommands || []).map((c) => c.count);
-      const ctx = $('topCommandsChart').getContext('2d');
-      if (topChart) topChart.destroy();
-      topChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: labels.length ? labels : ['.menu'],
-          datasets: [
-            {
-              label: 'Jumlah Eksekusi',
-              data: values.length ? values : [0],
-              backgroundColor: 'rgba(255, 255, 255, 0.85)',
-              borderRadius: 6,
+      // Chart + fallback bars when Chart.js belum termuat / belum ada data
+      const topList = Array.isArray(data.topCommands) ? data.topCommands : [];
+      const canvasEl = $('topCommandsChart');
+      const wrapEl = canvasEl ? canvasEl.parentElement : null;
+      if (wrapEl) {
+        let fb = wrapEl.querySelector('.zen-topcmd-fallback');
+        if (typeof Chart === 'undefined' || !topList.length) {
+          if (canvasEl) canvasEl.style.display = 'none';
+          if (!fb) {
+            fb = document.createElement('div');
+            fb.className = 'zen-topcmd-fallback';
+            wrapEl.appendChild(fb);
+          }
+          if (!topList.length) {
+            fb.innerHTML = '<p class="muted" style="text-align:center;padding:28px 12px;">Belum ada statistik command. Hubungkan bot untuk melihat grafik aktivitas real-time.</p>';
+          } else {
+            const maxV = Math.max(...topList.map((c) => c.count || 0), 1);
+            fb.innerHTML = topList.slice(0, 8).map((c) => {
+              const pct = Math.max(6, Math.round(((c.count || 0) / maxV) * 100));
+              return `<div class="zen-bar-row"><span class="zen-bar-lbl">.${escapeHtml(c.name)}</span><div class="zen-bar-track"><div class="zen-bar-fill" style="width:${pct}%"></div></div><span class="zen-bar-val">${c.count || 0}</span></div>`;
+            }).join('');
+          }
+        } else {
+          if (fb) fb.remove();
+          if (canvasEl) canvasEl.style.display = '';
+          const labels = topList.map((c) => `.${c.name}`);
+          const values = topList.map((c) => c.count);
+          const ctx = canvasEl.getContext('2d');
+          if (topChart) topChart.destroy();
+          const isLight = document.documentElement.dataset.zenMood === 'light';
+          topChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: 'Jumlah Eksekusi',
+                  data: values,
+                  backgroundColor: isLight ? 'rgba(37, 99, 235, 0.82)' : 'rgba(96, 165, 250, 0.88)',
+                  borderRadius: 6,
+                },
+              ],
             },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: '#9ca3af' }, grid: { display: false } },
-            y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          },
-        },
-      });
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: isLight ? '#334155' : '#9ca3af' }, grid: { display: false } },
+                y: { ticks: { color: isLight ? '#334155' : '#9ca3af' }, grid: { color: isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.06)' } },
+              },
+            },
+          });
+        }
+      }
     } catch (_) {}
   }
 
@@ -1466,4 +1493,26 @@
   }
 
   checkAuth();
+})();
+
+// Ensure Top Commands & Leaderboard never appear blank when backend is Offline / initial load
+(function ensureOverviewEmptyStates() {
+  function fill() {
+    const tu = document.getElementById('topUsersList');
+    if (tu && !tu.innerHTML.trim()) tu.innerHTML = '<p class="muted" style="padding:8px 0;">Belum ada aktivitas pengguna (hubungkan bot).</p>';
+    const tr = document.getElementById('topRanksList');
+    if (tr && !tr.innerHTML.trim()) tr.innerHTML = '<p class="muted" style="padding:8px 0;">Belum ada data peringkat (hubungkan bot).</p>';
+    const cv = document.getElementById('topCommandsChart');
+    if (cv && cv.parentElement && !cv.parentElement.querySelector('.zen-topcmd-fallback') && !cv._zenHasChart) {
+      if (typeof Chart === 'undefined' || (!window.__zenTopChartReady)) {
+        cv.style.display = 'none';
+        const fb = document.createElement('div');
+        fb.className = 'zen-topcmd-fallback';
+        fb.innerHTML = '<p class="muted" style="text-align:center;padding:24px 12px;">Belum ada statistik command (menunggu bot online).</p>';
+        cv.parentElement.appendChild(fb);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(fill, 400));
+  else setTimeout(fill, 400);
 })();
