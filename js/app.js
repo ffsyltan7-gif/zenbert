@@ -51,7 +51,7 @@
     const topBtn = $('topbarThemeBtn');
     if (topBtn) {
       topBtn.classList.remove('zen-theme-spin');
-      requestAnimationFrame(() => topBtn.classList.add('zen-theme-spin'));
+      if (window.innerWidth > 900) requestAnimationFrame(() => topBtn.classList.add('zen-theme-spin'));
     }
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

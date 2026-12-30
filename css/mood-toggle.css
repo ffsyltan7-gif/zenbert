@@ -419,3 +419,57 @@ html[data-zen-mood="light"] #sidebar.sidebar button.active {
 .chart-wrap {
   min-height: 120px !important;
 }
+
+/* === ZEN 60fps Turbo Mobile Lite (v20261230c) === */
+@media (max-width: 900px) {
+  /* Kill ALL heavy GPU backdrop-filters even ones marked !important earlier */
+  #appShell .topbar,
+  #appShell .card,
+  #appShell .metric-card,
+  #appShell .profile-card,
+  #appShell .panel,
+  #appShell .stat-card,
+  #appShell .kpi-card,
+  #appShell .soc-card,
+  #appShell .cmd-item,
+  #appShell .plugin-card,
+  #appShell .setting-card,
+  #appShell .log-card,
+  #appShell .modal-card,
+  #sidebar.sidebar,
+  #zenBottomNav,
+  .bottom-nav,
+  .glass-bubble,
+  .auth-card,
+  #zenAiPanel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Kill continuous infinite decorative animations that eat mobile FPS & battery */
+  .hero-anime,
+  .hero-card::before,
+  .hero-card::after,
+  .zen-aurora,
+  .zen-bell-ring,
+  .zen-btn-shimmer,
+  .zen-cursor-glow,
+  #zenThemeWave,
+  .zen-lightning-flash,
+  .zen-cursor-wave {
+    animation: none !important;
+  }
+  #zenThemeWave,
+  .zen-lightning-flash,
+  .zen-cursor-wave,
+  .zen-cursor-glow {
+    display: none !important;
+  }
+  /* Flatten expensive drop-shadows during scroll/theme switch */
+  .zen-fx-card,
+  .card,
+  .stat-card,
+  .kpi-card {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
