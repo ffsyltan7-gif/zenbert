@@ -6202,4 +6202,47 @@ html[data-theme="light"] .zen-splash.zen-splash-sig {
   .zen-sig-wordmark { font-size: 46px !important; }
 }
 
-
+/* === ZEN 10-Effect UI Polish (v20261230a) === */
+html {
+  scroll-behavior: smooth;
+}
+.dropdown-menu,
+.notif-panel,
+.popover-panel,
+[data-dropdown] {
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top right;
+}
+.zen-fx-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zen-fx-card:hover {
+    border-color: rgba(96, 165, 250, 0.42);
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+  }
+  .btn:not(:disabled):hover,
+  .icon-btn:not(:disabled):hover {
+    filter: brightness(1.06);
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .zen-cursor-glow {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .zen-fx-card,
+  .zen-magnetic,
+  .zen-cursor-glow {
+    transition: none !important;
+    transform: none !important;
+  }
+}
