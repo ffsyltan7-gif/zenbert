@@ -1,13 +1,10 @@
 /* ============================================================================
- * ZEN Dashboard — 60FPS Runtime Optimizer & Maintenance Mode Controller
+ * ZEN Dashboard — 60FPS Runtime Optimizer & Remote Maintenance Listener
+ * Dikontrol penuh dari WhatsApp owner (.maintenance on/banner/off/msg).
+ * Tidak ada tombol atau toggle maintenance di sisi web publik.
  * ============================================================================ */
 (() => {
   'use strict';
-
-  // Atur ke false (normal), 'banner' (strip info atas), atau 'overlay' (layar penuh maintenance)
-  if (typeof window.ZEN_MAINTENANCE === 'undefined') {
-    window.ZEN_MAINTENANCE = false;
-  }
 
   // 1. Pause animasi saat tab tidak aktif (hemat GPU & baterai)
   const syncVisibility = () => {
@@ -74,18 +71,18 @@
     });
   }
 
-  // 4. Sedang Maintenance (Banner & Full Overlay)
-  function resolveMaintenanceMode() {
+  // 4. Remote Maintenance (read-only dari backend bot; hanya dev BertZen yang bypass)
+  function isDeveloperBypass() {
     try {
-      const q = new URLSearchParams(window.location.search).get('maintenance');
-      if (q === '1' || q === 'true' || q === 'overlay') return 'overlay';
-      if (q === 'banner') return 'banner';
-      if (q === '0' || q === 'false') return false;
-      const saved = window.localStorage.getItem('zen_maintenance_mode');
-      if (saved === 'overlay' || saved === 'banner') return saved;
+      const raw = window.localStorage.getItem('zen_user') || window.sessionStorage.getItem('zen_user') || '';
+      if (raw) {
+        const u = JSON.parse(raw);
+        if (u && (u.role === 'developer' || String(u.username || '').toLowerCase() === 'bertzen')) return true;
+      }
+      if (window.__zenCurrentUser && (window.__zenCurrentUser.role === 'developer' || String(window.__zenCurrentUser.username || '').toLowerCase() === 'bertzen')) {
+        return true;
+      }
     } catch (_) {}
-    if (window.ZEN_MAINTENANCE === true) return 'overlay';
-    if (window.ZEN_MAINTENANCE === 'banner' || window.ZEN_MAINTENANCE === 'overlay') return window.ZEN_MAINTENANCE;
     return false;
   }
 
@@ -96,12 +93,8 @@
       banner.setAttribute('role', 'status');
       banner.innerHTML =
         '<span class="zen-maint-dot"></span>' +
-        '<span>Sedang Maintenance — Beberapa fitur sedang diperbarui agar lebih cepat & stabil.</span>' +
-        '<button type="button" id="zenMaintBannerClose" aria-label="Tutup">Tutup</button>';
+        '<span id="zenMaintBannerText">Sedang Maintenance — Beberapa fitur sedang diperbarui agar lebih cepat & stabil.</span>';
       document.body.appendChild(banner);
-      banner.querySelector('#zenMaintBannerClose').addEventListener('click', () => {
-        banner.classList.remove('is-visible');
-      });
     }
 
     if (!document.getElementById('zenMaintOverlay')) {
@@ -126,45 +119,54 @@
           '</div>' +
           '<div class="zen-maint-badge"><span class="zen-maint-dot"></span>Sedang Maintenance</div>' +
           '<h2 class="zen-maint-title">Sistem Sedang Diperbarui</h2>' +
-          '<p class="zen-maint-desc">Dashboard ZEN sedang dalam perbaikan & optimasi performa 60fps. Silakan kembali beberapa saat lagi atau muat ulang halaman.</p>' +
+          '<p class="zen-maint-desc" id="zenMaintOverlayText">Dashboard ZEN sedang dalam perbaikan & optimasi performa 60fps. Silakan kembali beberapa saat lagi.</p>' +
           '<div class="zen-maint-progress"><div class="zen-maint-progress-bar"></div></div>' +
           '<div class="zen-maint-actions">' +
             '<button type="button" class="zen-maint-btn zen-maint-btn-primary" id="zenMaintReloadBtn">Muat Ulang</button>' +
-            '<button type="button" class="zen-maint-btn" id="zenMaintDismissBtn">Lanjutkan Lihat</button>' +
           '</div>' +
           '<div class="zen-maint-footer">POWERED BY BERTDEV</div>' +
         '</div>';
       document.body.appendChild(overlay);
       overlay.querySelector('#zenMaintReloadBtn').addEventListener('click', () => window.location.reload());
-      overlay.querySelector('#zenMaintDismissBtn').addEventListener('click', () => {
-        overlay.classList.remove('is-visible');
-      });
     }
   }
 
-  function applyMaintenance(mode) {
+  function applyRemoteState(state) {
     ensureMaintenanceUI();
     const banner = document.getElementById('zenMaintBanner');
     const overlay = document.getElementById('zenMaintOverlay');
+    const bannerText = document.getElementById('zenMaintBannerText');
+    const overlayText = document.getElementById('zenMaintOverlayText');
+
+    const mode = state && (state.mode === 'overlay' || state.mode === 'banner') ? state.mode : 'off';
+    const msg = String((state && state.message) || 'Dashboard ZEN sedang dalam perbaikan & optimasi performa 60fps. Silakan kembali beberapa saat lagi.');
+
+    if (bannerText) bannerText.textContent = msg;
+    if (overlayText) overlayText.textContent = msg;
+
+    const devBypass = isDeveloperBypass();
     banner.classList.toggle('is-visible', mode === 'banner');
-    overlay.classList.toggle('is-visible', mode === 'overlay');
+    overlay.classList.toggle('is-visible', mode === 'overlay' && !devBypass);
   }
 
-  window.setZenMaintenance = (mode) => {
+  async function pollMaintenance() {
     try {
-      if (mode === 'banner' || mode === 'overlay') {
-        window.localStorage.setItem('zen_maintenance_mode', mode);
-      } else {
-        window.localStorage.removeItem('zen_maintenance_mode');
-      }
+      const base = (window.ZEN_API_BASE || window.localStorage.getItem('zen_api_base') || '').replace(/\/+$/, '');
+      const url = `${base}/api/maintenance`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      applyRemoteState(data);
     } catch (_) {}
-    applyMaintenance(mode === 'banner' || mode === 'overlay' ? mode : false);
-  };
+  }
 
   function boot() {
     initScrollProgress();
     initReveal();
-    applyMaintenance(resolveMaintenanceMode());
+    pollMaintenance();
+    setInterval(() => {
+      if (!document.hidden) pollMaintenance();
+    }, 30000);
   }
 
   if (document.readyState === 'loading') {

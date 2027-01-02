@@ -444,7 +444,7 @@
     }
     try {
       const st = await api('/api/auth/status');
-      initGoogleSignIn(st.googleClientId || '');
+      // Google Login dihapus
       if (st.avatarUrl) refreshAllImages('avatar', st.avatarUrl);
       if (st.bannerUrl) refreshAllImages('banner', st.bannerUrl);
       if (st.authenticated && st.user) {
