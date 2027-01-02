@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zen-dashboard-v20261230c';
+const CACHE_NAME = 'zen-dashboard-v20270102a';
 const OFFLINE_PAGE = '/404.html';
 const SHELL_ASSETS = [
   '/',
